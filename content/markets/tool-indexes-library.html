@@ -1,0 +1,37 @@
+{
+  "title": "Published indexes",
+  "url": "/markets/indexes/library/",
+  "type": "markets",
+  "layout": "tool",
+  "tool": "indexes",
+  "description": "Published indexes · Corbanu research and tools on goodalexander.",
+  "scripts": [
+    "corbanu-index-ui",
+    "corbanu-index-library"
+  ],
+  "toolcss": "",
+  "_build": {
+    "list": "never"
+  }
+}
+<section class="hero library-hero">
+      <div class="hero-inner">
+        <p class="eyebrow">Corbanu Indexes · Leaderboard</p>
+        <div><h1>User-created indexes.</h1><p class="hero-copy">Explore published indexes, expand their weights and scoring explanations, and open a basket to connect your wallet.</p></div>
+        <div class="hero-actions"><a href="/markets/indexes/">Create a new index →</a></div>
+        <p class="field-note">Create and manage indexes from an agent or app. <a href="/markets/api/#indexes">Read the Index API docs →</a> for authentication, async creation and publication. API-created indexes are private by default.</p>
+      </div>
+    </section>
+
+    <div class="library-shell" id="index-library">
+      <section class="library-summary" aria-labelledby="library-title">
+        <div><p class="eyebrow">Explore the community</p><h2 id="library-title">Published indexes</h2></div>
+        <div class="library-count"><strong id="index-count">—</strong><span>available</span></div>
+      </section>
+
+      <div class="library-controls"><label>Search indexes<input id="library-search" type="search" placeholder="Theme or index name"></label><label>Sort by<select id="library-sort"><option value="newest">Newest</option><option value="holdings">Holding count</option><option value="name">Name</option></select></label><button id="library-retry" type="button">Refresh</button></div>
+      <p class="library-status" id="library-status" role="status">Loading published indexes…</p>
+      <section class="index-library-grid" id="index-library-grid" aria-live="polite"></section>
+
+
+    </div>

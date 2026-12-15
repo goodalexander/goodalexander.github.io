@@ -33,13 +33,35 @@ Only the rendered summaries and public metadata belong in this repository.
 
 Run the importer against the current approved analyst packet. To update historical
 returns as well, pass --data with the path to the new market-data directory.
-The importer accepts data without copying HTML, CSS or JavaScript from the old site.
+Use a trusted public Market Lens build with assets/market-data and its sibling asset pages.
+A full import reads the instrument and significant_moves JSON files and retains the published
+options, peer and earnings tables from the corresponding profiles. It replaces embedded
+call text with links to the native briefings. Transcript-only imports preserve these panels.
+Venue details have separate JSON files and load only when the reader expands the section.
+The renderer and publication styles live under static/markets/ui. A live partial candle
+uses the venue midpoint or mark and omits funding after the historical cutoff.
 
     python3 scripts/import_market_profiles.py /path/to/transcript_summaries.json
     hugo --minify --baseURL https://goodalexander.com/ --destination /tmp/ga-check
     python3 scripts/test_homepage_index.py /tmp/ga-check
     python3 tests/check_markets.py /tmp/ga-check
+    python3 tests/check_market_tools.py /tmp/ga-check
 
 Serve that build locally and run tests/check_market_browser.py with its local URL.
 Review source changes and publish to master. Check the public directory, live price,
 the latest briefing and the archive of earlier calls after deployment.
+
+## Additional market tools
+
+The public Corbanu build at the revision above also supplied the published portfolio, research
+archive, index tools, API interface, terminal instructions, AI capital stack and on-chain directory.
+The routes are under /markets/ to keep the existing /api/ and publication archive separate.
+The tool pages use the publication header and are excluded from the asset universe.
+Portfolio marks, statistics and ledger are an edition and should be imported together.
+The tracker refreshes supported perpetual marks and benchmark candles in the browser.
+The API and indexes use api.corbanu.com. Browser sessions and wallet connections are origin specific.
+For smoke tests open the public index library, expand holdings, search and check catalog choices.
+Leave order submission, sign-in, publication, wallet approval and billing to the account owner.
+
+Updating the live quote does not regenerate the historical research, options, funding projections,
+call notes, portfolio ledger or the standalone snapshots. Those require a new build and publication.

@@ -1,0 +1,6 @@
+<nav class="market-tools" aria-label="Markets and research">
+  {{ range slice (slice "" "Quotes") (slice "portfolio/" "Portfolio") (slice "posts/" "Research") (slice "indexes/library/" "Indexes") (slice "indexes/" "Build an index") (slice "ai-capital-stack/" "AI capital stack") (slice "terminal/" "Terminal") (slice "api/" "Corbanu API") }}
+    {{ $url := printf "/markets/%s" (index . 0) }}
+    <a href="{{ $url }}" {{ if eq $.RelPermalink $url }}aria-current="page"{{ end }}>{{ index . 1 }}</a>
+  {{ end }}
+</nav>

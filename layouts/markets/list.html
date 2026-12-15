@@ -4,6 +4,7 @@
     <div><p class="label">Market directory &nbsp; / &nbsp; {{ len .RegularPages }} assets</p><h1>Markets</h1></div>
     <div class="stamp"><span id="status">Connecting to venues…</span><br>USD perpetual marks · <time id="received">UTC</time></div>
   </div>
+  {{ partial "markets/tools.html" . }}
   <div class="filters">
     <div role="group" aria-label="Filter markets">{{ range slice "All" "Stocks" "Commodities" "Crypto" }}<button data-group="{{ . }}" aria-pressed="{{ if eq . "All" }}true{{ else }}false{{ end }}">{{ . }}</button>{{ end }}</div>
     <input type="search" id="find" placeholder="Find a name or ticker" aria-label="Find a name or ticker">
@@ -38,6 +39,7 @@
   </table>
   </div>
   <p hidden id="empty" role="status">No matching markets. Try a different ticker or category.</p>
+  <div class="market-tools"><a href="/markets/indexes/mine/">My indexes</a><a href="/markets/onchainstocks/">On-chain stock directory</a></div>
   <noscript>Enable JavaScript for quotes. Each asset links to its historical research.</noscript>
 </section>
 {{ end }}

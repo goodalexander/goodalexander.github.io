@@ -97,3 +97,7 @@
 .directory td span { font-size:12px }
 }
 #largest-gap { padding:0;text-decoration:underline;text-underline-offset:3px } #largest-gap[aria-pressed=true] { color:var(--red) }
+.market-tools { display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;margin:22px 0 28px;font:500 16px/1.55 var(--serif) }
+.market-tools a { text-decoration:none;border-bottom:1px solid var(--rule) }
+.market-tools a:is([aria-current],:hover) { color:var(--red);border-color:currentColor }
+@media(max-width:660px){.market-tools { font-size:15px;gap:6px 14px;margin:15px 0 22px }}

@@ -1,0 +1,53 @@
+{
+  "title": "Published portfolio",
+  "url": "/markets/portfolio/",
+  "type": "markets",
+  "layout": "tool",
+  "tool": "portfolio",
+  "description": "Published portfolio · Corbanu research and tools on goodalexander.",
+  "scripts": [
+    "corbanu-portfolio",
+    "corbanu-portfolio-page"
+  ],
+  "toolcss": "portfolio",
+  "_build": {
+    "list": "never"
+  }
+}
+<div class="portfolio-heading">
+      <div><p class="portfolio-eyebrow">Corbanu · Published-trade tracker</p><h1>Portfolio</h1><p class="portfolio-sub">Published entries and capital weights, marked to market. Price P&amp;L before funding, fees and borrowing costs.</p></div>
+      <div class="portfolio-feed" id="portfolio-feed"><span class="dot" aria-hidden="true"></span><span id="portfolio-feed-text" role="status">Loading tracker…</span></div>
+    </div>
+    <p class="portfolio-notice" id="portfolio-notice" role="status" hidden></p>
+    <section class="portfolio-card" aria-labelledby="performance-title">
+      <div class="portfolio-metrics">
+        <dl class="portfolio-metric"><dt>Price P&amp;L</dt><dd id="portfolio-pnl">—</dd><small>as % of initial capital</small></dl>
+        <dl class="portfolio-metric"><dt>Unrealized P&amp;L</dt><dd id="portfolio-unrealized">—</dd><small>open positions</small></dl>
+        <dl class="portfolio-metric"><dt>Realized P&amp;L</dt><dd id="portfolio-realized">—</dd><small>closed quantities</small></dl>
+        <dl class="portfolio-metric"><dt>Gross exposure</dt><dd id="portfolio-gross">—</dd><small id="portfolio-net">of initial capital</small></dl>
+      </div>
+      <div class="portfolio-toolbar"><h2 id="performance-title">Cumulative P&amp;L · % of capital</h2><div class="portfolio-tabs" role="group" aria-label="Performance period"><button type="button" data-period="7" aria-pressed="false">1W</button><button type="button" data-period="30" aria-pressed="false">1M</button><button type="button" data-period="90" aria-pressed="false">3M</button><button type="button" data-period="all" aria-pressed="true">All</button></div></div>
+      <div class="portfolio-chart-wrap"><svg id="pnl-chart" viewBox="0 0 1000 280" tabindex="0" role="img" aria-label="Cumulative portfolio P&L chart. Use left and right arrow keys to inspect observations."></svg><div class="portfolio-empty" id="portfolio-chart-empty"><h3>Loading portfolio history</h3><p>Dated tracker observations will appear here.</p></div></div>
+      <div class="portfolio-chart-readout" id="portfolio-chart-readout" aria-live="polite">P&amp;L is measured against the same starting capital throughout.</div>
+    </section>
+    <section class="portfolio-section" aria-labelledby="beta-title">
+      <div class="portfolio-section-head"><h2 id="beta-title">Realized book beta</h2><span id="portfolio-beta-status" role="status">Loading native daily prices…</span></div>
+      <div class="portfolio-card"><div class="portfolio-statistics-scroll" tabindex="0" role="region" aria-label="Realized portfolio beta"><table class="portfolio-statistics-table"><caption class="sr-only">Whole-book realized beta from matching completed UTC daily returns.</caption><thead><tr><th scope="col">Window</th><th scope="col">S&amp;P 500<small>TradeXYZ · xyz:SP500</small></th><th scope="col">Bitcoin<small>Hyperliquid · BTC</small></th></tr></thead><tbody id="portfolio-betas"></tbody></table></div></div>
+      <p class="portfolio-sub portfolio-statistics-note">Beta is the slope of daily book NAV returns against benchmark price returns, including published position changes and unallocated capital. 1M = trailing 30 days; 3M = trailing 90 days. Only completed UTC days are used; actual sample counts and dates are shown. Price P&amp;L follows the tracker’s stated cost exclusions. Recorded spot quotes retain their dates.</p>
+      <p class="portfolio-sub" id="portfolio-beta-notes"></p>
+    </section>
+    <section class="portfolio-section" aria-labelledby="positions-title">
+      <div class="portfolio-section-head"><h2 id="positions-title">Positions <span id="portfolio-position-count"></span></h2><div class="portfolio-tabs" role="group" aria-label="Position filter"><button type="button" data-filter="current" aria-pressed="true">Current</button><button type="button" data-filter="exited" aria-pressed="false">Exited</button><button type="button" data-filter="all" aria-pressed="false">All</button></div></div>
+      <div class="portfolio-card"><div class="portfolio-table-scroll" tabindex="0" role="region" aria-label="Portfolio positions"><table class="portfolio-table"><thead><tr><th scope="col">Position</th><th scope="col">Side</th><th scope="col">Published weight</th><th scope="col">Average entry</th><th scope="col">Current mark</th><th scope="col">P&amp;L / capital</th><th scope="col">Last change</th></tr></thead><tbody id="portfolio-positions"></tbody></table></div><div class="portfolio-empty" id="portfolio-positions-empty"><h3>Loading positions</h3><p>Published model positions will appear here.</p></div></div>
+      <p class="portfolio-sub" id="portfolio-book-notes"></p>
+    </section>
+    <section class="portfolio-section" aria-labelledby="statistics-title">
+      <div class="portfolio-section-head"><h2 id="statistics-title">Portfolio statistics</h2><span id="portfolio-statistics-status">Loading source metrics…</span></div>
+      <p class="portfolio-sub portfolio-statistics-intro">Published-weight averages for current positions, calculated separately for each side.</p>
+      <div class="portfolio-card"><div class="portfolio-statistics-scroll" tabindex="0" role="region" aria-label="Aggregate portfolio statistics"><table class="portfolio-statistics-table"><caption class="sr-only">Published-weight averages for current long and short positions, with source dates and coverage.</caption><thead><tr><th scope="col">Statistic</th><th scope="col">Longs<small id="portfolio-long-summary"></small></th><th scope="col">Shorts<small id="portfolio-short-summary"></small></th></tr></thead><tbody id="portfolio-statistics"></tbody></table></div></div>
+      <details class="portfolio-statistics-sources"><summary>Source and coverage notes</summary><ul id="portfolio-statistics-notes"></ul></details>
+      <p class="portfolio-sub portfolio-statistics-note">P/E, sales and EPS growth use the same consensus fields as Market Lens. Averages use available values and disclose missing weight. Earnings revisions use 28 observations, or a disclosed shorter window where history is limited. Funding is the annualized seven-day forecast: positive rates are paid by longs and received by shorts. Carry is positive when received and negative when paid. Spot tokens have zero perpetual funding. Forecast carry is excluded from the P&amp;L above. <a href="https://hyperliquid.gitbook.io/hyperliquid-docs/trading/funding" target="_blank" rel="noopener noreferrer">Venue funding rules ↗</a></p>
+    </section>
+    <section class="portfolio-section" aria-labelledby="activity-title"><div class="portfolio-section-head"><h2 id="activity-title">Position activity</h2><span>Entries, additions, cuts and exits</span></div><div class="portfolio-card"><ol class="portfolio-activity" id="portfolio-activity"></ol><div class="portfolio-empty" id="portfolio-activity-empty"><h3>No recorded changes yet</h3><p>Each confirmed change keeps its date, price and research link.</p></div></div></section>
+    <details class="portfolio-card portfolio-method"><summary>How the tracker works</summary><p id="portfolio-methodology">Cumulative P&amp;L equals realized gains and losses plus the marked gain or loss on remaining quantities, plus recorded investment cash flows, less recorded fees, divided by initial capital. Adding or cutting a position changes its quantity; exiting preserves its realized result. Current marks carry their observation times. Missing marks leave the affected valuation unavailable.</p><p id="portfolio-sizing-method"></p><p id="portfolio-costs">The portfolio source will specify whether funding, fees, dividends and borrowing costs are included.</p><p id="portfolio-history-method"></p></details>
+    <noscript><p class="portfolio-notice">Enable JavaScript to load the tracker ledger and marked P&amp;L.</p></noscript>
