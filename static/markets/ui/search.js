@@ -102,6 +102,7 @@
       highlight(matches.length ? 0 : -1);
     }
 
+    if (document.activeElement === input && input.value.trim()) render(input.value);
     input.addEventListener("input", () => render(input.value));
     input.addEventListener("focus", () => {
       if (input.value.trim()) render(input.value);
@@ -137,18 +138,21 @@
   }
 
   async function autoInit() {
-    const wrap = document.querySelector(".market-search[data-autofetch]");
+    const wrap = document.querySelector(".market-search");
     if (!wrap) return;
     try {
       const response = await fetch("/markets/data/universe.json", { headers: { Accept: "application/json" } });
       if (!response.ok) throw new Error(String(response.status));
       wire(normalize(await response.json()));
     } catch (error) {
-      /* search stays inert if the universe cannot load */
+      const link = document.createElement("a");
+      link.href = "/markets/";
+      link.textContent = "Browse all markets ↗";
+      wrap.replaceChildren(link);
     }
   }
 
-  window.MarketSearch = { wire, normalize };
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", autoInit);
   } else {

@@ -15,7 +15,7 @@
 {{ if .IsPage }}<link rel="stylesheet" href="/markets/ui/research.css">{{ end }}
 <link rel="stylesheet" href="/markets/ui/markets.css">
 <script defer src="/markets/ui/quotes.js"></script>
-{{ if .IsPage }}<script defer src="/markets/ui/search.js"></script><script defer src="/markets/ui/research.js"></script>{{ end }}
+{{ if .IsPage }}<script defer src="/markets/ui/search.js?v=2"></script><script defer src="/markets/ui/research.js?v=2"></script>{{ end }}
 </head>
 <body {{ if .IsPage }}data-market-slug="{{ .File.ContentBaseName }}" data-market-version="{{ .Params.revision }}" data-coin="{{ .Params.venuecoin }}"{{ end }}>
 <a class="skip" href="#main">Skip to markets</a>

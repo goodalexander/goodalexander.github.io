@@ -186,46 +186,6 @@
     return response.json();
   }
 
-  function populateUniverse(universe) {
-    const picker = $("instrument-select");
-    if (!picker) return;
-    const categoryOrder = Array.isArray(universe.categoryOrder)
-      ? universe.categoryOrder
-      : ["Stocks", "Commodities", "Crypto"];
-    const allowedCategories = new Set(categoryOrder);
-    const rows = Array.isArray(universe.instruments) ? universe.instruments : [];
-    const unknown = rows.filter((item) => !allowedCategories.has(String(item.category || "")));
-    if (unknown.length) {
-      throw new Error(`Unknown Market Lens category: ${unknown.map((item) => item.symbol).join(", ")}`);
-    }
-
-    picker.replaceChildren();
-    categoryOrder.forEach((category) => {
-      const items = rows
-        .filter((item) => item.category === category)
-        .sort((left, right) => String(left.symbol).localeCompare(String(right.symbol)));
-      if (!items.length) throw new Error(`Empty Market Lens category: ${category}`);
-      const group = document.createElement("optgroup");
-      group.label = category;
-      items.forEach((item) => {
-        const option = document.createElement("option");
-        option.value = item.slug;
-        option.textContent = `${item.symbol} - ${item.name}`;
-        option.selected = item.slug === slug;
-        group.appendChild(option);
-      });
-      picker.appendChild(group);
-    });
-    picker.addEventListener("change", () => {
-      window.location.href = `/markets/${picker.value}/`;
-    });
-  }
-
-  function setupMarketSearch(universe) {
-    if (!window.MarketSearch) return;
-    window.MarketSearch.wire(window.MarketSearch.normalize(universe));
-  }
-
   function updateCopy(data) {
     data.earningsOptions = optionsForDisplay(data.earningsOptions);
 
@@ -1429,14 +1389,8 @@
       document.querySelectorAll(".legend-details[open]").forEach((node) => node.removeAttribute("open"));
     }
     try {
-      const [universe, data] = await Promise.all([
-        json(marketAssetUrl("/markets/data/universe.json")),
-        json(marketAssetUrl(`/markets/data/${slug}.json`)),
-      ]);
+      const data = await json(marketAssetUrl(`/markets/data/${slug}.json`));
       state.data = data;
-      populateUniverse(universe);
-      setupMarketSearch(universe);
-
       updateCopy(data);
       renderAllCharts();
 
