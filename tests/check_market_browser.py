@@ -44,6 +44,20 @@ with sync_playwright() as pw:
         row = options.locator('[data-structure-index]').last
         row.press('Enter')
         assert row.get_attribute('aria-selected') == 'true'
+        # Selecting a contract exposes its labels even on a horizontally scrolled chart.
+        assert page.locator('#market-chart-stage').evaluate("""stage => {
+          const viewport = stage.parentElement.getBoundingClientRect();
+          const levels = [...stage.querySelectorAll('.options-level-label')];
+          const guides = [...stage.querySelectorAll('.options-strike-line,.options-breakeven-line')];
+          return levels.length >= 2 && levels.length === guides.length &&
+            levels.every(label => {
+              const box = label.getBoundingClientRect();
+              return box.left >= viewport.left && box.right <= viewport.right;
+            }) && guides.every(line => getComputedStyle(line).vectorEffect === 'non-scaling-stroke'
+              && parseFloat(getComputedStyle(line).strokeWidth) >= 2 && line.getBoundingClientRect().width >= 100);
+        }""")
+        page.locator('[data-distribution-center="perp"]').click()
+        assert 'PERP' in page.locator('.options-scale-label').text_content()
     page.locator('[data-range="3M"]').click()
     assert page.locator('[data-range="3M"]').get_attribute('aria-pressed') == 'true'
     page.locator('#market-chart-stage').press('Home')

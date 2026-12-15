@@ -407,17 +407,16 @@
         for (const cell of row.cells) cell.dataset.label = headings[cell.cellIndex];
       }
 
-      const selectStructure = (index) => {
+      const selectStructure = (index, reveal = true) => {
         state.selectedStructureIndex = Math.max(0, Math.min(index, structures.length - 1));
-        const selected = structures[state.selectedStructureIndex];
         rows.querySelectorAll("tr").forEach((row, rowIndex) => {
           const active = rowIndex === state.selectedStructureIndex;
           row.setAttribute("aria-selected", String(active));
           const radio = row.querySelector('input[type="radio"]');
           if (radio) radio.checked = active;
         });
-        text("selected-structure-label", `${selected.name} · payout and breakevens`);
         renderChart();
+        if (reveal) revealOptionLevels();
       };
       rows.querySelectorAll("tr").forEach((row) => {
         const index = Number(row.dataset.structureIndex);
@@ -428,7 +427,7 @@
           selectStructure(index);
         });
       });
-      selectStructure(state.selectedStructureIndex);
+      selectStructure(state.selectedStructureIndex, false);
     }
     const note = $("options-method-note");
     if (note && termMode) {
@@ -477,6 +476,42 @@
     return node;
   }
 
+  function revealOptionLevels() {
+    const viewport = $("market-chart-stage").parentElement;
+    viewport.dataset.optionSelected = "true";
+    viewport.scrollLeft = viewport.scrollWidth - viewport.clientWidth;
+  }
+
+  // Keep all prices at their true height. Only the captions move when levels crowd together.
+  function labelOptionLevels(svg, levels, x, top, bottom) {
+    levels.sort((a, b) => a.py - b.py);
+    let cursor = top;
+    for (const level of levels) {
+      level.half = level.detail ? 23 : 18;
+      level.cy = Math.max(level.py, cursor + level.half);
+      cursor = level.cy + level.half;
+    }
+    cursor = bottom;
+    for (const level of levels.slice().reverse()) {
+      level.cy = Math.min(level.cy, cursor - level.half);
+      cursor = level.cy - level.half;
+    }
+    for (const { py, cy, kind, caption, detail, value } of levels) {
+      const group = svgNode("g", { class: `option-caption ${kind}` });
+      group.appendChild(svgNode("path", { d: `M${x},${py} L${x + 18},${cy} h8` }));
+      const label = svgNode("text", { x: x + 32, y: cy + (detail ? -4 : 5),
+        class: detail ? "options-price-label" : "options-level-label" });
+      label.textContent = `${caption} ${priceMoney(value)}`;
+      group.appendChild(label);
+      if (detail) {
+        const multiple = svgNode("text", { x: x + 32, y: cy + 14, class: "options-multiple" });
+        multiple.textContent = detail;
+        group.appendChild(multiple);
+      }
+      svg.appendChild(group);
+    }
+  }
+
   function renderChart() {
     const data = state.data;
     const spotDisplay = data && data.spotDisplay || {};
@@ -499,6 +534,7 @@
           : []
       : [];
     const selectedStructure = structures[state.selectedStructureIndex] || structures[0] || null;
+    if (selectedStructure) text("selected-structure-label", `${selectedStructure.name} · chart levels scaled to ${state.distributionCenter}`);
     const activeFan = options
       ? termMode
         ? selectedStructure ? selectedStructure.fan || [] : []
@@ -538,7 +574,7 @@
 
     const width = 1280;
     const height = 590;
-    const margin = { top: 40, right: options ? 225 : 76, bottom: 50, left: 98 };
+    const margin = { top: 40, right: options ? 260 : 76, bottom: 50, left: priceMoney(spotRows.at(-1)?.c).length >= 10 ? 126 : 98 };
     const plotWidth = width - margin.left - margin.right;
     const plotHeight = height - margin.top - margin.bottom;
     const startMs = new Date(`${dates[0]}T00:00:00Z`).getTime();
@@ -592,6 +628,7 @@
       svg.appendChild(label);
     }
 
+    const optionOverlay = svgNode("g", { class: "option-overlay" });
     if (options && Number.isFinite(optionUnderlying) && optionUnderlying > 0) {
       const fanByProbability = new Map(activeFan.map((row) => [Number(row.probability), row]));
       const lower = fanByProbability.get(.16);
@@ -655,27 +692,28 @@
         svg.appendChild(svgNode("path", { d: path.join(" "), class: probability === .5 ? "options-fan-line median" : "options-fan-line" }));
       });
 
+      const captions = [];
       if (selectedStructure) {
-        [
-          selectedStructure.lowerBreakeven == null ? null : [selectedStructure.lowerBreakeven, `LOWER BE · ${priceMoney(optionLevel(selectedStructure.lowerBreakeven))} ${state.distributionCenter.toUpperCase()}`, "options-breakeven-line"],
-          selectedStructure.upperBreakeven == null ? null : [selectedStructure.upperBreakeven, `UPPER BE · ${priceMoney(optionLevel(selectedStructure.upperBreakeven))} ${state.distributionCenter.toUpperCase()}`, "options-breakeven-line"],
-        ].filter(Boolean).forEach(([price, labelText, className]) => {
-          const py = y(optionLevel(price));
-          svg.appendChild(svgNode("line", { x1: eventX, y1: py, x2: expiryX, y2: py, class: className }));
-          const label = svgNode("text", { x: eventX - 7, y: py - 5, class: "options-level-label", "text-anchor": "end" });
-          label.textContent = labelText;
-          svg.appendChild(label);
-        });
-        const strikeLevels = [...new Set([selectedStructure.put ? Number(selectedStructure.put.strike) : null, selectedStructure.call ? Number(selectedStructure.call.strike) : null].filter(Number.isFinite))];
-        strikeLevels.forEach((price) => {
-          const py = y(optionLevel(price));
-          svg.appendChild(svgNode("line", { x1: eventX, y1: py, x2: expiryX, y2: py, class: "options-strike-line" }));
-        });
+        // Reference levels must remain visible even when expiry is one day after earnings.
+        const startX = Math.min(fanStartX, expiryX - 185);
+        const addLevel = (price, caption, kind) => {
+          if (price == null) return;
+          const value = optionLevel(price);
+          const py = y(value);
+          optionOverlay.appendChild(svgNode("line", {
+            x1: startX, y1: py, x2: expiryX, y2: py, class: `options-${kind}-line`,
+          }));
+          captions.push({ py, value, caption, kind });
+        };
+        addLevel(selectedStructure.lowerBreakeven, "Lower BE", "breakeven");
+        addLevel(selectedStructure.upperBreakeven, "Upper BE", "breakeven");
+        const strikes = new Set([selectedStructure.put, selectedStructure.call].filter(Boolean).map(leg => Number(leg.strike)));
+        strikes.forEach(price => addLevel(price, "Strike", "strike"));
       }
 
       if (earningsDate) {
         svg.appendChild(svgNode("line", { x1: eventX, y1: margin.top, x2: eventX, y2: height - margin.bottom, class: "options-event-line" }));
-        const earningsLabel = svgNode("text", { x: eventX, y: margin.top - 12, class: "options-event-label", "text-anchor": "middle" });
+        const earningsLabel = svgNode("text", { x: Math.min(eventX, expiryX - 130), y: margin.top - 12, class: "options-event-label", "text-anchor": "middle" });
         earningsLabel.textContent = `EARNINGS · ${dateLabel(earningsDate, false).toUpperCase()} · ${String(options.earnings.timing || "").toUpperCase()}`;
         svg.appendChild(earningsLabel);
       }
@@ -689,13 +727,17 @@
           : 0;
         const grossMultiple = selectedStructure ? payoff / Number(selectedStructure.debitAsk) : NaN;
         const profitable = Number.isFinite(grossMultiple) && grossMultiple > 1;
-        const label = svgNode("text", { x: expiryX + 7, y: y(optionLevel(price)) + 4, class: `options-price-label${probability === .5 ? " median" : ""}${profitable ? " profitable" : ""}` });
-        const centeredPrice = optionLevel(price);
-        label.textContent = selectedStructure
-          ? `${labelText} · ${priceMoney(centeredPrice)} · ${number(grossMultiple, 2)}×`
-          : `${priceMoney(centeredPrice)} · ${labelText}`;
-        svg.appendChild(label);
+        const value = optionLevel(price);
+        captions.push({
+          py: y(value), value, caption: labelText,
+          kind: profitable ? "profitable" : "percentile",
+          detail: Number.isFinite(grossMultiple) ? `${number(grossMultiple, 2)}× payout` : "",
+        });
       });
+      const scaleLabel = svgNode("text", { x: expiryX + 32, y: margin.top - 12, class: "options-scale-label" });
+      scaleLabel.textContent = `SCALED TO ${state.distributionCenter.toUpperCase()}`;
+      optionOverlay.appendChild(scaleLabel);
+      labelOptionLevels(optionOverlay, captions, expiryX, margin.top, height - margin.bottom);
     }
 
     const line = spotRows.map((row, index) => `${index ? "L" : "M"}${x(row.d).toFixed(2)},${y(row.c).toFixed(2)}`).join(" ");
@@ -730,6 +772,7 @@
       svg.appendChild(group);
     });
 
+    if (options) svg.appendChild(optionOverlay);
     const labelCount = 5;
     for (let index = 0; index < labelCount; index += 1) {
       const labelMs = startMs + span * index / (labelCount - 1);
@@ -813,9 +856,15 @@
       text("chart-live", `${row.d}. ${spot ? `${spotCloseLabel} ${priceMoney(spot.c)}.` : priorSpot ? `Last spot ${priorSpot.d} at ${priceMoney(priorSpot.c)}.` : "Spot unavailable."}${peer ? ` ${peer.live ? "Live TradeXYZ" : peerCloseLabel} level ${priceMoney(peer.c)}.` : ""}${perp ? ` Perp total-return open ${priceMoney(perp.o)}, high ${priceMoney(perp.h)}, low ${priceMoney(perp.l)}, close ${priceMoney(perp.c)}.` : " Perp not yet available."}`);
     }
 
+    const hideTooltip = () => {
+      tooltip.hidden = true;
+      crosshair.setAttribute("visibility", "hidden");
+      focusDot.setAttribute("visibility", "hidden");
+    };
     svg.addEventListener("pointermove", (event) => {
       const rect = svg.getBoundingClientRect();
       const svgX = (event.clientX - rect.left) / rect.width * width;
+      if (options && svgX > x(dates.at(-1)) + 5) return hideTooltip();
       const timestamp = startMs + (svgX - margin.left) / plotWidth * span;
       let nearest = 0;
       let distance = Infinity;
@@ -825,7 +874,7 @@
       });
       focusAt(nearest, event.clientX - rect.left, event.clientY - rect.top);
     });
-    svg.addEventListener("pointerleave", () => { tooltip.hidden = true; crosshair.setAttribute("visibility", "hidden"); focusDot.setAttribute("visibility", "hidden"); });
+    svg.addEventListener("pointerleave", hideTooltip);
     stage.onkeydown = (event) => {
       if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
       event.preventDefault();
@@ -837,7 +886,8 @@
         const scroller = stage.closest(".chart-scroll");
         if (scroller && scroller.dataset.scrollWindow !== state.range) {
           const lastX = x(dates[dates.length - 1]) / width * scroller.scrollWidth;
-          scroller.scrollLeft = Math.max(0, lastX - scroller.clientWidth * .75);
+          if (scroller.dataset.optionSelected) revealOptionLevels();
+          else scroller.scrollLeft = Math.max(0, lastX - scroller.clientWidth * .75);
           scroller.dataset.scrollWindow = state.range;
         }
       });
@@ -1515,6 +1565,7 @@
         const center = button.dataset.distributionCenter;
         if (center !== "spot" && center !== "perp") return;
         state.distributionCenter = center;
+        revealOptionLevels();
         document.querySelectorAll("[data-distribution-center]").forEach((item) => {
           item.setAttribute("aria-pressed", String(item === button));
         });

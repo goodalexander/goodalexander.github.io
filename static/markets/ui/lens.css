@@ -23,7 +23,7 @@
 .legend i { width:22px;border-top:2px solid var(--blue) }
 .legend .perp { width:14px;height:10px;background:linear-gradient(to right,var(--green) 45%,transparent 45% 55%,var(--red) 55%);border:none }
 .legend .basket { border-top:2px dashed var(--gold) }
-.legend .fan { height:10px;background:#ded2e6;border:none }
+.legend .fan { height:10px;background:#d1bedf;border-block:2px solid var(--purple) }
 .chart-section button { cursor:pointer;color:var(--ink);background:transparent;border:1px solid var(--rule);font:500 14px var(--mono);padding:9px 16px }
 .chart-section button:hover { background:var(--paper-2) }
 .chart-section button[aria-pressed=true] { color:var(--paper);background:var(--ink);border-color:var(--ink) }
@@ -52,16 +52,27 @@
 .market-partial .market-wick { stroke:var(--ink);stroke-dasharray:3 2 }
 .market-crosshair,.ratio-crosshair,.ratio-baseline,.options-event-line,.options-expiry-line,.options-strike-line,.options-breakeven-line { stroke:var(--ink-2);stroke-dasharray:4 4;pointer-events:none }
 .market-focus-dot,.ratio-focus-dot { fill:var(--blue);stroke:var(--paper);stroke-width:2;pointer-events:none }
-.options-fan-band { fill:var(--purple);opacity:.1 }
-.options-fan-line { stroke:var(--purple);opacity:.58;stroke-width:1 }
-.options-fan-line.median { stroke:var(--ink);stroke-dasharray:3 5 }
-.options-profit-zone,.ratio-area { fill:var(--green);opacity:.07 }
-.options-loss-zone { fill:var(--red);opacity:.08 }
-.options-strike-line { stroke:var(--red) }
-.options-breakeven-line { stroke:var(--green) }
-.options-event-label,.options-price-label.median { fill:var(--ink) }
-.options-level-label,.options-price-label { font-size:12px }
-.options-price-label.profitable { fill:var(--green) }
+.options-fan-band { fill:var(--purple);opacity:.17 }
+.options-fan-line { stroke:#66348b;stroke-width:1.8 }
+.options-fan-line.median { stroke:var(--ink);stroke-width:2;stroke-dasharray:5 4 }
+.ratio-area { fill:var(--green);opacity:.07 }
+.options-profit-zone { fill:var(--green);opacity:.14 }
+.options-loss-zone { fill:var(--red);opacity:.11 }
+.options-event-label,.options-scale-label { fill:var(--ink);font:500 14px var(--mono) }
+.option-overlay { --strike:#ac311a;--breakeven:#00654b;pointer-events:none }
+.options-strike-line,.options-breakeven-line { stroke-width:2.8;vector-effect:non-scaling-stroke }
+.options-strike-line { stroke:var(--strike);stroke-dasharray:8 4 }
+.options-breakeven-line { stroke:var(--breakeven);stroke-dasharray:none }
+.option-caption { color:var(--ink) }
+.option-caption.strike { color:var(--strike) }
+.option-caption.breakeven,.option-caption.profitable { color:var(--breakeven) }
+.option-caption path { fill:none;stroke:currentColor;stroke-width:1.4;vector-effect:non-scaling-stroke }
+.option-caption text { fill:currentColor;font:500 16px var(--mono) }
+.option-caption .options-multiple { font-size:14px }
+@media(max-width:980px) {
+  .option-caption text { font-size:18px }
+  .option-caption .options-multiple { font-size:17px }
+}
 .ratio-line { stroke:var(--green) }
 .chart-tooltip { position:absolute;z-index:4;width:236px;padding:12px;background:#fffdf5;box-shadow:0 5px 18px #35230816;border:1px solid var(--rule);pointer-events:none;font:13px/1.4 var(--serif) }
 .tooltip-date { font:500 14px var(--mono);margin-bottom:6px }
