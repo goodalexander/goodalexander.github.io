@@ -372,14 +372,12 @@
       state.selectedStructureIndex = defaultIndex >= 0 ? defaultIndex : 0;
       rows.innerHTML = structures.map((play, index) => {
         const expiration = play.expiration || options.chain.expiration;
-        const expirationLabel = dateLabel(expiration, true);
-        const contractLines = play.structure === "long straddle"
-          ? [`Buy ${underlier} ${expirationLabel} ${priceMoney(play.call.strike)} call`, `Buy ${underlier} ${expirationLabel} ${priceMoney(play.put.strike)} put`]
-          : play.structure === "long put"
-          ? [`Buy ${underlier} ${expirationLabel} ${priceMoney(play.put.strike)} put`]
-          : [`Buy ${underlier} ${expirationLabel} ${priceMoney(play.call.strike)} call`];
-        const quoteLines = [play.call, play.put].filter(Boolean).map((leg) =>
-          `${leg.putCall === "PUT" ? "Put" : "Call"}: bid ${priceMoney(leg.bid)} · ask ${priceMoney(leg.ask)} · ${number(leg.spreadPct, 1)}% spread · ${Number(leg.openInterest).toLocaleString("en-US")} open interest · ${Number(leg.volume).toLocaleString("en-US")} volume`);
+        const expirationLabel = new Intl.DateTimeFormat("en-GB", {
+          day: "numeric", month: "short", year: "numeric", timeZone: "UTC"
+        }).format(new Date(expiration));
+        const strike = Number((play.call || play.put).strike).toLocaleString("en-US", { maximumFractionDigits: 4 });
+        const type = play.structure.replace(/^long /, "");
+        const contract = termMode ? `${play.targetDays / 30} mo · ${underlier} $${strike}` : `$${strike} ${type}`;
         const impliedVolPct = structureImpliedVolPct(play);
         const metricCells = termMode
           ? `<td><strong>${Number(play.combinedOpenInterest).toLocaleString("en-US")}</strong></td>
@@ -390,13 +388,17 @@
           : `<td><strong>${number(play.trailing12.averageGrossPayoutMultiple, 2)}×</strong></td>
              <td><strong>${number(impliedVolPct, 1)}%</strong></td>`;
         return `<tr data-structure-index="${index}" tabindex="0" aria-selected="${index === state.selectedStructureIndex}">
-          <td><input type="radio" name="earnings-structure" tabindex="-1" aria-label="Display ${escapeHtml(play.name)} payout"${index === state.selectedStructureIndex ? " checked" : ""}><strong>${escapeHtml(play.name)}</strong></td>
-          <td>${[...contractLines, ...quoteLines].map((line) => `<span>${escapeHtml(line)}</span>`).join("")}</td>
-          <td><strong>${priceMoney(play.debitAsk)}</strong></td>
+          <td><input type="radio" name="earnings-structure" tabindex="-1" aria-label="Display ${escapeHtml(play.name)} payout"${index === state.selectedStructureIndex ? " checked" : ""}><strong>${escapeHtml(contract)}</strong></td>
+          <td>${expirationLabel}</td>
           <td><strong>${Number(play.combinedVolume).toLocaleString("en-US")}</strong></td>
           ${metricCells}
         </tr>`;
       }).join("");
+
+      const headings = Array.from(rows.closest("table").querySelectorAll("th"), th => th.textContent);
+      for (const row of rows.rows) {
+        for (const cell of row.cells) cell.dataset.label = headings[cell.cellIndex];
+      }
 
       const selectStructure = (index) => {
         state.selectedStructureIndex = Math.max(0, Math.min(index, structures.length - 1));
@@ -423,9 +425,9 @@
     }
     const note = $("options-method-note");
     if (note && termMode) {
-      note.textContent = "The nearest paired quoted ATM call and put define each straddle. The combined ask determines its breakevens and option-implied expiration distribution. Spread, volume, and open interest are shown for each leg.";
+      note.textContent = "Each straddle pairs a call and a put at the same strike and expiry. Volume and open interest combine both legs.";
     } else if (note && history) {
-      note.textContent = "Payout equals expiration value divided by the total ask. Calls and puts are ranked by average gross payout across the recent replay; hit rate and volume break ties. Spread, volume, and open interest are shown for each leg. Wide spreads imply uncertainty in midpoint-based estimates. Historical option prices are not reconstructed.";
+      note.textContent = "Average payout compares the simulated value at expiry with the premium in the dated snapshot. The replay uses past earnings moves and does not reconstruct historical option prices.";
     }
   }
 

@@ -71,13 +71,16 @@
 .chart-section table { width:100%;border-collapse:collapse;text-align:right;font:400 14px/1.4 var(--mono) }
 .chart-section :is(th,td) { padding:12px 10px;border-bottom:1px solid var(--rule);white-space:nowrap }
 .chart-section th { position:sticky;top:0;background:var(--paper);z-index:1 }
-.chart-section :is(th,td):first-child,.historical-structure-table :is(th,td):nth-child(2) { text-align:left;padding-left:0 }
+.chart-section :is(th,td):first-child { text-align:left;padding-left:0 }
 .chart-section strong { font-weight:500 }
 .chart-section td small { color:var(--ink-3);font-size:11px }
 .chart-section td a { text-underline-offset:3px }
 .historical-table-scroll { max-height:420px }
-.historical-structure-table td span,.peer-table td:first-child>span { display:block;font:400 15px/1.35 var(--serif);white-space:normal;min-width:170px }
-.historical-structure-table td:nth-child(2) { min-width:310px }
+.peer-table td:first-child>span { display:block;font:400 15px/1.35 var(--serif);white-space:normal;min-width:170px }
+.historical-structure-table td:first-child { font:500 17px var(--serif) }
+.historical-structure-table td:nth-child(2) { color:var(--ink-2) }
+.chart-section .call-archive h2 { margin-bottom:.5em }
+.chart-section .call-archive .calls { margin-top:16px }
 .historical-structure-table tr[data-structure-index] { cursor:pointer }
 .historical-structure-table tr:hover,.historical-structure-table tr[aria-selected=true],.peer-target-row { background:var(--paper-2) }
 .historical-structure-table input { accent-color:var(--red);margin:0 9px }
@@ -111,8 +114,7 @@
   .chart-section button { padding:10px 14px }
   .legend { gap:6px 12px;font-size:14px }
   .chart-section :is(th,td) { padding:10px 6px;font-size:12px }
-  .chart-section :is(.historical-structure-table,.peer-table) td:first-child { white-space:normal;min-width:100px }
-  .historical-structure-table td:nth-child(2) { min-width:205px }
+  .chart-section .peer-table td:first-child { white-space:normal;min-width:100px }
   .peer-table td:first-child>span { min-width:100px }
   .earnings-options-summary,.funding-forecast-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .funding-forecast-grid p { grid-column:1/-1 }
@@ -128,3 +130,21 @@
 .legend-details .legend { margin-top:4px }
 .legend .oracle,.market-oracle { width:10px;height:10px;fill:none;stroke:var(--blue);stroke-width:2;outline:none }
 .legend .oracle { border:2px solid var(--blue);border-radius:50% }
+
+/* Keep the option and its results together on narrow screens. */
+@media(max-width:960px) {
+  .historical-table-scroll { max-height:none }
+  .historical-structure-table,.historical-structure-table tbody { display:block }
+  .historical-structure-table thead { position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden }
+  .historical-structure-table tr { display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:1px solid var(--rule);padding:10px 8px;gap:8px 0;align-items:baseline }
+  .historical-structure-table td { grid-column:span 2;text-align:left;padding:0;border:0;font-size:13px }
+  .historical-structure-table td:nth-child(-n+2) { grid-column:span 3 }
+  .historical-structure-table td:first-child { font-size:16px }
+  .historical-structure-table td:nth-child(2) { text-align:right;font-size:12px }
+  .historical-structure-table td:nth-child(n+3)::before { content:attr(data-label);display:block;color:var(--ink-3);font:400 12px var(--serif) }
+  .historical-structure-table td:nth-child(3n+4) { text-align:center }
+  .historical-structure-table td:nth-child(3n+5) { text-align:right }
+  .historical-structure-table input { margin:0 6px 0 0 }
+  .term-structure-table td:first-child { grid-column:span 4 }
+  .term-structure-table td:nth-child(2) { grid-column:span 2 }
+}

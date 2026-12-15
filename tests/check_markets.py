@@ -11,6 +11,7 @@ class Page(HTMLParser):
         super().__init__()
         self.links = set()
         self.ids = set()
+        self.id_order = []
         self.canonical = []
         self.coin = None
         self.feed(path.read_text())
@@ -23,6 +24,7 @@ class Page(HTMLParser):
             self.coin = a.get('data-coin')
         if 'id' in a:
             self.ids.add(a['id'])
+            self.id_order.append(a['id'])
         for key in ('href','src'):
             if key in a:
                 self.links.add(a[key])
@@ -48,6 +50,9 @@ for item in registry:
     assert {'status','market','market-search-input','instrument-select','mid-status'} <= p.ids
     assert {'chart','market-chart-stage','ratio-chart-stage','venues','onchain-table',
             'peer-panel-title','funding-forecast-7d','funding-forecast-1d'} <= p.ids
+    order = ['market-chart-stage', 'earnings-options-title', 'peer-panel-title', 'earnings-ledger-title',
+             'calls', 'funding-forecast-title', 'ratio-chart-stage', 'venues', 'market']
+    assert [key for key in p.id_order if key in order] == [key for key in order if key in p.ids], slug
     assert (directory/f'data/venues/{slug}.json').is_file()
     assert '/styles.css' in p.links
     assert not any('/ui/research.' in url for url in p.links)

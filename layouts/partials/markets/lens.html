@@ -41,6 +41,20 @@
         {{ end }}
         <p id="chart-live" class="sr-only" aria-live="polite"></p>
         {{ .Content }}
+        {{ with .Params.calls }}
+        <section class="note__body call-archive" aria-labelledby="calls">
+          <h2 id="calls">Earnings calls</h2>
+          <p class="explain">Briefings from the call transcripts, including guidance, management commentary and analyst questions.</p>
+          <div class="calls">
+          {{ range first 4 . }}{{ partial "markets/call.html" . }}{{ end }}
+          {{ if gt (len .) 4 }}
+            <details><summary>Earlier briefings ({{ sub (len .) 4 }})</summary>
+              {{ range after 4 . }}{{ partial "markets/call.html" . }}{{ end }}
+            </details>
+          {{ end }}
+          </div>
+        </section>
+        {{ end }}
         <section class="funding-forecast" aria-labelledby="funding-forecast-title">
           <header class="funding-forecast-head">
             <div>

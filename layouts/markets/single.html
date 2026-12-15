@@ -17,10 +17,10 @@
     <p class="byline">{{ if hasPrefix .Params.venuecoin "xyz:" }}Trade.xyz{{ else }}Hyperliquid{{ end }} perpetual mark · <span id="status">Connecting…</span> <time id="received"></time></p>
     <nav class="jump" aria-label="Asset research">
       <a href="#chart">Chart ↓</a>
-      {{ if .Params.calls }}<a href="#calls">Calls</a>{{ end }}
       {{ if .Params.options }}<a href="#earnings-options-title">Options</a>{{ end }}
       <a href="#peer-panel-title">Peers</a>
       {{ if .Params.reactions }}<a href="#earnings-ledger-title">Reactions</a>{{ end }}
+      {{ if .Params.calls }}<a href="#calls">Calls</a>{{ end }}
       <a href="#funding-forecast-title">Funding</a>
       <a href="#ratio-title">Ratio</a>
       <a href="#market">Data</a>
@@ -28,28 +28,11 @@
     </nav>
   </header>
 
+  {{ partial "markets/lens.html" . }}
   <div class="note__body">
     {{ with site.GetPage (printf "/trade-ideas/%s" .File.ContentBaseName) }}
     <p class="related-note"><span class="label">Trade idea · {{ .Date.Format "2 Jan 2006" }}</span><a href="{{ .RelPermalink }}">{{ .Title }} ↗</a></p>
     {{ end }}
-    {{ with .Params.calls }}
-    <section aria-labelledby="calls">
-      <h2 id="calls">Earnings calls</h2>
-      <p class="explain">Briefings from the call transcripts, including guidance, management commentary and analyst questions.</p>
-      <div class="calls">
-      {{ range first 4 . }}{{ partial "markets/call.html" . }}{{ end }}
-      {{ if gt (len .) 4 }}
-        <details><summary>Earlier briefings ({{ sub (len .) 4 }})</summary>
-          {{ range after 4 . }}{{ partial "markets/call.html" . }}{{ end }}
-        </details>
-      {{ end }}
-      </div>
-    </section>
-    {{ end }}
-
-  </div>
-  {{ partial "markets/lens.html" . }}
-  <div class="note__body">
     <section aria-labelledby="market">
       <h2 id="market">Market data</h2>
       <dl class="figures">

@@ -1,5 +1,6 @@
 """Run against a locally served Hugo build with Playwright and Chromium installed."""
 import json
+import re
 import os
 import sys
 from pathlib import Path
@@ -35,6 +36,13 @@ with sync_playwright() as pw:
     page.wait_for_selector('#market-chart-stage svg')
     page.wait_for_selector('#ratio-chart-stage svg')
     assert not page.locator('#venues').evaluate('(el) => el.open')
+    options = page.locator('.earnings-options-panel')
+    if options.is_visible():
+        assert not re.search(r'\b(?:bid|ask|offer|spread)s?\b', options.inner_text(), re.I)
+        assert page.locator('.historical-table-scroll').evaluate('el => el.scrollWidth <= el.clientWidth')
+        row = options.locator('[data-structure-index]').last
+        row.press('Enter')
+        assert row.get_attribute('aria-selected') == 'true'
     page.locator('[data-range="3M"]').click()
     assert page.locator('[data-range="3M"]').get_attribute('aria-pressed') == 'true'
     page.locator('#market-chart-stage').press('Home')

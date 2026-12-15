@@ -75,11 +75,20 @@ def research_tables(source, slug, calls):
     body = re.sub(r'(\d{4}-\d\d-\d\d)T[\d:.]+Z',r'\1',body)
     body = body.replace('Kimi K3 · Market Lens universe','Peer comparison').replace('Kimi K3 · chained quarter context','Earnings history')
     body = body.replace('Current risk-neutral','Snapshot of the risk-neutral').replace('Current listed-options','Dated listed-options')
+    # Keep the option selector compact. Historical payout calculations still use the full chain.
+    body = body.replace('<th>What you buy</th><th>Total ask</th>', '<th>Expiry</th>')
+    body = body.replace('<th>Term</th><th>Expiry</th>', '<th>Straddle</th><th>Expiry</th>')
+    body = body.replace('colspan="6">Replaying', 'colspan="5">Replaying')
+    body = body.replace('colspan="9">Loading ATM', 'colspan="8">Loading ATM')
+    body = body.replace('Snapshot of the risk-neutral distribution plus quoted structures replayed around prior earnings.',
+                        'Select a trade to see its payout on the chart.')
+    body = re.sub(r'<header>\s*<div><span>[^<]+</span><h3 id="historical-plays-title">.*?</header>', '', body, flags=re.S)
+    body = body.replace('aria-labelledby="historical-plays-title"', 'aria-label="Option strategies"')
     body = body.replace('24h perp changes loading from Hyperliquid','24h changes unavailable until connected')
     body = body.replace('<tr ', '\n<tr ').replace('</tr><tr>', '</tr>\n<tr>')
     if re.search(r'<(script|iframe|object|embed|style|details|link|form)\b|\son\w+\s*=|javascript:|{{|href="(?!/markets/[a-z0-9-]+/(?:calls/[\d-]+/)?")',body,re.I):
         raise ValueError('Unrecognized markup for '+slug)
-    return '\n'+body+'\n'
+    return '\n'+'\n'.join(line.rstrip() for line in body.splitlines())+'\n'
 
 
 def publish(packet, source):
