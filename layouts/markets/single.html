@@ -53,11 +53,6 @@
       </table>
     </section>
     {{ end }}
-    {{ with index site.Data.marketreports .File.ContentBaseName }}
-    <section><h2>Published research</h2>
-      {{ range . }}<p><span class="label">{{ time.Format "2 Jan 2006" .date }}</span><br><a href="{{ .url }}">{{ .title }} ↗</a></p>{{ end }}
-    </section>
-    {{ end }}
     {{ with .Params.peers }}
     <section><h2>Related markets</h2><p>{{ range $i,$symbol := . }}{{ if $i }} · {{ end }}<a href="/markets/{{ lower $symbol }}/">{{ $symbol }}</a>{{ end }}</p></section>
     {{ end }}
@@ -69,8 +64,6 @@
     <script defer src="/markets/ui/search.js?v=3"></script>
     <div class="note__cta market-links">
       <a href="/markets/">All markets</a>
-      <a href="/markets/portfolio/">Portfolio</a>
-      <a href="/markets/posts/">Research archive</a>
       <a href="/markets/data/{{ .File.ContentBaseName }}.json">Research data (JSON)</a>
     </div>
   </div>

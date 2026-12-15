@@ -53,15 +53,10 @@ the latest briefing and the archive of earlier calls after deployment.
 
 ## Additional market tools
 
-The public Corbanu build at the revision above also supplied the published portfolio, research
-archive, index tools, API interface, terminal instructions, AI capital stack and on-chain directory.
-The routes are under /markets/ to keep the existing /api/ and publication archive separate.
-The tool pages use the publication header and are excluded from the asset universe.
-Portfolio marks, statistics and ledger are an edition and should be imported together.
-The tracker refreshes supported perpetual marks and benchmark candles in the browser.
-The API and indexes use api.corbanu.com. Browser sessions and wallet connections are origin specific.
-For smoke tests open the public index library, expand holdings, search and check catalog choices.
-Leave order submission, sign-in, publication, wallet approval and billing to the account owner.
+The index library, builder, saved indexes and on-chain directory use the publication header.
+The index tools still use api.corbanu.com for index operations. Browser sessions and wallet
+connections are origin specific. Check the public library and catalog without submitting orders.
 
-Updating the live quote does not regenerate the historical research, options, funding projections,
-call notes, portfolio ledger or the standalone snapshots. Those require a new build and publication.
+Keep the retired Corbanu reports, portfolio, AI capital stack, terminal and API pages
+and their downloads out of the site build. Rebuild into an empty destination when checking
+removals. The main publication archive, model API and asset earnings briefings are separate.

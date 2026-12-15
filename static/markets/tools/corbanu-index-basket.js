@@ -23,7 +23,7 @@
   const status = node("p", "Loading index…");
   status.setAttribute("role", "status");
   const detail = node("section");
-  const keyLabel = node("label", "Corbanu API key (for a private index or creator actions)", "field-label");
+  const keyLabel = node("label", "Corbanu account key (for a private index or creator actions)", "field-label");
   const key = node("input");
   key.type = "password";
   key.value = window.CorbanuIndexSession?.key || "";
