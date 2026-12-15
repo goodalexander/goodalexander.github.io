@@ -70,6 +70,9 @@ jobs:
           HUGO_ENV: production
         run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
 
+      - name: Add Google Analytics to published pages
+        run: python3 scripts/add_google_analytics.py public
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

@@ -45,6 +45,9 @@ jobs:
       - name: Verify homepage index
         run: python3 scripts/test_homepage_index.py public
         
+      - name: Add Google Analytics to published pages
+        run: python3 scripts/add_google_analytics.py public
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
