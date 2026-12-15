@@ -1,7 +1,17 @@
 {{ define "main" }}
 <article class="wrap profile">
   <header class="note__head">
-    <p class="label note__meta"><a href="/markets/">Markets</a> · {{ .Params.categoryname }} · {{ .Params.ticker }}</p>
+    <p class="label note__meta"><a href="/markets/">Markets</a> · {{ .Params.categoryname }} ·
+      <select id="instrument-select" aria-label="Switch asset by category">
+        {{ range slice "Stocks" "Commodities" "Crypto" }}
+          <optgroup label="{{ . }}">
+            {{ range sort (where $.CurrentSection.RegularPages "Params.categoryname" .) "Params.ticker" }}
+              <option value="{{ .RelPermalink }}" title="{{ .Params.assetname }}" {{ if eq .RelPermalink $.RelPermalink }}selected{{ end }}>{{ .Params.ticker }}</option>
+            {{ end }}
+          </optgroup>
+        {{ end }}
+      </select>
+    </p>
     <h1 class="note__title">{{ .Params.assetname }}</h1>
     <p class="note__dek quote"><span data-price>—</span> <span data-change>—</span> <span>over 24 hours</span></p>
     <p class="byline">{{ if hasPrefix .Params.venuecoin "xyz:" }}Trade.xyz{{ else }}Hyperliquid{{ end }} perpetual mark · <span id="status">Connecting…</span> <time id="received"></time></p>

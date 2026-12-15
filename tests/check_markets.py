@@ -45,7 +45,7 @@ for item in registry:
     assert p.coin == item['rawSymbol']
     assert item['url'] in sitemap
     assert p.canonical == [item['url']] == Page(root/slug/'index.html').canonical
-    assert {'status','market','market-search-input'} <= p.ids
+    assert {'status','market','market-search-input','instrument-select','mid-status'} <= p.ids
     assert {'chart','market-chart-stage','ratio-chart-stage','venues','onchain-table',
             'peer-panel-title','funding-forecast-7d','funding-forecast-1d'} <= p.ids
     assert (directory/f'data/venues/{slug}.json').is_file()

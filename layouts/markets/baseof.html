@@ -24,10 +24,10 @@
 {{ else if not .Params.day }}
 <link rel="alternate" type="application/json" href="/markets/data/{{ if .IsPage }}{{ .File.ContentBaseName }}{{ else }}universe{{ end }}.json">
 {{ if .Params.venuecoin }}
-<link rel="stylesheet" href="/markets/ui/lens.css?v=1">
-<script defer src="/markets/ui/lens.js?v=1"></script>
+<link rel="stylesheet" href="/markets/ui/lens.css?v=2">
+<script defer src="/markets/ui/lens.js?v=2"></script>
 {{ end }}
-<script defer src="/markets/ui/quotes.js?v=4"></script>
+<script defer src="/markets/ui/quotes.js?v=5"></script>
 {{ end }}
 </head>
 <body {{ if .Params.venuecoin }}data-market-slug="{{ .File.ContentBaseName }}"{{ end }} {{ with .Params.venuecoin }}data-coin="{{ . }}"{{ end }}>

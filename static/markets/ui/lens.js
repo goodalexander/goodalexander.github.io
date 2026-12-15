@@ -539,6 +539,12 @@
     const span = Math.max(endMs - startMs, 86400000);
     const x = (date) => margin.left + (new Date(`${date}T00:00:00Z`).getTime() - startMs) / span * plotWidth;
     const values = spotRows.map((row) => row.c);
+    // An independent reference marker keeps cash history and the return ratio intact.
+    const oracle = latestQuote && Number(latestQuote.oraclePx);
+    const lastCandle = perpRows.at(-1);
+    const showOracle = lastCandle?.live && Number.isFinite(oracle) && oracle > 0;
+    $("oracle-key").hidden = !showOracle;
+    if (showOracle) values.push(oracle);
     perpRows.forEach((row) => values.push(row.l, row.h));
     peerRows.forEach((row) => values.push(row.c));
     const lastSpotLevel = Number(spotRows[spotRows.length - 1].c);
@@ -690,6 +696,13 @@
     const livePeer = peerRows.length && peerRows[peerRows.length - 1].live ? peerRows[peerRows.length - 1] : null;
     if (livePeer) svg.appendChild(svgNode("circle", { cx: x(livePeer.d), cy: y(livePeer.c), r: 4.2, class: "market-peer-live" }));
 
+    if (showOracle) {
+      const point = svgNode("circle", { cx:x(lastCandle.d), cy:y(oracle), r:6, class:"market-oracle" });
+      const title = svgNode("title", {});
+      title.textContent = "Oracle reference " + priceMoney(oracle);
+      point.appendChild(title);
+      svg.appendChild(point);
+    }
     const candleWidth = candleWidthForRows(perpRows, x, plotWidth);
     perpRows.forEach((row) => {
       const px = x(row.d);
@@ -766,6 +779,7 @@
       tooltip.innerHTML = [
         `<div class="tooltip-date">${dateLabel(row.d, true).toUpperCase()}</div>`,
         spot ? `<div class="tooltip-row spot"><span>${escapeHtml(spotCloseLabel)}</span><strong>${priceMoney(spot.c)}</strong></div>` : '<div class="tooltip-row spot"><span>Spot</span><strong>No spot observation</strong></div>',
+        showOracle && perp === lastCandle ? `<div class="tooltip-row"><span>Oracle reference</span><strong>${priceMoney(oracle)}</strong></div>` : "",
         spotPrecision ? `<p class="tooltip-precision">${spotPrecision}</p>` : "",
         peer ? `<div class="tooltip-row peer"><span>${peer.live ? "Live Hyperliquid peer basket" : escapeHtml(peerCloseLabel)}</span><strong>${priceMoney(peer.c)}</strong></div>` : "",
         peer && peer.viewAnchor ? `<p class="tooltip-precision">Peer basket anchored to ${data.symbol} on ${dateLabel(peer.viewAnchor, true)}</p>` : "",

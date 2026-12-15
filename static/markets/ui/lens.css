@@ -119,3 +119,12 @@
   .earnings-options-summary strong,.funding-horizon strong { font-size:16px }
   .chart-section .chart-disclosure { margin-top:10px }
 }
+#instrument-select { background:var(--paper);color:var(--ink);font:inherit;letter-spacing:inherit;cursor:pointer;border:none;border-bottom:1px solid var(--rule);padding:3px 0;field-sizing:content }
+.mid-readout { font:400 14px/1.6 var(--mono);color:var(--ink-2) }
+.mid-readout strong { color:var(--ink) }
+.mid-readout small { display:block;color:var(--ink-3) }
+.stale .mid-readout :is(small,strong) { color:var(--red) }
+.legend-details summary { margin-top:8px;cursor:pointer;font-size:15px;color:var(--ink-3) }
+.legend-details .legend { margin-top:4px }
+.legend .oracle,.market-oracle { width:10px;height:10px;fill:none;stroke:var(--blue);stroke-width:2;outline:none }
+.legend .oracle { border:2px solid var(--blue);border-radius:50% }

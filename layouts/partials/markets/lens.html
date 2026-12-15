@@ -3,12 +3,20 @@
         <header class="chart-head">
           <div>
             <div class="chart-title-row"><h2 id="chart-title">{{ .Params.ticker }} total returns</h2></div>
-            <div class="legend" aria-label="Chart legend">
+            <details class="legend-details" open>
+              <summary>Chart legend</summary>
+              <div class="legend" aria-label="Chart legend">
               <span><i class="perp"></i>Perpetual</span>
               <span><i class="spot"></i>{{ if .Params.proxy }}{{ .Params.reference }} proxy{{ else }}Spot{{ end }}</span>
               <span><i class="basket"></i>Weighted peers</span>
+              <span id="oracle-key" hidden><i class="oracle"></i>Oracle</span>
               {{ if .Params.options }}<span class="option-key"><i class="fan"></i>Implied range</span>{{ end }}
-            </div>
+              </div>
+            </details>
+          </div>
+          <div class="mid-readout">
+            <span id="mid-source">Perpetual mid</span> <strong data-mid>—</strong> <span data-midchange>—</span> · 24h
+            <small id="mid-status"></small>
           </div>
           <div class="range-controls" role="group" aria-label="Chart window">
             <button type="button" data-range="3M" aria-pressed="false">3M</button>

@@ -40,6 +40,9 @@ with sync_playwright() as pw:
     page.locator('#market-chart-stage').press('Home')
     assert page.locator('#market-chart-stage .chart-tooltip').is_visible()
     page.wait_for_selector('#status.ok')
+    assert page.locator('#instrument-select option').count() == len(json.loads(registry)['instruments'])
+    assert page.locator('#instrument-select').input_value() == '/markets/btc/'
+    assert page.locator('[data-mid]').inner_text() == '$99.00'
     assert page.locator('[data-price]').inner_text() == '$99.00'
     assert page.locator('[data-change]').inner_text() == '-1.00%'
     assert page.evaluate('document.documentElement.scrollWidth') <= 375

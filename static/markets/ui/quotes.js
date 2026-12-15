@@ -19,7 +19,7 @@
     if (!cell) return;
     cell.textContent = formatted;
     row.dataset["value" + key] = String(value);
-    if (["change","gap","week","gapweek","apr"].includes(key)) cell.className = value > 0 ? "up" : value < 0 ? "down" : "";
+    if (["change","midchange","gap","week","gapweek","apr"].includes(key)) cell.className = value > 0 ? "up" : value < 0 ? "down" : "";
   }
   function record(symbol, ctx, source, sent) {
     const row = assets.get(symbol);
@@ -35,7 +35,14 @@
     show(row, "interest", interest, compact(interest));
     show(row, "oracle", +ctx.oraclePx, usd(+ctx.oraclePx));
     show(row, "funding", funding, percentage(funding, 5));
-    if (coin) window.dispatchEvent(new CustomEvent("markets:quote", {detail:ctx}));
+    if (coin) {
+      const mid = +ctx.midPx > 0 ? +ctx.midPx : price;
+      const move = +ctx.prevDayPx > 0 ? (mid / ctx.prevDayPx - 1) * 100 : NaN;
+      $("mid-source").textContent = +ctx.midPx > 0 ? "Perpetual mid" : "Perpetual mark";
+      show(row, "mid", mid, usd(mid));
+      show(row, "midchange", move, percentage(move, 2));
+      window.dispatchEvent(new CustomEvent("markets:quote", {detail:ctx}));
+    }
     latest.set(symbol, {at: Date.now(), source});
   }
 
@@ -54,6 +61,7 @@
     state.classList.toggle("ok", fresh === assets.size);
     state.textContent = fresh ? coin ? latest.get(coin).source === "stream" ? "Live" : "Latest snapshot" :
       fresh + " / " + assets.size + " current" : newest ? "Stale · last received" : "Prices unavailable";
+    if (coin) $("mid-status").textContent = state.textContent + (newest ? " · " + clock(newest) : "");
     if (newest) {
       $("received").dateTime = new Date(newest).toISOString();
       $("received").textContent = (fresh ? "" : new Date(newest).toISOString().slice(0,10) + " ") + clock(newest);
@@ -214,6 +222,11 @@
   }
   function resume() { poll(); connect(); }
   if (!coin) directory();
+  else {
+    const picker = $("instrument-select");
+    picker.onchange = () => { window.location.assign(picker.value); };
+    window.addEventListener("pageshow", () => { picker.value = window.location.pathname; });
+  }
   resume();
   setInterval(poll, 20000);
 
