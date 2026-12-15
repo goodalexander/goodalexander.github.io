@@ -65,14 +65,21 @@
     }).format(value);
   }
 
+  // The historical series uses New York trading dates, including weekends for perps.
+  const marketDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/New_York" });
+  function canExtendHistory(data, day) {
+    const gap = Date.parse(day) - Date.parse(data.perp.at(-1)?.d);
+    return gap === 0 || (gap === 86400000 && !data.perp.at(-1).live);
+  }
+
   function upsertLivePerpCandle(data, price, now) {
     const rows = data && Array.isArray(data.perp) ? data.perp : [];
     const observedAt = now instanceof Date ? now : new Date();
     const currentPrice = Number(price);
     if (!rows.length || !(currentPrice > 0) || Number.isNaN(observedAt.getTime())) return false;
-    const today = observedAt.toISOString().slice(0, 10);
+    const today = marketDate.format(observedAt);
     const last = rows[rows.length - 1];
-    if (!last || String(last.d || "") > today) return false;
+    if (!canExtendHistory(data, today)) return false;
 
     let row = last;
     if (String(last.d || "") < today) {
@@ -211,7 +218,7 @@
     if (!Number.isFinite(level) || level <= 0) return null;
     const observedAt = now instanceof Date ? now : new Date();
     return {
-      d: observedAt.toISOString().slice(0, 10),
+      d: marketDate.format(observedAt),
       c: level,
       n: peerCount,
       live: true,
@@ -778,9 +785,11 @@
       const spotPrecision = spot && spot.t
         ? `Spot ${spot.s === "live_partial" ? "live through" : "observed through"} ${timestampLabel(spot.t)} UTC`
         : "";
+      const priorSpot = !spot && spotRows.findLast(point => point.d < row.d);
       tooltip.innerHTML = [
         `<div class="tooltip-date">${dateLabel(row.d, true).toUpperCase()}</div>`,
-        spot ? `<div class="tooltip-row spot"><span>${escapeHtml(spotCloseLabel)}</span><strong>${priceMoney(spot.c)}</strong></div>` : '<div class="tooltip-row spot"><span>Spot</span><strong>No spot observation</strong></div>',
+        spot ? `<div class="tooltip-row spot"><span>${escapeHtml(spotCloseLabel)}</span><strong>${priceMoney(spot.c)}</strong></div>` :
+          priorSpot ? `<div class="tooltip-row spot"><span>Last spot · ${dateLabel(priorSpot.d, true)}</span><strong>${priceMoney(priorSpot.c)}</strong></div>` : "",
         showOracle && perp === lastCandle ? `<div class="tooltip-row"><span>Oracle reference</span><strong>${priceMoney(oracle)}</strong></div>` : "",
         spotPrecision ? `<p class="tooltip-precision">${spotPrecision}</p>` : "",
         peer ? `<div class="tooltip-row peer"><span>${peer.live ? "Live Hyperliquid peer basket" : escapeHtml(peerCloseLabel)}</span><strong>${priceMoney(peer.c)}</strong></div>` : "",
@@ -801,7 +810,7 @@
       const left = viewport.scrollLeft;
       tooltip.style.left = `${Math.min(Math.max(cssX + 14, left + 4), left + viewport.clientWidth - tooltip.offsetWidth - 4)}px`;
       tooltip.style.top = `${Math.min(Math.max(cssY - 78, 8), stageRect.height - tooltip.offsetHeight - 8)}px`;
-      text("chart-live", `${row.d}. ${spot ? `${spotCloseLabel} ${priceMoney(spot.c)}.` : "No spot observation."}${peer ? ` ${peer.live ? "Live TradeXYZ" : peerCloseLabel} level ${priceMoney(peer.c)}.` : ""}${perp ? ` Perp total-return open ${priceMoney(perp.o)}, high ${priceMoney(perp.h)}, low ${priceMoney(perp.l)}, close ${priceMoney(perp.c)}.` : " Perp not yet available."}`);
+      text("chart-live", `${row.d}. ${spot ? `${spotCloseLabel} ${priceMoney(spot.c)}.` : priorSpot ? `Last spot ${priorSpot.d} at ${priceMoney(priorSpot.c)}.` : "Spot unavailable."}${peer ? ` ${peer.live ? "Live TradeXYZ" : peerCloseLabel} level ${priceMoney(peer.c)}.` : ""}${perp ? ` Perp total-return open ${priceMoney(perp.o)}, high ${priceMoney(perp.h)}, low ${priceMoney(perp.l)}, close ${priceMoney(perp.c)}.` : " Perp not yet available."}`);
     }
 
     svg.addEventListener("pointermove", (event) => {
@@ -1524,7 +1533,9 @@
   function applyContexts() {
     if (!latestContexts || !state.data) return;
     renderPeerPerformance(latestContexts, new Date());
-    state.livePeerRow = computeLivePeerRow(state.data, latestContexts, new Date());
+    const now = new Date();
+    state.livePeerRow = canExtendHistory(state.data, marketDate.format(now))
+      ? computeLivePeerRow(state.data, latestContexts, now) : null;
     scheduleLiveChartRender();
   }
   window.addEventListener("markets:quote", e => { latestQuote = e.detail; applyQuote(); });
@@ -1535,8 +1546,12 @@
     wireRanges();
     wireDistributionCenter();
     try {
-      const data = await json(`/markets/data/${slug}.json`);
+      const version = page.dataset.historyVersion;
+      const data = await json(`/markets/data/${slug}.json?v=${encodeURIComponent(version)}`);
       if (data.rawSymbol !== page.dataset.coin) throw new Error("Instrument mismatch");
+      if (data.generatedAt !== version || !canExtendHistory(data, marketDate.format(new Date()))) {
+        text("chart-disclosure", `Spot through ${dateLabel(data.spot.at(-1).d, true)}. Perpetual through ${dateLabel(data.perp.at(-1).d, true)}. History update pending. Live quotes appear separately.`);
+      }
       state.data = data;
       updateCopy(data);
       applyContexts();

@@ -1,4 +1,5 @@
 """Run against a locally served Hugo build with Playwright and Chromium installed."""
+from datetime import date, datetime, timedelta, timezone
 import json
 import re
 import os
@@ -56,5 +57,27 @@ with sync_playwright() as pw:
     assert page.evaluate('document.documentElement.scrollWidth') <= 375
     page.context.set_offline(True)
     page.wait_for_function("document.querySelector('#status').textContent.includes('Stale')")
+    # Replay a quotation against an old snapshot. A live quote must never
+    # create a multi-day jump or turn a missing cash close into an oracle close.
+    nvda = json.loads((Path(__file__).resolve().parents[1]/'static/markets/data/nvda.json').read_bytes())
+    end = date.fromisoformat(nvda['perp'][-1]['d'])
+    for offset in (0, 1, 6):
+        p = browser.new_page()
+        p.add_init_script('window.WebSocket = undefined')
+        p.route('**/*', lambda r: r.continue_() if r.request.url.startswith(base+'/') else r.abort())
+        # At 01:00 UTC the New York trading date is still the previous day.
+        p.clock.set_fixed_time(datetime.combine(end + timedelta(days=offset+1), datetime.min.time(),
+                                                tzinfo=timezone.utc) + timedelta(hours=1))
+        p.goto(base+'/markets/nvda/')
+        p.wait_for_selector('#market-chart-stage svg')
+        p.evaluate("""window.dispatchEvent(new CustomEvent('markets:quote',
+          {detail:{midPx:'119.53',oraclePx:'119.40'}}))""")
+        p.wait_for_timeout(1000)
+        p.locator('#market-chart-stage').press('End')
+        last = p.locator('#chart-live').text_content()
+        assert last.startswith(str(end + timedelta(days=int(offset == 1)))), last
+        assert p.locator('#oracle-key').is_visible() == (offset == 1)
+        assert ('update pending' in p.locator('#chart-disclosure').inner_text()) == (offset == 6)
+        p.close()
     browser.close()
 print('Early search, missing history, fallback quotes, mobile width and stale status passed')

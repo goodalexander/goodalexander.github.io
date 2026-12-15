@@ -31,7 +31,7 @@
             <div class="chart-loading">Loading spot and swap history…</div>
           </div>
         </div>
-        <p class="chart-disclosure" id="chart-disclosure">History through {{ time.Format "2 January 2006" .Params.through }}. The outlined live candle tracks the perpetual mid or mark since page load. It excludes funding since the last historical close. {{ if .Params.proxy }}{{ .Params.reference }} returns are scaled to {{ .Params.ticker }} prices.{{ end }}</p>
+        <p class="chart-disclosure" id="chart-disclosure">{{ if eq .Params.spotthrough .Params.perpthrough }}History through {{ time.Format "2 January 2006" .Params.through }}.{{ else }}Spot through {{ time.Format "2 January 2006" .Params.spotthrough }}. Perpetual through {{ time.Format "2 January 2006" .Params.perpthrough }}.{{ end }} The outlined live candle tracks the perpetual mid or mark since page load. It excludes funding since the last historical close. {{ if .Params.proxy }}{{ .Params.reference }} returns are scaled to {{ .Params.ticker }} prices.{{ end }}</p>
         {{ if .Params.options }}
         <div class="distribution-center-controls" role="group" aria-label="Options distribution center">
           <span><b id="selected-structure-label">Selected payout</b> · Center on</span>

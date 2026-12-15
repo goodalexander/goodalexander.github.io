@@ -114,6 +114,8 @@ def publish(packet, source):
         item['profileData'] = f'https://goodalexander.com/markets/data/{filename}'
         meta = dict(title=f'{name} ({symbol})', ticker=symbol, venuecoin=item['rawSymbol'],
                     assetname=name, categoryname=item['category'], through=item['endDate'],
+                    spotthrough=data['spot'][-1]['d'], perpthrough=data['perp'][-1]['d'],
+                    historyversion=data['generatedAt'],
                     description=f'{name} perpetual mark, funding, historical returns and related markets.',
                     aliases=[f'/{slug}/'], returns=returns(data), reference=data['spotReferenceSymbol'],
                     proxy=data['spotDisplay']['mode']!='raw_terminal_price',
