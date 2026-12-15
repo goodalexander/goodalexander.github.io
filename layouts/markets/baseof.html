@@ -1,34 +1,29 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="e">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ .Title }} · goodalexander</title>
+<title>{{ .Title }}{{ with .Params.day }} · {{ time.Format "2 Jan 2006" . }}{{ end }} · goodalexander</title>
 <meta name="description" content="{{ .Description }}">
+<meta name="theme-color" content="#f6f2e6">
 <meta property="og:title" content="{{ .Title }} · goodalexander">
 <meta property="og:description" content="{{ .Description }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <link rel="canonical" href="{{ .Permalink }}">
 <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/markets/ui/markets.css?v=3">
+{{ if not .Params.day }}
 <link rel="alternate" type="application/json" href="/markets/data/{{ if .IsPage }}{{ .File.ContentBaseName }}{{ else }}universe{{ end }}.json">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-{{ if .IsPage }}<link rel="stylesheet" href="/markets/ui/research.css">{{ end }}
-<link rel="stylesheet" href="/markets/ui/markets.css">
-<script defer src="/markets/ui/quotes.js"></script>
-{{ if .IsPage }}<script defer src="/markets/ui/search.js?v=2"></script><script defer src="/markets/ui/research.js?v=2"></script>{{ end }}
+<script defer src="/markets/ui/quotes.js?v=3"></script>
+{{ end }}
 </head>
-<body {{ if .IsPage }}data-market-slug="{{ .File.ContentBaseName }}" data-market-version="{{ .Params.revision }}" data-coin="{{ .Params.venuecoin }}"{{ end }}>
-<a class="skip" href="#main">Skip to markets</a>
-<div class="paper">
-<header class="mast spread">
-  <a class="mast-name" href="/"><img src="/brand/ga-mark.svg" alt="" width="45" height="29">goodalexander</a>
-  <nav aria-label="Primary"><a href="/#commentary">Commentary</a><a href="/trade-ideas/">Trade ideas</a><a href="/markets/" aria-current="{{ if .IsPage }}true{{ else }}page{{ end }}">Markets</a><a href="/api/">API</a></nav>
-</header>
-</div>
-<main id="main">{{ block "main" . }}{{ end }}</main>
-<div class="paper"><div class="spread colophon">
-<a href="/markets/">All markets</a> · <a href="/markets/data/universe.json">Asset directory JSON</a> · <a href="/disclaimer/">Disclaimer</a>
-<p>Perpetual marks come from Hyperliquid, including Trade.xyz markets. Marks can diverge from the underlying asset and executable prices. Times are UTC. Research only.</p>
-</div></div>
+<body {{ with .Params.venuecoin }}data-coin="{{ . }}"{{ end }}>
+{{ partial "publication/header.html" . }}
+<main id="main" class="note">{{ block "main" . }}{{ end }}</main>
+{{ partial "publication/footer.html" . }}
 </body>
 </html>

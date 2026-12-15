@@ -8,7 +8,7 @@
     "Crypto"
   ],
   "transcriptQuarterTarget": 18,
-  "transcriptBriefingCount": 357,
+  "transcriptBriefingCount": 356,
   "instruments": [
     {
       "slug": "btc",
@@ -662,7 +662,7 @@
       "perpStart": "2025-12-06",
       "endDate": "2026-12-09",
       "peerMapped": true,
-      "transcriptBriefingCount": 18,
+      "transcriptBriefingCount": 17,
       "url": "https://goodalexander.com/markets/tsla/",
       "profileData": "https://goodalexander.com/markets/data/tsla.json"
     },
@@ -682,5 +682,7 @@
       "url": "https://goodalexander.com/markets/xyz100/",
       "profileData": "https://goodalexander.com/markets/data/xyz100.json"
     }
-  ]
+  ],
+  "uniqueBriefingCount": 338,
+  "briefingsGeneratedAt": "2026-12-09T21:42:36.421702Z"
 }

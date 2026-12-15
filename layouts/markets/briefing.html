@@ -1,0 +1,14 @@
+{{ define "main" }}
+<article class="wrap">
+  <header class="note__head">
+    <p class="label note__meta"><a href="/markets/{{ lower .Params.ticker }}/#calls">{{ .Params.ticker }} earnings calls</a> · <time datetime="{{ .Params.day }}">{{ time.Format "2 Jan 2006" .Params.day }}</time></p>
+    <h1 class="note__title">{{ .Title }}</h1>
+    <p class="note__dek">Earnings call briefing</p>
+  </header>
+  <div class="note__body briefing">
+    <p class="caption">AI-generated summary of the call. Check the company’s original disclosures before relying on individual figures.</p>
+    {{ .Content }}
+    <p class="note__cta"><a href="/markets/{{ lower .Params.ticker }}/#calls">← All {{ .Params.assetname }} briefings</a></p>
+  </div>
+</article>
+{{ end }}

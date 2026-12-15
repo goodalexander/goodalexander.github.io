@@ -5,117 +5,41 @@
   "assetname": "Solana",
   "categoryname": "Crypto",
   "through": "2026-12-09",
-  "description": "Solana perpetual mark, daily change, trading volume, funding and historical returns.",
+  "description": "Solana perpetual mark, funding, historical returns and related markets.",
   "aliases": [
     "/sol/"
   ],
-  "revision": "3528db7e2aab"
+  "returns": [
+    {
+      "start": "2026-12-02",
+      "end": "2026-12-09",
+      "spot": "-14.22%",
+      "perp": "-14.49%"
+    },
+    {
+      "start": "2026-11-09",
+      "end": "2026-12-09",
+      "spot": "-28.23%",
+      "perp": "-28.48%"
+    },
+    {
+      "start": "2026-09-10",
+      "end": "2026-12-09",
+      "spot": "-37.73%",
+      "perp": "-38.58%"
+    },
+    {
+      "start": "2026-06-12",
+      "end": "2026-12-09",
+      "spot": "-6.91%",
+      "perp": "-9.62%"
+    }
+  ],
+  "reference": "SOL",
+  "proxy": false,
+  "peers": [
+    "ETH",
+    "BTC",
+    "HYPE"
+  ]
 }
-<section class="chart-section" aria-labelledby="chart-title">
-      <div class="chart-frame">
-        <header class="chart-head">
-          <div>
-            <div class="chart-title-row"><h2 id="chart-title">SOL Spot and Perp Total Returns</h2></div>
-            <details class="legend-details" open>
-              <summary>Chart legend</summary>
-              <div class="legend" aria-label="Chart legend">
-              <span class="legend-item"><i class="legend-candle" aria-hidden="true"></i>SOL perp total return · long · seven-day</span>
-              <span class="legend-item"><i class="legend-line" aria-hidden="true"></i>SOL spot total return</span>
-              <span class="legend-item"><i class="legend-peer" aria-hidden="true"></i>Weighted peers · rebased to spot at range start</span>
-              </div>
-            </details>
-          </div>
-          <div class="range-controls" role="group" aria-label="Chart window">
-            <button type="button" data-range="3M" aria-pressed="false">3M</button>
-            <button type="button" data-range="6M" aria-pressed="true">6M</button>
-            <button type="button" data-range="YTD" aria-pressed="false">YTD</button>
-            <button type="button" data-range="MAX" aria-pressed="false">MAX</button>
-          </div>
-        </header>
-        <p class="mobile-scroll-note">Swipe chart horizontally · use arrow keys to inspect dates</p>
-        <div class="chart-scroll">
-          <div id="market-chart-stage" class="chart-stage" tabindex="0" role="region" aria-label="Interactive total-return price chart" aria-describedby="chart-disclosure">
-            <div class="chart-loading">Loading spot and swap history…</div>
-          </div>
-        </div>
-        <p id="chart-live" class="sr-only" aria-live="polite"></p>
-        <section class="peer-panel" aria-labelledby="peer-panel-title">
-          <header class="peer-panel-head">
-            <div>
-              <span>Kimi K3 · Market Lens universe</span>
-              <h2 id="peer-panel-title">SOL Weighted Peer Basket</h2>
-            </div>
-            <small><span data-peer-live-stamp>24h perp changes at publication</span> · 7d changes and funding are snapshots through 2026-12-09T22:00:00Z · 24h liquidity observed 2026-12-10T02:16:39.674467Z · positive funding: longs pay shorts, negative: shorts pay longs · blended peer average uses the fixed Kimi weights</small>
-          </header>
-          <div class="peer-hedge-row">
-            <span>Primary risk hedge</span>
-            <strong>BTC · Bitcoin · 5,084.459M USD 24h</strong>
-          </div>
-          <div class="peer-table-scroll" tabindex="0" role="region" aria-label="Weighted Market Lens return peers">
-            <table class="peer-table">
-              <thead><tr><th>Instrument</th><th>Basket weight</th><th>24h change</th><th>7d change</th><th>T+7d funding APR</th><th>24h liquidity</th></tr></thead>
-              <tbody><tr class="peer-target-row" data-peer-raw-symbol="SOL"><td><a class="peer-ticker-link" href="/markets/sol/"><strong>SOL</strong></a><span>Solana</span></td><td>Target</td><td class="peer-change" data-peer-change="24h">—</td><td class="peer-change negative" data-peer-change="7d" data-reference-price="71.588" data-peer-change-value="-13.3821">-13.38%</td><td class="peer-funding positive">+1.95%</td><td>$219.372M</td></tr><tr class="peer-average-row" data-peer-average-row><td><strong>Blended peer average</strong><span>Peer basket</span></td><td>100%</td><td class="peer-change" data-peer-change="24h">—</td><td class="peer-change negative" data-peer-change="7d" data-peer-change-value="-10.2163">-10.22%</td><td class="peer-funding positive">+6.68%</td><td>$2,166.865M</td></tr><tr data-peer-raw-symbol="ETH" data-peer-weight="0.608333"><td><a class="peer-ticker-link" href="/markets/eth/"><strong>ETH</strong></a><span>Ethereum</span></td><td>60.8%</td><td class="peer-change" data-peer-change="24h">—</td><td class="peer-change negative" data-peer-change="7d" data-reference-price="1657.5" data-peer-change-value="-9.1101">-9.11%</td><td class="peer-funding positive">+5.78%</td><td>$1,235.059M</td></tr><tr data-peer-raw-symbol="BTC" data-peer-weight="0.266667"><td><a class="peer-ticker-link" href="/markets/btc/"><strong>BTC</strong></a><span>Bitcoin</span></td><td>26.7%</td><td class="peer-change" data-peer-change="24h">—</td><td class="peer-change negative" data-peer-change="7d" data-reference-price="59146" data-peer-change-value="-15.4905">-15.49%</td><td class="peer-funding positive">+7.36%</td><td>$5,084.459M</td></tr><tr data-peer-raw-symbol="HYPE" data-peer-weight="0.125"><td><a class="peer-ticker-link" href="/markets/hype/"><strong>HYPE</strong></a><span>Hyperliquid</span></td><td>12.5%</td><td class="peer-change" data-peer-change="24h">—</td><td class="peer-change negative" data-peer-change="7d" data-reference-price="65.891" data-peer-change-value="-4.3481">-4.35%</td><td class="peer-funding positive">+9.63%</td><td>$477.443M</td></tr></tbody>
-            </table>
-          </div>
-        </section>
-        <section class="funding-forecast" aria-labelledby="funding-forecast-title">
-          <header class="funding-forecast-head">
-            <div>
-              <h2 id="funding-forecast-title">Predicted Funding APR</h2>
-              <span>Forward mean hourly funding · positive rate: longs pay shorts · negative rate: shorts pay longs</span>
-            </div>
-            <span id="funding-forecast-asof" class="funding-forecast-asof">—</span>
-          </header>
-          <div class="funding-forecast-grid">
-            <div class="funding-horizon">
-              <small>Next 1 day</small>
-              <strong id="funding-forecast-1d">—</strong>
-              <span id="funding-forecast-1d-direction">—</span>
-            </div>
-            <div class="funding-horizon">
-              <small>Next 7 days</small>
-              <strong id="funding-forecast-7d">—</strong>
-              <span id="funding-forecast-7d-direction">—</span>
-            </div>
-            <p>Validated horizon-specific funding rules · simple annualized cash yield before fees and slippage</p>
-          </div>
-        </section>
-        <section class="ratio-panel" aria-labelledby="ratio-title">
-          <header class="ratio-head">
-            <div>
-              <h2 id="ratio-title">SOL Perp Long / SOL Spot Long Total Return Ratio</h2>
-              <span>1.00 = equal return since shared anchor · spot held at its last close between cash sessions</span>
-            </div>
-            <strong id="ratio-latest">—</strong>
-          </header>
-          <div class="chart-scroll">
-            <div id="ratio-chart-stage" class="ratio-stage" tabindex="0" role="region" aria-label="Interactive perp long divided by spot long total-return ratio chart" aria-describedby="chart-disclosure">
-              <div class="chart-loading">Loading return ratio…</div>
-            </div>
-          </div>
-          <p id="ratio-live" class="sr-only" aria-live="polite"></p>
-        </section>
-        <section class="onchain-panel" aria-labelledby="onchain-title">
-          <header class="onchain-head">
-            <div>
-              <h2 id="onchain-title">On-chain Spot Markets</h2>
-              <span id="onchain-subtitle">Issuer wrappers ranked by measured venue and verified-pool turnover</span>
-            </div>
-            <div class="onchain-status">
-              <strong id="onchain-preferred">Determining preferred wrapper…</strong>
-              <span id="onchain-live-stamp" class="onchain-live-stamp">Loading direct venue books…</span>
-            </div>
-          </header>
-          <div id="onchain-table" class="onchain-table" role="table" aria-label="On-chain spot wrappers, contracts, and direct venue market data">
-            <div class="onchain-table-head" role="row">
-              <span role="columnheader">Token and structure</span><span role="columnheader">Networks</span><span role="columnheader">Primary contract</span><span role="columnheader">Direct 24h</span><span role="columnheader">Venue coverage</span>
-            </div>
-            <div id="onchain-market-rows" class="onchain-market-rows" role="rowgroup">
-              <div class="onchain-loading">Loading verified contracts…</div>
-            </div>
-          </div>
-          <p id="onchain-note" class="onchain-note"><strong>Preferred</strong> marks the wrapper with the highest summed measured 24-hour turnover. Order-book depth is resting dollar notional within 2% of mid; ≥ means the returned book ended before the full band. Ethereum Uniswap V3 and PancakeSwap V3 price and depth come directly from factory-verified pools and quoter calls; PancakeSwap 24-hour volume and TVL are indexed pool-event statistics. Robinhood bid and ask are official multiplier-adjusted reference prices. A Robinhood route marked unmeasured means the custom Uniswap/Pleiades route exists but its executable depth and turnover are unavailable to this adapter; it does not mean zero liquidity. Underlying share volume is excluded. AMM TVL is shown separately from executable depth. Issuer, custody, redemption, eligibility, fees, slippage, and venue risk differ.</p>
-        </section>
-      </div>
-      <p class="chart-disclosure" id="chart-disclosure">Perp candlesticks run seven days a week. Each history is scaled to its own latest raw USD close: prior spot levels include gross dividends and prior perp levels include realized hourly funding. Solid candles use exact 09:30–16:00 30-minute bars; an outlined final candle is a partial session. Faded candles use the 09:00 hourly open and exact 16:00 close. Spot remains at its last available cash close between sessions.</p>
-    </section>

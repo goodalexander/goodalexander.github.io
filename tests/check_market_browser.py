@@ -32,7 +32,7 @@ with sync_playwright() as pw:
     page.goto(base+'/markets/nvda/')
     page.locator('#market-search-results li').first.click()
     page.wait_for_url(base+'/markets/btc/')
-    page.wait_for_selector('#market-chart-stage svg')
+    assert not page.locator('#market-chart-stage, #plot, #onchain-table').count()
     page.wait_for_selector('#status.ok')
     assert page.locator('[data-price]').inner_text() == '$99.00'
     assert page.locator('[data-change]').inner_text() == '-1.00%'

@@ -1,38 +1,64 @@
 {{ define "main" }}
-<div class="paper">
-<section class="spread profile">
-  <div class="crumbs">
-    <p class="folio"><a href="/markets/">Markets</a> &nbsp;/&nbsp; {{ .Params.categoryname }}</p>
+<article class="wrap profile">
+  <header class="note__head">
+    <p class="label note__meta"><a href="/markets/">Markets</a> · {{ .Params.categoryname }} · {{ .Params.ticker }}</p>
+    <h1 class="note__title">{{ .Params.assetname }}</h1>
+    <p class="note__dek quote"><span data-price>—</span> <span data-change>—</span> <span>over 24 hours</span></p>
+    <p class="byline">{{ if hasPrefix .Params.venuecoin "xyz:" }}Trade.xyz{{ else }}Hyperliquid{{ end }} perpetual mark · <span id="status">Connecting…</span> <time id="received"></time></p>
+  </header>
+
+  <div class="note__body">
+    {{ with site.GetPage (printf "/trade-ideas/%s" .File.ContentBaseName) }}
+    <p class="related-note"><span class="label">Trade idea · {{ .Date.Format "2 Jan 2006" }}</span><a href="{{ .RelPermalink }}">{{ .Title }} ↗</a></p>
+    {{ end }}
+    {{ with .Params.calls }}
+    <section aria-labelledby="calls">
+      <h2 id="calls">Earnings calls</h2>
+      <p class="explain">Briefings from the call transcripts, including guidance, management commentary and analyst questions.</p>
+      <div class="calls">
+      {{ range first 4 . }}{{ partial "markets/call.html" . }}{{ end }}
+      {{ if gt (len .) 4 }}
+        <details><summary>Earlier briefings ({{ sub (len .) 4 }})</summary>
+          {{ range after 4 . }}{{ partial "markets/call.html" . }}{{ end }}
+        </details>
+      {{ end }}
+      </div>
+    </section>
+    {{ end }}
+
+    <section aria-labelledby="market">
+      <h2 id="market">Market data</h2>
+      <dl class="figures">
+        <div><dt>24-hour volume</dt><dd data-volume>—</dd></div>
+        <div><dt>Open interest</dt><dd data-interest>—</dd></div>
+        <div><dt>Hourly funding rate</dt><dd data-funding>—</dd></div>
+        <div><dt>Oracle reference</dt><dd data-oracle>—</dd></div>
+      </dl>
+      <p class="caption">Prices are in USD. The perpetual mark and oracle reference can differ from the underlying asset’s price.</p>
+    </section>
+
+    {{ with .Params.returns }}
+    <section aria-labelledby="returns">
+      <h2 id="returns">Historical returns</h2>
+      <p class="explain">Through {{ time.Format "2 January 2006" (index . 0).end }}. {{ if $.Params.proxy }}{{ $.Params.reference }} serves as the underlying proxy. {{ end }}Perpetual returns include funding.</p>
+      <table class="return-table"><thead><tr><th>From</th><th>{{ if $.Params.proxy }}{{ $.Params.reference }}{{ else }}Spot{{ end }}</th><th>Perpetual</th></tr></thead>
+        <tbody>{{ range . }}<tr><td>{{ time.Format "2 Jan 2006" .start }}</td><td>{{ .spot }}</td><td>{{ .perp }}</td></tr>{{ end }}</tbody>
+      </table>
+    </section>
+    {{ end }}
+    {{ with .Params.peers }}
+    <section><h2>Related markets</h2><p>{{ range $i,$symbol := . }}{{ if $i }} · {{ end }}<a href="/markets/{{ lower $symbol }}/">{{ $symbol }}</a>{{ end }}</p></section>
+    {{ end }}
     <div class="market-search" role="search">
-      <input id="market-search-input" type="text" role="combobox" aria-label="Search markets" aria-expanded="false" aria-controls="market-search-results" aria-autocomplete="list" autocomplete="off" placeholder="Jump to an asset">
-      <kbd class="market-search-kbd">/</kbd>
+      <label class="label" for="market-search-input">Find another market</label>
+      <input id="market-search-input" type="text" role="combobox" aria-expanded="false" aria-controls="market-search-results" aria-autocomplete="list" autocomplete="off" placeholder="Search by name or ticker">
       <ul id="market-search-results" role="listbox" aria-label="Matching markets" hidden></ul>
     </div>
-  </div>
-  <div class="feature">
-    <div>
-      <h1>{{ .Params.ticker }}</h1><p class="fullname">{{ .Params.assetname }}</p>
-      <p class="folio">{{ if hasPrefix .Params.venuecoin "xyz:" }}Trade.xyz{{ else }}Hyperliquid{{ end }} &nbsp; / &nbsp; Perpetual mark · USD</p>
-      <div class="mark"><span data-price>—</span> <span data-change>—</span><small>24h</small></div>
-      <div class="stamp"><span id="status">Connecting…</span> &nbsp; <time id="received"></time></div>
+    <script defer src="/markets/ui/search.js?v=3"></script>
+    <div class="note__cta market-links">
+      <a href="/markets/">All markets</a>
+      <a href="/markets/data/{{ .File.ContentBaseName }}.json">Research data (JSON)</a>
     </div>
-    <figure id="intraday" aria-label="Perpetual trade prices">
-      <figcaption><span id="readout">Perpetual trades · 15 min</span><span>24h</span></figcaption>
-      <svg id="plot" viewBox="0 0 600 156" preserveAspectRatio="none" role="img" aria-label="24-hour price chart"></svg>
-      <div class="scale"><span id="start"></span><span id="end"></span></div>
-    </figure>
   </div>
-  <dl class="metrics">
-    <div><dt>24h volume</dt><dd data-volume>—</dd></div>
-    <div><dt>Open interest · USD</dt><dd data-interest>—</dd></div>
-    <div><dt>Hourly funding</dt><dd data-funding>—</dd></div>
-    <div><dt>Oracle reference</dt><dd data-oracle>—</dd></div>
-  </dl>
-  <div class="facts">
-    <span>Historical research through <strong>{{ .Params.through }}</strong>. Individual panels show their own dates.</span>
-    <span>{{ with site.GetPage (printf "/trade-ideas/%s" .File.ContentBaseName) }}<a href="{{ .RelPermalink }}">Trade idea ↗</a> &nbsp; {{ end }}<a href="/markets/data/{{ .File.ContentBaseName }}.json">Research JSON ↓</a></span>
-  </div>
-</section>
-</div>
-{{ .Content }}
+</article>
 {{ end }}

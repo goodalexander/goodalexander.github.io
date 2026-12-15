@@ -36,6 +36,7 @@ assert '/markets/' in Page(root/'index.html').links
 index = Page(directory/'index.html')
 assert index.canonical == ['https://goodalexander.com/markets/']
 sitemap = (root/'sitemap.xml').read_text()
+briefings = set()
 for item in registry:
     slug = item['slug']
     route = f'/markets/{slug}/'
@@ -44,13 +45,30 @@ for item in registry:
     assert p.coin == item['rawSymbol']
     assert item['url'] in sitemap
     assert p.canonical == [item['url']] == Page(root/slug/'index.html').canonical
-    assert {'market-chart-stage','plot','status','market-search-input'} <= p.ids
+    assert {'status','market','market-search-input'} <= p.ids
+    assert not {'market-chart-stage','intraday','plot','onchain-table'} & p.ids
+    assert '/styles.css' in p.links
+    assert not any('/ui/research.' in url for url in p.links)
     assert item['profileData'] == f'https://goodalexander.com/markets/data/{slug}.json'
     data = json.loads((directory/f'data/{slug}.json').read_bytes())
     assert data['rawSymbol'] == p.coin and data['endDate'] == item['endDate'] and data['perp']
+    assert 'onchainSpot' not in data
+    calls = data.get('transcriptBriefings',{}).get('briefings',[])
+    assert len(calls) == item['transcriptBriefingCount']
+    assert [r['day'] for r in calls] == sorted({r['day'] for r in calls},reverse=True)
+    for row in calls:
+        path = row['url']
+        assert path in p.links and path.endswith('/'+row['day']+'/')
+        briefing = Page(root/path[1:]/'index.html')
+        assert briefing.canonical == ['https://goodalexander.com'+path]
+        assert '/styles.css' in briefing.links
+        briefings.add(path)
     for link in p.links | index.links:
         assert 'corbanu.com/' not in link, link
         if link.startswith('/'):
             path = root/re.split('[?#]',link,1)[0].lstrip('/')
             assert path.exists(), (slug, link)
 print(f'Markets passed for {len(registry)} canonical pages, aliases, data, sitemap and links')
+
+assert len(briefings)==json.loads((directory/'data/universe.json').read_bytes())['uniqueBriefingCount']
+print('Briefing pages verified',len(briefings))

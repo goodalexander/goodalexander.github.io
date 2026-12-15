@@ -11,8 +11,7 @@ The browser queries the public Hyperliquid info endpoint once per venue on load 
 20 seconds while visible. A profile also subscribes to activeAssetCtx for its exact contract.
 The headline uses markPx. Its 24-hour change uses prevDayPx. USD open interest is contract
 open interest times the mark. Hourly funding is displayed as a percentage.
-The trade chart uses the last 24 hours of 15-minute venue candles and refreshes once per minute.
-The chart and mark can differ. Oracle references are separate from cash closes.
+Oracle references are separate from cash closes.
 Quote times are browser receipt times in UTC. Streaming quotes expire after 15 seconds and
 polled quotes after 45 seconds. Connectivity loss marks prices stale. A missing price stays blank.
 No Bloomberg service, subscription credentials or Corbanu web server are required for live quotes.
@@ -24,17 +23,23 @@ CorbanuCore/CorbanuCore.github.io revision 13408992597bea181cf7b81b5901dc2ae7f42
 The data and panels live here. Each panel has its own observation window. Never replace a
 historical cash observation with a live oracle or perpetual mark.
 
-To accept a new historical edition, run the importer against a reviewed static Market Lens
-build directory containing assets/market-data and the corresponding profile HTML. It can
-consume a local build before publication. It has no runtime dependency on a remote site.
-Review the data and page diff, especially any changes to tickers, aliases and panel HTML.
-The importer deliberately leaves the renderer, navigation and quote code under this site's control.
+## Earnings calls
 
-    python3 scripts/import_market_profiles.py /path/to/approved-build
+The profile shows four recent briefings and expands to the complete available list.
+Each date has its own reading page. The two SK hynix contracts link to the same issuer.
+The Oct 21, 2026 Tesla call uses the accepted date and earnings event, excluding
+a duplicate provider date for the same quarter. These pages contain generated summaries of the transcripts.
+Only the rendered summaries and public metadata belong in this repository.
+
+Run the importer against the current approved analyst packet. To update historical
+returns as well, pass --data with the path to the new market-data directory.
+The importer accepts data without copying HTML, CSS or JavaScript from the old site.
+
+    python3 scripts/import_market_profiles.py /path/to/transcript_summaries.json
     hugo --minify --baseURL https://goodalexander.com/ --destination /tmp/ga-check
     python3 scripts/test_homepage_index.py /tmp/ga-check
     python3 tests/check_markets.py /tmp/ga-check
 
-Publish the reviewed source to master. Verify the Pages deployment and the public registry,
-then check a native crypto and a Trade.xyz profile with the browser online and offline.
-Old Corbanu pages should retain canonical links to goodalexander.com when regenerated.
+Serve that build locally and run tests/check_market_browser.py with its local URL.
+Review source changes and publish to master. Check the public directory, live price,
+the latest briefing and the archive of earlier calls after deployment.
