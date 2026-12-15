@@ -1,0 +1,1508 @@
+{
+  "nbis": {
+    "change7dPct": -0.5708,
+    "divergence7dPct": 5.9387,
+    "sevenDayFundingAprPct": 12.6229,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:NVDA",
+        "weight": 0.355932,
+        "reference24hPrice": 130.74,
+        "reference7dPrice": 151.49
+      },
+      {
+        "rawSymbol": "xyz:MSFT",
+        "weight": 0.254237,
+        "reference24hPrice": 472.22,
+        "reference7dPrice": 473.5
+      },
+      {
+        "rawSymbol": "xyz:AMD",
+        "weight": 0.118644,
+        "reference24hPrice": 419.38,
+        "reference7dPrice": 457.93
+      },
+      {
+        "rawSymbol": "xyz:XYZ100",
+        "weight": 0.101695,
+        "reference24hPrice": 26655.0,
+        "reference7dPrice": 27326.0
+      },
+      {
+        "rawSymbol": "xyz:AMZN",
+        "weight": 0.084746,
+        "reference24hPrice": 258.92,
+        "reference7dPrice": 262.1
+      },
+      {
+        "rawSymbol": "xyz:GOOGL",
+        "weight": 0.084746,
+        "reference24hPrice": 284.55,
+        "reference7dPrice": 291.36
+      }
+    ]
+  },
+  "cbrs": {
+    "change7dPct": -12.908,
+    "divergence7dPct": -5.1026,
+    "sevenDayFundingAprPct": -2.6694,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:NVDA",
+        "weight": 0.526066,
+        "reference24hPrice": 130.74,
+        "reference7dPrice": 151.49
+      },
+      {
+        "rawSymbol": "xyz:AMD",
+        "weight": 0.28436,
+        "reference24hPrice": 419.38,
+        "reference7dPrice": 457.93
+      },
+      {
+        "rawSymbol": "xyz:MRVL",
+        "weight": 0.189574,
+        "reference24hPrice": 146.82,
+        "reference7dPrice": 152.92
+      }
+    ]
+  },
+  "mu": {
+    "change7dPct": 2.7496,
+    "divergence7dPct": 2.6008,
+    "sevenDayFundingAprPct": 9.9664,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:SKHX",
+        "weight": 0.253333,
+        "reference24hPrice": 946.22,
+        "reference7dPrice": 970.38
+      },
+      {
+        "rawSymbol": "xyz:SMSN",
+        "weight": 0.2,
+        "reference24hPrice": 139.57,
+        "reference7dPrice": 146.45
+      },
+      {
+        "rawSymbol": "xyz:DRAM",
+        "weight": 0.186667,
+        "reference24hPrice": 39.847,
+        "reference7dPrice": 41.845
+      },
+      {
+        "rawSymbol": "xyz:SNDK",
+        "weight": 0.173333,
+        "reference24hPrice": 89.407,
+        "reference7dPrice": 89.025
+      },
+      {
+        "rawSymbol": "xyz:NVDA",
+        "weight": 0.1,
+        "reference24hPrice": 130.74,
+        "reference7dPrice": 151.49
+      },
+      {
+        "rawSymbol": "xyz:CXMT",
+        "weight": 0.086667,
+        "reference24hPrice": 5.8764,
+        "reference7dPrice": 5.929
+      }
+    ]
+  },
+  "soxl": {
+    "change7dPct": -13.329,
+    "divergence7dPct": -7.9886,
+    "sevenDayFundingAprPct": 11.3958,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:NVDA",
+        "weight": 0.350877,
+        "reference24hPrice": 130.74,
+        "reference7dPrice": 151.49
+      },
+      {
+        "rawSymbol": "xyz:AMD",
+        "weight": 0.22807,
+        "reference24hPrice": 419.38,
+        "reference7dPrice": 457.93
+      },
+      {
+        "rawSymbol": "xyz:MU",
+        "weight": 0.210526,
+        "reference24hPrice": 668.41,
+        "reference7dPrice": 717.56
+      },
+      {
+        "rawSymbol": "xyz:MRVL",
+        "weight": 0.112281,
+        "reference24hPrice": 146.82,
+        "reference7dPrice": 152.92
+      },
+      {
+        "rawSymbol": "xyz:INTC",
+        "weight": 0.098246,
+        "reference24hPrice": 55.085,
+        "reference7dPrice": 60.554
+      }
+    ]
+  },
+  "zec": {
+    "change7dPct": -2.0209,
+    "divergence7dPct": 11.6969,
+    "sevenDayFundingAprPct": 8.9384,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "BTC",
+        "weight": 0.660714,
+        "reference24hPrice": 47431.0,
+        "reference7dPrice": 59146.0
+      },
+      {
+        "rawSymbol": "ETH",
+        "weight": 0.232143,
+        "reference24hPrice": 1432.9,
+        "reference7dPrice": 1657.5
+      },
+      {
+        "rawSymbol": "XRP",
+        "weight": 0.107143,
+        "reference24hPrice": 0.79134,
+        "reference7dPrice": 0.93387
+      }
+    ]
+  },
+  "tsla": {
+    "change7dPct": -17.4464,
+    "divergence7dPct": -12.5197,
+    "sevenDayFundingAprPct": 5.5896,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:XYZ100",
+        "weight": 0.388889,
+        "reference24hPrice": 26655.0,
+        "reference7dPrice": 27326.0
+      },
+      {
+        "rawSymbol": "xyz:NVDA",
+        "weight": 0.185185,
+        "reference24hPrice": 130.74,
+        "reference7dPrice": 151.49
+      },
+      {
+        "rawSymbol": "xyz:GOOGL",
+        "weight": 0.137037,
+        "reference24hPrice": 284.55,
+        "reference7dPrice": 291.36
+      },
+      {
+        "rawSymbol": "xyz:SPCX",
+        "weight": 0.103704,
+        "reference24hPrice": 134.19,
+        "reference7dPrice": 139.11
+      },
+      {
+        "rawSymbol": "xyz:AAPL",
+        "weight": 0.092593,
+        "reference24hPrice": 352.78,
+        "reference7dPrice": 350.93
+      },
+      {
+        "rawSymbol": "BTC",
+        "weight": 0.092592,
+        "reference24hPrice": 47431.0,
+        "reference7dPrice": 59146.0
+      }
+    ]
+  },
+  "coin": {
+    "change7dPct": 0.3814,
+    "divergence7dPct": 10.8988,
+    "sevenDayFundingAprPct": 6.9494,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "BTC",
+        "weight": 0.5,
+        "reference24hPrice": 47431.0,
+        "reference7dPrice": 59146.0
+      },
+      {
+        "rawSymbol": "ETH",
+        "weight": 0.259259,
+        "reference24hPrice": 1432.9,
+        "reference7dPrice": 1657.5
+      },
+      {
+        "rawSymbol": "xyz:CRCL",
+        "weight": 0.240741,
+        "reference24hPrice": 46.548,
+        "reference7dPrice": 49.989
+      }
+    ]
+  },
+  "spcx": {
+    "change7dPct": -0.611,
+    "divergence7dPct": 4.6945,
+    "sevenDayFundingAprPct": 4.8114,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:AMZN",
+        "weight": 0.368231,
+        "reference24hPrice": 258.92,
+        "reference7dPrice": 262.1
+      },
+      {
+        "rawSymbol": "xyz:TSLA",
+        "weight": 0.216606,
+        "reference24hPrice": 363.32,
+        "reference7dPrice": 424.73
+      },
+      {
+        "rawSymbol": "xyz:XYZ100",
+        "weight": 0.306859,
+        "reference24hPrice": 26655.0,
+        "reference7dPrice": 27326.0
+      },
+      {
+        "rawSymbol": "xyz:MSFT",
+        "weight": 0.108304,
+        "reference24hPrice": 472.22,
+        "reference7dPrice": 473.5
+      }
+    ]
+  },
+  "mstr": {
+    "change7dPct": -15.9209,
+    "divergence7dPct": -4.7213,
+    "sevenDayFundingAprPct": 2.8436,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "BTC",
+        "weight": 0.70922,
+        "reference24hPrice": 47431.0,
+        "reference7dPrice": 59146.0
+      },
+      {
+        "rawSymbol": "xyz:XYZ100",
+        "weight": 0.152482,
+        "reference24hPrice": 26655.0,
+        "reference7dPrice": 27326.0
+      },
+      {
+        "rawSymbol": "xyz:COIN",
+        "weight": 0.138298,
+        "reference24hPrice": 98.369,
+        "reference7dPrice": 107.49
+      }
+    ]
+  },
+  "msft": {
+    "change7dPct": -3.415,
+    "divergence7dPct": 0.108,
+    "sevenDayFundingAprPct": 3.7603,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:GOOGL",
+        "weight": 0.270175,
+        "reference24hPrice": 284.55,
+        "reference7dPrice": 291.36
+      },
+      {
+        "rawSymbol": "xyz:AMZN",
+        "weight": 0.22807,
+        "reference24hPrice": 258.92,
+        "reference7dPrice": 262.1
+      },
+      {
+        "rawSymbol": "xyz:AAPL",
+        "weight": 0.178947,
+        "reference24hPrice": 352.78,
+        "reference7dPrice": 350.93
+      },
+      {
+        "rawSymbol": "xyz:NVDA",
+        "weight": 0.164912,
+        "reference24hPrice": 130.74,
+        "reference7dPrice": 151.49
+      },
+      {
+        "rawSymbol": "xyz:XYZ100",
+        "weight": 0.157896,
+        "reference24hPrice": 26655.0,
+        "reference7dPrice": 27326.0
+      }
+    ]
+  },
+  "nvda": {
+    "change7dPct": -12.7863,
+    "divergence7dPct": -11.6767,
+    "sevenDayFundingAprPct": 13.4954,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:AMD",
+        "weight": 0.288732,
+        "reference24hPrice": 419.38,
+        "reference7dPrice": 457.93
+      },
+      {
+        "rawSymbol": "xyz:MU",
+        "weight": 0.176056,
+        "reference24hPrice": 668.41,
+        "reference7dPrice": 717.56
+      },
+      {
+        "rawSymbol": "xyz:SKHX",
+        "weight": 0.165493,
+        "reference24hPrice": 946.22,
+        "reference7dPrice": 970.38
+      },
+      {
+        "rawSymbol": "xyz:XYZ100",
+        "weight": 0.151408,
+        "reference24hPrice": 26655.0,
+        "reference7dPrice": 27326.0
+      },
+      {
+        "rawSymbol": "xyz:MRVL",
+        "weight": 0.109155,
+        "reference24hPrice": 146.82,
+        "reference7dPrice": 152.92
+      },
+      {
+        "rawSymbol": "xyz:MSFT",
+        "weight": 0.109156,
+        "reference24hPrice": 472.22,
+        "reference7dPrice": 473.5
+      }
+    ]
+  },
+  "smsn": {
+    "change7dPct": -1.8573,
+    "divergence7dPct": -4.1355,
+    "sevenDayFundingAprPct": 10.5425,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:SKHX",
+        "weight": 0.446429,
+        "reference24hPrice": 946.22,
+        "reference7dPrice": 970.38
+      },
+      {
+        "rawSymbol": "xyz:MU",
+        "weight": 0.25,
+        "reference24hPrice": 668.41,
+        "reference7dPrice": 717.56
+      },
+      {
+        "rawSymbol": "xyz:SNDK",
+        "weight": 0.125,
+        "reference24hPrice": 89.407,
+        "reference7dPrice": 89.025
+      },
+      {
+        "rawSymbol": "xyz:DRAM",
+        "weight": 0.125,
+        "reference24hPrice": 39.847,
+        "reference7dPrice": 41.845
+      },
+      {
+        "rawSymbol": "xyz:CXMT",
+        "weight": 0.053571,
+        "reference24hPrice": 5.8764,
+        "reference7dPrice": 5.929
+      }
+    ]
+  },
+  "pltr": {
+    "change7dPct": 3.169,
+    "divergence7dPct": 6.1885,
+    "sevenDayFundingAprPct": 5.0212,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:XYZ100",
+        "weight": 0.4,
+        "reference24hPrice": 26655.0,
+        "reference7dPrice": 27326.0
+      },
+      {
+        "rawSymbol": "xyz:MSFT",
+        "weight": 0.216667,
+        "reference24hPrice": 472.22,
+        "reference7dPrice": 473.5
+      },
+      {
+        "rawSymbol": "xyz:GOOGL",
+        "weight": 0.166667,
+        "reference24hPrice": 284.55,
+        "reference7dPrice": 291.36
+      },
+      {
+        "rawSymbol": "xyz:AMZN",
+        "weight": 0.15,
+        "reference24hPrice": 258.92,
+        "reference7dPrice": 262.1
+      },
+      {
+        "rawSymbol": "xyz:NVDA",
+        "weight": 0.066666,
+        "reference24hPrice": 130.74,
+        "reference7dPrice": 151.49
+      }
+    ]
+  },
+  "xrp": {
+    "change7dPct": -12.7694,
+    "divergence7dPct": -0.7392,
+    "sevenDayFundingAprPct": -2.7706,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "BTC",
+        "weight": 0.416667,
+        "reference24hPrice": 47431.0,
+        "reference7dPrice": 59146.0
+      },
+      {
+        "rawSymbol": "ETH",
+        "weight": 0.283333,
+        "reference24hPrice": 1432.9,
+        "reference7dPrice": 1657.5
+      },
+      {
+        "rawSymbol": "SOL",
+        "weight": 0.166667,
+        "reference24hPrice": 59.865,
+        "reference7dPrice": 71.588
+      },
+      {
+        "rawSymbol": "xyz:COIN",
+        "weight": 0.083333,
+        "reference24hPrice": 98.369,
+        "reference7dPrice": 107.49
+      },
+      {
+        "rawSymbol": "xyz:MSTR",
+        "weight": 0.05,
+        "reference24hPrice": 64.084,
+        "reference7dPrice": 83.186
+      }
+    ]
+  },
+  "silver": {
+    "change7dPct": 5.5552,
+    "divergence7dPct": 2.6234,
+    "sevenDayFundingAprPct": 6.394,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:GOLD",
+        "weight": 0.698276,
+        "reference24hPrice": 3759.4,
+        "reference7dPrice": 3662.4
+      },
+      {
+        "rawSymbol": "xyz:COPPER",
+        "weight": 0.224138,
+        "reference24hPrice": 5.5826,
+        "reference7dPrice": 5.6568
+      },
+      {
+        "rawSymbol": "xyz:CL",
+        "weight": 0.077586,
+        "reference24hPrice": 81.904,
+        "reference7dPrice": 87.43
+      }
+    ]
+  },
+  "lit": {
+    "change7dPct": -31.3586,
+    "divergence7dPct": -24.0437,
+    "sevenDayFundingAprPct": 4.2013,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "HYPE",
+        "weight": 0.416667,
+        "reference24hPrice": 59.239,
+        "reference7dPrice": 65.891
+      },
+      {
+        "rawSymbol": "ETH",
+        "weight": 0.2,
+        "reference24hPrice": 1432.9,
+        "reference7dPrice": 1657.5
+      },
+      {
+        "rawSymbol": "BTC",
+        "weight": 0.183333,
+        "reference24hPrice": 47431.0,
+        "reference7dPrice": 59146.0
+      },
+      {
+        "rawSymbol": "xyz:COIN",
+        "weight": 0.133333,
+        "reference24hPrice": 98.369,
+        "reference7dPrice": 107.49
+      },
+      {
+        "rawSymbol": "SOL",
+        "weight": 0.066667,
+        "reference24hPrice": 59.865,
+        "reference7dPrice": 71.588
+      }
+    ]
+  },
+  "sndk": {
+    "change7dPct": 4.8896,
+    "divergence7dPct": 3.4692,
+    "sevenDayFundingAprPct": 8.7848,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:MU",
+        "weight": 0.353333,
+        "reference24hPrice": 668.41,
+        "reference7dPrice": 717.56
+      },
+      {
+        "rawSymbol": "xyz:DRAM",
+        "weight": 0.223333,
+        "reference24hPrice": 39.847,
+        "reference7dPrice": 41.845
+      },
+      {
+        "rawSymbol": "xyz:SKHX",
+        "weight": 0.22,
+        "reference24hPrice": 946.22,
+        "reference7dPrice": 970.38
+      },
+      {
+        "rawSymbol": "xyz:SMSN",
+        "weight": 0.15,
+        "reference24hPrice": 139.57,
+        "reference7dPrice": 146.45
+      },
+      {
+        "rawSymbol": "xyz:CXMT",
+        "weight": 0.053334,
+        "reference24hPrice": 5.8764,
+        "reference7dPrice": 5.929
+      }
+    ]
+  },
+  "be": {
+    "change7dPct": -13.2775,
+    "divergence7dPct": -5.6377,
+    "sevenDayFundingAprPct": 7.7185,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:NVDA",
+        "weight": 0.35,
+        "reference24hPrice": 130.74,
+        "reference7dPrice": 151.49
+      },
+      {
+        "rawSymbol": "xyz:NATGAS",
+        "weight": 0.335,
+        "reference24hPrice": 3.4021,
+        "reference7dPrice": 3.5102
+      },
+      {
+        "rawSymbol": "xyz:NBIS",
+        "weight": 0.2,
+        "reference24hPrice": 92.579,
+        "reference7dPrice": 101.62
+      },
+      {
+        "rawSymbol": "xyz:TSLA",
+        "weight": 0.115,
+        "reference24hPrice": 363.32,
+        "reference7dPrice": 424.73
+      }
+    ]
+  },
+  "gold": {
+    "change7dPct": 4.7783,
+    "divergence7dPct": 3.6949,
+    "sevenDayFundingAprPct": 6.4358,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:SILVER",
+        "weight": 0.683333,
+        "reference24hPrice": 45.111,
+        "reference7dPrice": 44.571
+      },
+      {
+        "rawSymbol": "BTC",
+        "weight": 0.179167,
+        "reference24hPrice": 47431.0,
+        "reference7dPrice": 59146.0
+      },
+      {
+        "rawSymbol": "xyz:COPPER",
+        "weight": 0.1375,
+        "reference24hPrice": 5.5826,
+        "reference7dPrice": 5.6568
+      }
+    ]
+  },
+  "mrvl": {
+    "change7dPct": 0.9809,
+    "divergence7dPct": 6.8767,
+    "sevenDayFundingAprPct": 8.4728,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:NVDA",
+        "weight": 0.33871,
+        "reference24hPrice": 130.74,
+        "reference7dPrice": 151.49
+      },
+      {
+        "rawSymbol": "xyz:AMD",
+        "weight": 0.254032,
+        "reference24hPrice": 419.38,
+        "reference7dPrice": 457.93
+      },
+      {
+        "rawSymbol": "xyz:MU",
+        "weight": 0.145161,
+        "reference24hPrice": 668.41,
+        "reference7dPrice": 717.56
+      },
+      {
+        "rawSymbol": "xyz:AMZN",
+        "weight": 0.100806,
+        "reference24hPrice": 258.92,
+        "reference7dPrice": 262.1
+      },
+      {
+        "rawSymbol": "xyz:GOOGL",
+        "weight": 0.080645,
+        "reference24hPrice": 284.55,
+        "reference7dPrice": 291.36
+      },
+      {
+        "rawSymbol": "xyz:INTC",
+        "weight": 0.080646,
+        "reference24hPrice": 55.085,
+        "reference7dPrice": 60.554
+      }
+    ]
+  },
+  "crcl": {
+    "change7dPct": -1.7044,
+    "divergence7dPct": 4.8247,
+    "sevenDayFundingAprPct": 5.8158,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:COIN",
+        "weight": 0.494297,
+        "reference24hPrice": 98.369,
+        "reference7dPrice": 107.49
+      },
+      {
+        "rawSymbol": "BTC",
+        "weight": 0.330798,
+        "reference24hPrice": 47431.0,
+        "reference7dPrice": 59146.0
+      },
+      {
+        "rawSymbol": "ETH",
+        "weight": 0.174905,
+        "reference24hPrice": 1432.9,
+        "reference7dPrice": 1657.5
+      }
+    ]
+  },
+  "ewy": {
+    "change7dPct": 1.8259,
+    "divergence7dPct": 1.2849,
+    "sevenDayFundingAprPct": 4.674,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:SMSN",
+        "weight": 0.357895,
+        "reference24hPrice": 139.57,
+        "reference7dPrice": 146.45
+      },
+      {
+        "rawSymbol": "xyz:SKHX",
+        "weight": 0.273684,
+        "reference24hPrice": 946.22,
+        "reference7dPrice": 970.38
+      },
+      {
+        "rawSymbol": "xyz:DRAM",
+        "weight": 0.164912,
+        "reference24hPrice": 39.847,
+        "reference7dPrice": 41.845
+      },
+      {
+        "rawSymbol": "xyz:MU",
+        "weight": 0.112281,
+        "reference24hPrice": 668.41,
+        "reference7dPrice": 717.56
+      },
+      {
+        "rawSymbol": "xyz:SNDK",
+        "weight": 0.091228,
+        "reference24hPrice": 89.407,
+        "reference7dPrice": 89.025
+      }
+    ]
+  },
+  "sol": {
+    "change7dPct": -13.3821,
+    "divergence7dPct": -3.1658,
+    "sevenDayFundingAprPct": 1.9453,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "ETH",
+        "weight": 0.608333,
+        "reference24hPrice": 1432.9,
+        "reference7dPrice": 1657.5
+      },
+      {
+        "rawSymbol": "BTC",
+        "weight": 0.266667,
+        "reference24hPrice": 47431.0,
+        "reference7dPrice": 59146.0
+      },
+      {
+        "rawSymbol": "HYPE",
+        "weight": 0.125,
+        "reference24hPrice": 59.239,
+        "reference7dPrice": 65.891
+      }
+    ]
+  },
+  "skhx": {
+    "change7dPct": 1.3335,
+    "divergence7dPct": 0.4609,
+    "sevenDayFundingAprPct": -0.9285,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:SKHY",
+        "weight": 0.239726,
+        "reference24hPrice": 128.08,
+        "reference7dPrice": 131.43
+      },
+      {
+        "rawSymbol": "xyz:SMSN",
+        "weight": 0.222603,
+        "reference24hPrice": 139.57,
+        "reference7dPrice": 146.45
+      },
+      {
+        "rawSymbol": "xyz:MU",
+        "weight": 0.19863,
+        "reference24hPrice": 668.41,
+        "reference7dPrice": 717.56
+      },
+      {
+        "rawSymbol": "xyz:DRAM",
+        "weight": 0.136986,
+        "reference24hPrice": 39.847,
+        "reference7dPrice": 41.845
+      },
+      {
+        "rawSymbol": "xyz:SNDK",
+        "weight": 0.092466,
+        "reference24hPrice": 89.407,
+        "reference7dPrice": 89.025
+      },
+      {
+        "rawSymbol": "xyz:CXMT",
+        "weight": 0.068493,
+        "reference24hPrice": 5.8764,
+        "reference7dPrice": 5.929
+      },
+      {
+        "rawSymbol": "xyz:NVDA",
+        "weight": 0.041096,
+        "reference24hPrice": 130.74,
+        "reference7dPrice": 151.49
+      }
+    ]
+  },
+  "skhy": {
+    "change7dPct": 1.3924,
+    "divergence7dPct": 0.3533,
+    "sevenDayFundingAprPct": 0.3149,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:SKHX",
+        "weight": 0.407801,
+        "reference24hPrice": 946.22,
+        "reference7dPrice": 970.38
+      },
+      {
+        "rawSymbol": "xyz:MU",
+        "weight": 0.219858,
+        "reference24hPrice": 668.41,
+        "reference7dPrice": 717.56
+      },
+      {
+        "rawSymbol": "xyz:SMSN",
+        "weight": 0.205674,
+        "reference24hPrice": 139.57,
+        "reference7dPrice": 146.45
+      },
+      {
+        "rawSymbol": "xyz:DRAM",
+        "weight": 0.124113,
+        "reference24hPrice": 39.847,
+        "reference7dPrice": 41.845
+      },
+      {
+        "rawSymbol": "xyz:SNDK",
+        "weight": 0.042554,
+        "reference24hPrice": 89.407,
+        "reference7dPrice": 89.025
+      }
+    ]
+  },
+  "btc": {
+    "change7dPct": -15.4905,
+    "divergence7dPct": -6.122,
+    "sevenDayFundingAprPct": 7.3621,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "ETH",
+        "weight": 0.517241,
+        "reference24hPrice": 1432.9,
+        "reference7dPrice": 1657.5
+      },
+      {
+        "rawSymbol": "xyz:MSTR",
+        "weight": 0.224138,
+        "reference24hPrice": 64.084,
+        "reference7dPrice": 83.186
+      },
+      {
+        "rawSymbol": "xyz:COIN",
+        "weight": 0.172414,
+        "reference24hPrice": 98.369,
+        "reference7dPrice": 107.49
+      },
+      {
+        "rawSymbol": "SOL",
+        "weight": 0.086207,
+        "reference24hPrice": 59.865,
+        "reference7dPrice": 71.588
+      }
+    ]
+  },
+  "amd": {
+    "change7dPct": -4.4483,
+    "divergence7dPct": 1.6283,
+    "sevenDayFundingAprPct": 6.5261,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:NVDA",
+        "weight": 0.392308,
+        "reference24hPrice": 130.74,
+        "reference7dPrice": 151.49
+      },
+      {
+        "rawSymbol": "xyz:INTC",
+        "weight": 0.219231,
+        "reference24hPrice": 55.085,
+        "reference7dPrice": 60.554
+      },
+      {
+        "rawSymbol": "xyz:MU",
+        "weight": 0.138462,
+        "reference24hPrice": 668.41,
+        "reference7dPrice": 717.56
+      },
+      {
+        "rawSymbol": "xyz:MRVL",
+        "weight": 0.134615,
+        "reference24hPrice": 146.82,
+        "reference7dPrice": 152.92
+      },
+      {
+        "rawSymbol": "xyz:MSFT",
+        "weight": 0.115384,
+        "reference24hPrice": 472.22,
+        "reference7dPrice": 473.5
+      }
+    ]
+  },
+  "xyz100": {
+    "change7dPct": -1.7456,
+    "divergence7dPct": 1.9812,
+    "sevenDayFundingAprPct": 2.6708,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:SP500",
+        "weight": 0.293333,
+        "reference24hPrice": 7242.6,
+        "reference7dPrice": 7392.7
+      },
+      {
+        "rawSymbol": "xyz:NVDA",
+        "weight": 0.183333,
+        "reference24hPrice": 130.74,
+        "reference7dPrice": 151.49
+      },
+      {
+        "rawSymbol": "xyz:MSFT",
+        "weight": 0.153333,
+        "reference24hPrice": 472.22,
+        "reference7dPrice": 473.5
+      },
+      {
+        "rawSymbol": "xyz:AAPL",
+        "weight": 0.14,
+        "reference24hPrice": 352.78,
+        "reference7dPrice": 350.93
+      },
+      {
+        "rawSymbol": "xyz:AMZN",
+        "weight": 0.086667,
+        "reference24hPrice": 258.92,
+        "reference7dPrice": 262.1
+      },
+      {
+        "rawSymbol": "xyz:GOOGL",
+        "weight": 0.086667,
+        "reference24hPrice": 284.55,
+        "reference7dPrice": 291.36
+      },
+      {
+        "rawSymbol": "xyz:META",
+        "weight": 0.056667,
+        "reference24hPrice": 657.19,
+        "reference7dPrice": 645.4
+      }
+    ]
+  },
+  "brentoil": {
+    "change7dPct": -7.2592,
+    "divergence7dPct": -1.8887,
+    "sevenDayFundingAprPct": -56.5173,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:CL",
+        "weight": 0.75,
+        "reference24hPrice": 81.904,
+        "reference7dPrice": 87.43
+      },
+      {
+        "rawSymbol": "xyz:NATGAS",
+        "weight": 0.163393,
+        "reference24hPrice": 3.4021,
+        "reference7dPrice": 3.5102
+      },
+      {
+        "rawSymbol": "xyz:COPPER",
+        "weight": 0.086607,
+        "reference24hPrice": 5.5826,
+        "reference7dPrice": 5.6568
+      }
+    ]
+  },
+  "cxmt": {
+    "change7dPct": 5.9572,
+    "divergence7dPct": 4.5772,
+    "sevenDayFundingAprPct": 3.2182,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:MU",
+        "weight": 0.3,
+        "reference24hPrice": 668.41,
+        "reference7dPrice": 717.56
+      },
+      {
+        "rawSymbol": "xyz:SKHX",
+        "weight": 0.233333,
+        "reference24hPrice": 946.22,
+        "reference7dPrice": 970.38
+      },
+      {
+        "rawSymbol": "xyz:SMSN",
+        "weight": 0.183333,
+        "reference24hPrice": 139.57,
+        "reference7dPrice": 146.45
+      },
+      {
+        "rawSymbol": "xyz:DRAM",
+        "weight": 0.183333,
+        "reference24hPrice": 39.847,
+        "reference7dPrice": 41.845
+      },
+      {
+        "rawSymbol": "xyz:SNDK",
+        "weight": 0.100001,
+        "reference24hPrice": 89.407,
+        "reference7dPrice": 89.025
+      }
+    ]
+  },
+  "copper": {
+    "change7dPct": 0.4561,
+    "divergence7dPct": -2.2343,
+    "sevenDayFundingAprPct": 6.3557,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:SILVER",
+        "weight": 0.528302,
+        "reference24hPrice": 45.111,
+        "reference7dPrice": 44.571
+      },
+      {
+        "rawSymbol": "xyz:GOLD",
+        "weight": 0.264151,
+        "reference24hPrice": 3759.4,
+        "reference7dPrice": 3662.4
+      },
+      {
+        "rawSymbol": "xyz:BRENTOIL",
+        "weight": 0.207547,
+        "reference24hPrice": 89.67,
+        "reference7dPrice": 95.74
+      }
+    ]
+  },
+  "hype": {
+    "change7dPct": -4.3481,
+    "divergence7dPct": 6.091,
+    "sevenDayFundingAprPct": 9.6281,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "BTC",
+        "weight": 0.3,
+        "reference24hPrice": 47431.0,
+        "reference7dPrice": 59146.0
+      },
+      {
+        "rawSymbol": "ETH",
+        "weight": 0.3,
+        "reference24hPrice": 1432.9,
+        "reference7dPrice": 1657.5
+      },
+      {
+        "rawSymbol": "SOL",
+        "weight": 0.233333,
+        "reference24hPrice": 59.865,
+        "reference7dPrice": 71.588
+      },
+      {
+        "rawSymbol": "xyz:COIN",
+        "weight": 0.166667,
+        "reference24hPrice": 98.369,
+        "reference7dPrice": 107.49
+      }
+    ]
+  },
+  "meta": {
+    "change7dPct": 0.7902,
+    "divergence7dPct": 4.3794,
+    "sevenDayFundingAprPct": 4.3332,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:GOOGL",
+        "weight": 0.343333,
+        "reference24hPrice": 284.55,
+        "reference7dPrice": 291.36
+      },
+      {
+        "rawSymbol": "xyz:AMZN",
+        "weight": 0.17,
+        "reference24hPrice": 258.92,
+        "reference7dPrice": 262.1
+      },
+      {
+        "rawSymbol": "xyz:XYZ100",
+        "weight": 0.156667,
+        "reference24hPrice": 26655.0,
+        "reference7dPrice": 27326.0
+      },
+      {
+        "rawSymbol": "xyz:MSFT",
+        "weight": 0.14,
+        "reference24hPrice": 472.22,
+        "reference7dPrice": 473.5
+      },
+      {
+        "rawSymbol": "xyz:NVDA",
+        "weight": 0.123333,
+        "reference24hPrice": 130.74,
+        "reference7dPrice": 151.49
+      },
+      {
+        "rawSymbol": "xyz:AAPL",
+        "weight": 0.066667,
+        "reference24hPrice": 352.78,
+        "reference7dPrice": 350.93
+      }
+    ]
+  },
+  "googl": {
+    "change7dPct": -2.8556,
+    "divergence7dPct": -0.2396,
+    "sevenDayFundingAprPct": 8.1711,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:META",
+        "weight": 0.326389,
+        "reference24hPrice": 657.19,
+        "reference7dPrice": 645.4
+      },
+      {
+        "rawSymbol": "xyz:MSFT",
+        "weight": 0.243056,
+        "reference24hPrice": 472.22,
+        "reference7dPrice": 473.5
+      },
+      {
+        "rawSymbol": "xyz:AMZN",
+        "weight": 0.1875,
+        "reference24hPrice": 258.92,
+        "reference7dPrice": 262.1
+      },
+      {
+        "rawSymbol": "xyz:NVDA",
+        "weight": 0.118056,
+        "reference24hPrice": 130.74,
+        "reference7dPrice": 151.49
+      },
+      {
+        "rawSymbol": "xyz:XYZ100",
+        "weight": 0.124999,
+        "reference24hPrice": 26655.0,
+        "reference7dPrice": 27326.0
+      }
+    ]
+  },
+  "cl": {
+    "change7dPct": -6.5344,
+    "divergence7dPct": -0.4921,
+    "sevenDayFundingAprPct": -23.5934,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:BRENTOIL",
+        "weight": 0.767857,
+        "reference24hPrice": 89.67,
+        "reference7dPrice": 95.74
+      },
+      {
+        "rawSymbol": "xyz:NATGAS",
+        "weight": 0.160714,
+        "reference24hPrice": 3.4021,
+        "reference7dPrice": 3.5102
+      },
+      {
+        "rawSymbol": "xyz:COPPER",
+        "weight": 0.071429,
+        "reference24hPrice": 5.5826,
+        "reference7dPrice": 5.6568
+      }
+    ]
+  },
+  "sp500": {
+    "change7dPct": -1.7855,
+    "divergence7dPct": 1.3867,
+    "sevenDayFundingAprPct": 2.9402,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:XYZ100",
+        "weight": 0.433333,
+        "reference24hPrice": 26655.0,
+        "reference7dPrice": 27326.0
+      },
+      {
+        "rawSymbol": "xyz:NVDA",
+        "weight": 0.136667,
+        "reference24hPrice": 130.74,
+        "reference7dPrice": 151.49
+      },
+      {
+        "rawSymbol": "xyz:MSFT",
+        "weight": 0.116667,
+        "reference24hPrice": 472.22,
+        "reference7dPrice": 473.5
+      },
+      {
+        "rawSymbol": "xyz:AAPL",
+        "weight": 0.11,
+        "reference24hPrice": 352.78,
+        "reference7dPrice": 350.93
+      },
+      {
+        "rawSymbol": "xyz:AMZN",
+        "weight": 0.08,
+        "reference24hPrice": 258.92,
+        "reference7dPrice": 262.1
+      },
+      {
+        "rawSymbol": "xyz:GOOGL",
+        "weight": 0.066667,
+        "reference24hPrice": 284.55,
+        "reference7dPrice": 291.36
+      },
+      {
+        "rawSymbol": "xyz:META",
+        "weight": 0.056666,
+        "reference24hPrice": 657.19,
+        "reference7dPrice": 645.4
+      }
+    ]
+  },
+  "eth": {
+    "change7dPct": -9.1101,
+    "divergence7dPct": 3.3817,
+    "sevenDayFundingAprPct": 5.7796,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "BTC",
+        "weight": 0.527273,
+        "reference24hPrice": 47431.0,
+        "reference7dPrice": 59146.0
+      },
+      {
+        "rawSymbol": "SOL",
+        "weight": 0.327273,
+        "reference24hPrice": 59.865,
+        "reference7dPrice": 71.588
+      },
+      {
+        "rawSymbol": "xyz:COIN",
+        "weight": 0.145454,
+        "reference24hPrice": 98.369,
+        "reference7dPrice": 107.49
+      }
+    ]
+  },
+  "intc": {
+    "change7dPct": -5.3787,
+    "divergence7dPct": -1.4422,
+    "sevenDayFundingAprPct": 7.4411,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:AMD",
+        "weight": 0.305085,
+        "reference24hPrice": 419.38,
+        "reference7dPrice": 457.93
+      },
+      {
+        "rawSymbol": "xyz:NVDA",
+        "weight": 0.20339,
+        "reference24hPrice": 130.74,
+        "reference7dPrice": 151.49
+      },
+      {
+        "rawSymbol": "xyz:XYZ100",
+        "weight": 0.186441,
+        "reference24hPrice": 26655.0,
+        "reference7dPrice": 27326.0
+      },
+      {
+        "rawSymbol": "xyz:MU",
+        "weight": 0.135593,
+        "reference24hPrice": 668.41,
+        "reference7dPrice": 717.56
+      },
+      {
+        "rawSymbol": "xyz:MRVL",
+        "weight": 0.101695,
+        "reference24hPrice": 146.82,
+        "reference7dPrice": 152.92
+      },
+      {
+        "rawSymbol": "xyz:SMSN",
+        "weight": 0.067796,
+        "reference24hPrice": 139.57,
+        "reference7dPrice": 146.45
+      }
+    ]
+  },
+  "aapl": {
+    "change7dPct": 0.0969,
+    "divergence7dPct": 3.4443,
+    "sevenDayFundingAprPct": -1.1759,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:MSFT",
+        "weight": 0.2,
+        "reference24hPrice": 472.22,
+        "reference7dPrice": 473.5
+      },
+      {
+        "rawSymbol": "xyz:GOOGL",
+        "weight": 0.166667,
+        "reference24hPrice": 284.55,
+        "reference7dPrice": 291.36
+      },
+      {
+        "rawSymbol": "xyz:NVDA",
+        "weight": 0.116667,
+        "reference24hPrice": 130.74,
+        "reference7dPrice": 151.49
+      },
+      {
+        "rawSymbol": "xyz:XYZ100",
+        "weight": 0.2,
+        "reference24hPrice": 26655.0,
+        "reference7dPrice": 27326.0
+      },
+      {
+        "rawSymbol": "xyz:AMZN",
+        "weight": 0.116667,
+        "reference24hPrice": 258.92,
+        "reference7dPrice": 262.1
+      },
+      {
+        "rawSymbol": "xyz:SMSN",
+        "weight": 0.116667,
+        "reference24hPrice": 139.57,
+        "reference7dPrice": 146.45
+      },
+      {
+        "rawSymbol": "xyz:META",
+        "weight": 0.083332,
+        "reference24hPrice": 657.19,
+        "reference7dPrice": 645.4
+      }
+    ]
+  },
+  "amzn": {
+    "change7dPct": -1.6864,
+    "divergence7dPct": 1.609,
+    "sevenDayFundingAprPct": 5.7223,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:XYZ100",
+        "weight": 0.3,
+        "reference24hPrice": 26655.0,
+        "reference7dPrice": 27326.0
+      },
+      {
+        "rawSymbol": "xyz:MSFT",
+        "weight": 0.237931,
+        "reference24hPrice": 472.22,
+        "reference7dPrice": 473.5
+      },
+      {
+        "rawSymbol": "xyz:GOOGL",
+        "weight": 0.213793,
+        "reference24hPrice": 284.55,
+        "reference7dPrice": 291.36
+      },
+      {
+        "rawSymbol": "xyz:META",
+        "weight": 0.134483,
+        "reference24hPrice": 657.19,
+        "reference7dPrice": 645.4
+      },
+      {
+        "rawSymbol": "xyz:NVDA",
+        "weight": 0.113793,
+        "reference24hPrice": 130.74,
+        "reference7dPrice": 151.49
+      }
+    ]
+  },
+  "dram": {
+    "change7dPct": 0.521,
+    "divergence7dPct": -1.3111,
+    "sevenDayFundingAprPct": 8.4747,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:SKHX",
+        "weight": 0.336207,
+        "reference24hPrice": 946.22,
+        "reference7dPrice": 970.38
+      },
+      {
+        "rawSymbol": "xyz:MU",
+        "weight": 0.275862,
+        "reference24hPrice": 668.41,
+        "reference7dPrice": 717.56
+      },
+      {
+        "rawSymbol": "xyz:SMSN",
+        "weight": 0.19569,
+        "reference24hPrice": 139.57,
+        "reference7dPrice": 146.45
+      },
+      {
+        "rawSymbol": "xyz:SNDK",
+        "weight": 0.146552,
+        "reference24hPrice": 89.407,
+        "reference7dPrice": 89.025
+      },
+      {
+        "rawSymbol": "xyz:CXMT",
+        "weight": 0.045689,
+        "reference24hPrice": 5.8764,
+        "reference7dPrice": 5.929
+      }
+    ]
+  },
+  "natgas": {
+    "change7dPct": -3.1166,
+    "divergence7dPct": 4.2382,
+    "sevenDayFundingAprPct": -223.4711,
+    "observedAt": "2026-12-09T22:00:00Z",
+    "peers": [
+      {
+        "rawSymbol": "xyz:CL",
+        "weight": 0.596491,
+        "reference24hPrice": 81.904,
+        "reference7dPrice": 87.43
+      },
+      {
+        "rawSymbol": "xyz:BRENTOIL",
+        "weight": 0.315789,
+        "reference24hPrice": 89.67,
+        "reference7dPrice": 95.74
+      },
+      {
+        "rawSymbol": "xyz:BE",
+        "weight": 0.08772,
+        "reference24hPrice": 187.35,
+        "reference7dPrice": 224.44
+      }
+    ]
+  }
+}

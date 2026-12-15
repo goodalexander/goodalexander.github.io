@@ -1,0 +1,97 @@
+<section class="chart-section" id="chart" aria-labelledby="chart-title">
+      <div class="chart-frame">
+        <header class="chart-head">
+          <div>
+            <div class="chart-title-row"><h2 id="chart-title">{{ .Params.ticker }} total returns</h2></div>
+            <div class="legend" aria-label="Chart legend">
+              <span><i class="perp"></i>Perpetual</span>
+              <span><i class="spot"></i>{{ if .Params.proxy }}{{ .Params.reference }} proxy{{ else }}Spot{{ end }}</span>
+              <span><i class="basket"></i>Weighted peers</span>
+              {{ if .Params.options }}<span class="option-key"><i class="fan"></i>Implied range</span>{{ end }}
+            </div>
+          </div>
+          <div class="range-controls" role="group" aria-label="Chart window">
+            <button type="button" data-range="3M" aria-pressed="false">3M</button>
+            <button type="button" data-range="6M" aria-pressed="true">6M</button>
+            <button type="button" data-range="YTD" aria-pressed="false">YTD</button>
+            <button type="button" data-range="MAX" aria-pressed="false">MAX</button>
+          </div>
+        </header>
+        <p class="mobile-scroll-note">Swipe chart horizontally · use arrow keys to inspect dates</p>
+        <div class="chart-scroll">
+          <div id="market-chart-stage" class="chart-stage" tabindex="0" role="region" aria-label="Interactive total-return price chart" aria-describedby="chart-disclosure">
+            <div class="chart-loading">Loading spot and swap history…</div>
+          </div>
+        </div>
+        <p class="chart-disclosure" id="chart-disclosure">History through {{ time.Format "2 January 2006" .Params.through }}. The outlined live candle tracks the perpetual mid or mark since page load. It excludes funding since the last historical close. {{ if .Params.proxy }}{{ .Params.reference }} returns are scaled to {{ .Params.ticker }} prices.{{ end }}</p>
+        {{ if .Params.options }}
+        <div class="distribution-center-controls" role="group" aria-label="Options distribution center">
+          <span><b id="selected-structure-label">Selected payout</b> · Center on</span>
+          <button type="button" data-distribution-center="spot" aria-pressed="true">Spot</button>
+          <button type="button" data-distribution-center="perp" aria-pressed="false">Perpetual</button>
+        </div>
+        {{ end }}
+        <p id="chart-live" class="sr-only" aria-live="polite"></p>
+        {{ .Content }}
+        <section class="funding-forecast" aria-labelledby="funding-forecast-title">
+          <header class="funding-forecast-head">
+            <div>
+              <h2 id="funding-forecast-title">Funding forecasts</h2>
+              <span>Forward mean hourly funding · positive rate: longs pay shorts · negative rate: shorts pay longs</span>
+            </div>
+            <span id="funding-forecast-asof" class="funding-forecast-asof">—</span>
+          </header>
+          <div class="funding-forecast-grid">
+            <div class="funding-horizon">
+              <small>1-day APR</small>
+              <strong id="funding-forecast-1d">—</strong>
+              <span id="funding-forecast-1d-direction">—</span>
+            </div>
+            <div class="funding-horizon">
+              <small>7-day APR</small>
+              <strong id="funding-forecast-7d">—</strong>
+              <span id="funding-forecast-7d-direction">—</span>
+            </div>
+            <p>Annualized projections as of the date above, before fees and slippage.</p>
+          </div>
+        </section>
+        <section class="ratio-panel" aria-labelledby="ratio-title">
+          <header class="ratio-head">
+            <div>
+              <h2 id="ratio-title">Perpetual / {{ if .Params.proxy }}{{ .Params.reference }} proxy{{ else }}spot{{ end }} return ratio</h2>
+              <span>1.00 = equal return since shared anchor · spot held at its last close between cash sessions</span>
+            </div>
+            <strong id="ratio-latest">—</strong>
+          </header>
+          <div class="chart-scroll">
+            <div id="ratio-chart-stage" class="ratio-stage" tabindex="0" role="region" aria-label="Interactive perp long divided by spot long total-return ratio chart" aria-describedby="chart-disclosure">
+              <div class="chart-loading">Loading return ratio…</div>
+            </div>
+          </div>
+          <p id="ratio-live" class="sr-only" aria-live="polite"></p>
+        </section>
+        <details id="venues"><summary>Spot venues, order books and on-chain contracts</summary>
+        <section class="onchain-panel" aria-labelledby="onchain-title">
+          <header class="onchain-head">
+            <div>
+              <h2 id="onchain-title">On-chain Spot Markets</h2>
+              <span id="onchain-subtitle">Issuer wrappers ranked by measured venue and verified-pool turnover</span>
+            </div>
+            <div class="onchain-status">
+              <strong id="onchain-preferred">Determining preferred wrapper…</strong>
+              <span id="onchain-live-stamp" class="onchain-live-stamp">Loading direct venue books…</span>
+            </div>
+          </header>
+          <div id="onchain-table" class="onchain-table" role="table" aria-label="On-chain spot wrappers, contracts, and direct venue market data">
+            <div class="onchain-table-head" role="row">
+              <span role="columnheader">Token and structure</span><span role="columnheader">Networks</span><span role="columnheader">Primary contract</span><span role="columnheader">Direct 24h</span><span role="columnheader">Venue coverage</span>
+            </div>
+            <div id="onchain-market-rows" class="onchain-market-rows" role="rowgroup">
+              <div class="onchain-loading">Loading verified contracts…</div>
+            </div>
+          </div>
+          <p id="onchain-note" class="onchain-note">Depth measures resting liquidity within 2% of the midpoint. Venue statistics have separate observation times.</p>
+        </section>
+        </details>
+      </div>
+    </section>

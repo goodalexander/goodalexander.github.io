@@ -19,7 +19,7 @@
     if (!cell) return;
     cell.textContent = formatted;
     row.dataset["value" + key] = String(value);
-    if (key === "change") cell.className = value > 0 ? "up" : value < 0 ? "down" : "";
+    if (["change","gap","week","gapweek","apr"].includes(key)) cell.className = value > 0 ? "up" : value < 0 ? "down" : "";
   }
   function record(symbol, ctx, source, sent) {
     const row = assets.get(symbol);
@@ -35,6 +35,7 @@
     show(row, "interest", interest, compact(interest));
     show(row, "oracle", +ctx.oraclePx, usd(+ctx.oraclePx));
     show(row, "funding", funding, percentage(funding, 5));
+    if (coin) window.dispatchEvent(new CustomEvent("markets:quote", {detail:ctx}));
     latest.set(symbol, {at: Date.now(), source});
   }
 
@@ -68,10 +69,38 @@
     return res.json();
   }
   const venues = new Set(Array.from(assets.keys(), x => x.includes(":") ? x.split(":")[0] : ""));
+  for (const peer of document.querySelectorAll("[data-peer-raw-symbol]")) {
+    const symbol = peer.dataset.peerRawSymbol;
+    venues.add(symbol.includes(":") ? symbol.split(":")[0] : "");
+  }
+  const baskets = new Map(coin ? [] : rows.map(row => [row, JSON.parse(row.dataset.peers)]));
+  function rankGaps() {
+    const magnitude = row => Math.abs(+row.dataset.valuegap) || 0;
+    rows.sort((a,b) => magnitude(b) - magnitude(a));
+    document.querySelector("tbody").append(...rows);
+  }
+  function compare(contexts) {
+    const change = symbol => {
+      const ctx = contexts[symbol];
+      return +ctx?.prevDayPx > 0 && +ctx.markPx > 0 ? (ctx.markPx / ctx.prevDayPx - 1) * 100 : NaN;
+    };
+    for (const [row, peers] of baskets) {
+      let sum = 0, weight = 0;
+      for (const peer of peers) {
+        const move = change(peer.rawSymbol);
+        if (!Number.isFinite(move) || !(peer.weight > 0)) continue;
+        sum += move * peer.weight;
+        weight += peer.weight;
+      }
+      const gap = change(row.dataset.symbol) - sum / weight;
+      show(row, "gap", gap, percentage(gap,2));
+    }
+  }
   let pending = false;
   async function poll() {
     if (pending || document.hidden || !navigator.onLine) return;
     pending = true;
+    const contexts = Object.create(null);
 
     await Promise.allSettled(Array.from(venues, async dex => {
       const sent = Date.now();
@@ -80,9 +109,15 @@
       meta.universe.forEach((asset, i) => {
         if (asset.isDelisted || !ctxs[i]) return;
 
+        contexts[asset.name] = ctxs[i];
         record(asset.name, ctxs[i], "snapshot", sent);
       });
     }));
+    if (coin) window.dispatchEvent(new CustomEvent("markets:contexts", {detail:contexts}));
+    else {
+      compare(contexts);
+      if ($("largest-gap").getAttribute("aria-pressed") === "true") rankGaps();
+    }
     pending = false;
     freshness();
 
@@ -115,7 +150,22 @@
   function directory() {
     const body = document.querySelector("tbody");
     const search = $("find");
+    for (const row of rows) {
+      for (const key of ["week","gapweek","apr"]) {
+        const value = parseFloat(row.querySelector("[data-" + key + "]").dataset[key]);
+        show(row,key,value,percentage(value,2));
+      }
+    }
     let group = "All";
+    document.addEventListener("keydown", event => {
+      if (event.key === "/" && !event.metaKey && !event.ctrlKey && event.target !== search) {
+        event.preventDefault();
+        search.focus();
+      }
+    });
+    search.onkeydown = event => {
+      if (event.key === "Enter") body.querySelector("tr:not([hidden]) a")?.click();
+    };
     function filter() {
       const q = search.value.toLowerCase().trim();
       rows.forEach(row => {
@@ -130,7 +180,13 @@
       buttons.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
       filter();
     });
+    $("largest-gap").onclick = () => {
+      document.querySelectorAll("[aria-sort]").forEach(el => el.removeAttribute("aria-sort"));
+      $("largest-gap").setAttribute("aria-pressed", "true");
+      rankGaps();
+    };
     document.querySelectorAll("[data-sort]").forEach(btn => btn.onclick = () => {
+      $("largest-gap").setAttribute("aria-pressed", "false");
       const key = btn.dataset.sort;
       const asc = btn.parentNode.getAttribute("aria-sort") === "descending";
       document.querySelectorAll("[aria-sort]").forEach(el => el.removeAttribute("aria-sort"));

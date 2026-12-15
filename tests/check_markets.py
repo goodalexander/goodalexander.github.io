@@ -46,13 +46,16 @@ for item in registry:
     assert item['url'] in sitemap
     assert p.canonical == [item['url']] == Page(root/slug/'index.html').canonical
     assert {'status','market','market-search-input'} <= p.ids
-    assert not {'market-chart-stage','intraday','plot','onchain-table'} & p.ids
+    assert {'chart','market-chart-stage','ratio-chart-stage','venues','onchain-table',
+            'peer-panel-title','funding-forecast-7d','funding-forecast-1d'} <= p.ids
+    assert (directory/f'data/venues/{slug}.json').is_file()
     assert '/styles.css' in p.links
     assert not any('/ui/research.' in url for url in p.links)
     assert item['profileData'] == f'https://goodalexander.com/markets/data/{slug}.json'
     data = json.loads((directory/f'data/{slug}.json').read_bytes())
     assert data['rawSymbol'] == p.coin and data['endDate'] == item['endDate'] and data['perp']
-    assert 'onchainSpot' not in data
+    assert 'onchainSpot' not in data  # loaded only on request
+    assert ('historical-structure-rows' in p.ids) == bool(data.get('earningsOptions'))
     calls = data.get('transcriptBriefings',{}).get('briefings',[])
     assert len(calls) == item['transcriptBriefingCount']
     assert [r['day'] for r in calls] == sorted({r['day'] for r in calls},reverse=True)

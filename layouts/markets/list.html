@@ -8,23 +8,35 @@
     <div role="group" aria-label="Filter markets">{{ range slice "All" "Stocks" "Commodities" "Crypto" }}<button data-group="{{ . }}" aria-pressed="{{ if eq . "All" }}true{{ else }}false{{ end }}">{{ . }}</button>{{ end }}</div>
     <input type="search" id="find" placeholder="Find a name or ticker" aria-label="Find a name or ticker">
   </div>
+  <p class="caption"><button id="largest-gap" aria-pressed="true">Largest gaps first</button> · Peer gap is the return minus the weighted peer return. Seven-day figures and projected funding APR use the {{ time.Format "2 Jan 2006" (index site.Data.marketmoves (index .RegularPages 0).File.ContentBaseName).observedAt }} snapshot. Scroll across for more columns.</p>
+  <div class="market-scroll" role="region" aria-label="Market comparison" tabindex="0">
   <table aria-label="Perpetual markets">
     <thead><tr>
-      <th aria-sort="ascending"><button data-sort="name">Asset</button></th>
-      <th class="wide">Venue</th>
+      <th><button data-sort="name">Asset</button></th>
       <th><button data-sort="price">Mark</button></th>
       <th><button data-sort="change">24h</button></th>
-      <th class="wide"><button data-sort="volume">24h volume</button></th>
-      <th class="wide"><button data-sort="interest">Open interest</button></th>
+      <th><button data-sort="gap">Peer gap 24h</button></th>
+      <th><button data-sort="week">7d</button></th>
+      <th><button data-sort="gapweek">Peer gap 7d</button></th>
+      <th><button data-sort="apr">T+7d APR</button></th>
+      <th><button data-sort="volume">24h volume</button></th>
+      <th><button data-sort="interest">Open interest</button></th>
+      <th>Venue</th>
     </tr></thead>
     <tbody>{{ range sort .RegularPages "Params.ticker" }}
-      <tr data-symbol="{{ .Params.venuecoin }}" data-group="{{ .Params.categoryname }}" data-name="{{ .Params.ticker }} {{ .Params.assetname }}">
+      {{ $move := index site.Data.marketmoves .File.ContentBaseName }}
+      <tr data-peers="{{ $move.peers | jsonify }}" data-symbol="{{ .Params.venuecoin }}" data-group="{{ .Params.categoryname }}" data-name="{{ .Params.ticker }} {{ .Params.assetname }}">
         <td><a href="{{ .RelPermalink }}"><b>{{ .Params.ticker }}</b><span>{{ .Params.assetname }}</span></a></td>
-        <td class="wide">{{ if hasPrefix .Params.venuecoin "xyz:" }}Trade.xyz{{ else }}Hyperliquid{{ end }}</td>
-        <td data-price>—</td><td data-change>—</td><td class="wide" data-volume>—</td><td class="wide" data-interest>—</td>
+        <td data-price>—</td><td data-change>—</td><td data-gap>—</td>
+        <td data-week="{{ $move.change7dPct }}">—</td>
+        <td data-gapweek="{{ $move.divergence7dPct }}">—</td>
+        <td data-apr="{{ $move.sevenDayFundingAprPct }}">—</td>
+        <td data-volume>—</td><td data-interest>—</td>
+        <td>{{ if hasPrefix .Params.venuecoin "xyz:" }}Trade.xyz{{ else }}Hyperliquid{{ end }}</td>
       </tr>{{ end }}
     </tbody>
   </table>
+  </div>
   <p hidden id="empty" role="status">No matching markets. Try a different ticker or category.</p>
   <noscript>Enable JavaScript for quotes. Each asset links to its historical research.</noscript>
 </section>

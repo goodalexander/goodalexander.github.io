@@ -2,7 +2,7 @@
 import argparse
 import html
 import json
-from datetime import date, timedelta
+from datetime import date, timedelta, datetime
 from pathlib import Path
 import re
 
@@ -56,6 +56,30 @@ def returns(data):
                 row[name] = f'{(series[end]/series[start]-1)*100:+.2f}%'
             table.append(row)
     return table
+
+
+def research_tables(source, slug, calls):
+    """Bring over only the published research tables, never site chrome or scripts."""
+    profile = (source.parent.parent/slug/'index.html').read_text()
+    start = profile.index('<section class="earnings-options-panel"') if '<section class="earnings-options-panel"' in profile else profile.index('<section class="peer-panel"')
+    body = profile[start:profile.index('<section class="funding-forecast"',start)].strip()
+
+    def reaction(match):
+        day = datetime.strptime(match[1], '%b %d, %Y').date()
+        nearby = [c for c in calls if abs((date.fromisoformat(c['day'])-day).days)<=7]
+        link = '<a href="'+nearby[0]['url']+'">Read briefing ↗</a>' if len(nearby)==1 else '—'
+        return match[0].split('<details')[0]+link+'</td></tr>'
+
+    body = re.sub(r'<tr><td><strong>([^<]+)</strong>(?:(?!</tr>).)*?<details class="transcript-brief".*?</details></td></tr>',reaction,body,flags=re.S)
+    body = re.sub(r'href="/([a-z0-9-]+)/"',r'href="/markets/\1/"',body)
+    body = re.sub(r'(\d{4}-\d\d-\d\d)T[\d:.]+Z',r'\1',body)
+    body = body.replace('Kimi K3 · Market Lens universe','Peer comparison').replace('Kimi K3 · chained quarter context','Earnings history')
+    body = body.replace('Current risk-neutral','Snapshot of the risk-neutral').replace('Current listed-options','Dated listed-options')
+    body = body.replace('24h perp changes loading from Hyperliquid','24h changes unavailable until connected')
+    body = body.replace('<tr ', '\n<tr ').replace('</tr><tr>', '</tr>\n<tr>')
+    if re.search(r'<(script|iframe|object|embed|style|details|link|form)\b|\son\w+\s*=|javascript:|{{|href="(?!/markets/[a-z0-9-]+/(?:calls/[\d-]+/)?")',body,re.I):
+        raise ValueError('Unrecognized markup for '+slug)
+    return '\n'+body+'\n'
 
 
 def publish(packet, source):
@@ -120,18 +144,35 @@ def publish(packet, source):
                                              transcriptDates=sorted(dates),briefings=calls)
         item['transcriptBriefingCount'] = len(calls)
         total += len(calls)
-        data.pop('onchainSpot',None)
+        path = PAGES/(slug+'.html')
+        if source.resolve()!=DATA.resolve():
+            tables = research_tables(source,slug,calls)
+            venues = data.pop('onchainSpot')
+            files[DATA/'venues'/filename] = json.dumps(venues,ensure_ascii=False,separators=(',',':'))+'\n'
+        else:
+            page = path.read_text()
+            tables = page[json.JSONDecoder().raw_decode(page)[1]:].lstrip('\n')
+            tables = '\n'+tables
+        meta['options'] = bool(data.get('earningsOptions'))
+        meta['reactions'] = 'earnings-ledger-title' in tables
         files[DATA/filename] = json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n'
-        files[PAGES/(slug+'.html')] = encode(meta)
+        files[path] = encode(meta)+tables
         options = source/f'{slug}-options.json'
         if options.exists() and options.parent!=DATA:
             files[DATA/options.name] = options.read_text()
+    if source.resolve()!=DATA.resolve():
+        moves = json.loads((source/'significant_moves.json').read_text())
+        if {row['slug'] for row in moves['entries']} != slugs:
+            raise ValueError('Incomplete directory')
+        files[ROOT/'data/marketmoves.json'] = encode({row['slug']: {k:row[k] for k in
+            ('change7dPct','divergence7dPct','sevenDayFundingAprPct','observedAt','peers')} for row in moves['entries']})
     universe['transcriptBriefingCount'] = total
     universe['uniqueBriefingCount'] = len(notes)
     universe['briefingsGeneratedAt'] = packet['generatedAt']
     files[DATA/REGISTRY] = encode(universe)
     for path, text in files.items():
         if not path.exists() or path.read_text()!=text:
+            path.parent.mkdir(parents=True,exist_ok=True)
             path.write_text(text)
     print(f'{len(slugs)} markets, {len(notes)} distinct briefings, {total} call links')
 
