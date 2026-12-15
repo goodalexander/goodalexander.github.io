@@ -1,0 +1,38 @@
+{{ define "main" }}
+<div class="paper">
+<section class="spread profile">
+  <div class="crumbs">
+    <p class="folio"><a href="/markets/">Markets</a> &nbsp;/&nbsp; {{ .Params.categoryname }}</p>
+    <div class="market-search" role="search">
+      <input id="market-search-input" type="text" role="combobox" aria-label="Search markets" aria-expanded="false" aria-controls="market-search-results" aria-autocomplete="list" autocomplete="off" placeholder="Jump to an asset">
+      <kbd class="market-search-kbd">/</kbd>
+      <ul id="market-search-results" role="listbox" aria-label="Matching markets" hidden></ul>
+    </div>
+  </div>
+  <div class="feature">
+    <div>
+      <h1>{{ .Params.ticker }}</h1><p class="fullname">{{ .Params.assetname }}</p>
+      <p class="folio">{{ if hasPrefix .Params.venuecoin "xyz:" }}Trade.xyz{{ else }}Hyperliquid{{ end }} &nbsp; / &nbsp; Perpetual mark · USD</p>
+      <div class="mark"><span data-price>—</span> <span data-change>—</span><small>24h</small></div>
+      <div class="stamp"><span id="status">Connecting…</span> &nbsp; <time id="received"></time></div>
+    </div>
+    <figure id="intraday" aria-label="Perpetual trade prices">
+      <figcaption><span id="readout">Perpetual trades · 15 min</span><span>24h</span></figcaption>
+      <svg id="plot" viewBox="0 0 600 156" preserveAspectRatio="none" role="img" aria-label="24-hour price chart"></svg>
+      <div class="scale"><span id="start"></span><span id="end"></span></div>
+    </figure>
+  </div>
+  <dl class="metrics">
+    <div><dt>24h volume</dt><dd data-volume>—</dd></div>
+    <div><dt>Open interest · USD</dt><dd data-interest>—</dd></div>
+    <div><dt>Hourly funding</dt><dd data-funding>—</dd></div>
+    <div><dt>Oracle reference</dt><dd data-oracle>—</dd></div>
+  </dl>
+  <div class="facts">
+    <span>Historical research through <strong>{{ .Params.through }}</strong>. Individual panels show their own dates.</span>
+    <span>{{ with site.GetPage (printf "/trade-ideas/%s" .File.ContentBaseName) }}<a href="{{ .RelPermalink }}">Trade idea ↗</a> &nbsp; {{ end }}<a href="/markets/data/{{ .File.ContentBaseName }}.json">Research JSON ↓</a></span>
+  </div>
+</section>
+</div>
+{{ .Content }}
+{{ end }}

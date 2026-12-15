@@ -38,6 +38,7 @@
     <div class="nameplate__rule"></div>
     <nav class="nav" aria-label="Primary">
       <a href="/#commentary">Commentary</a>
+      <a href="/markets/">Markets</a>
       <a href="/#models">Models</a>
       <a href="/api/">API</a>
       <a href="/#video">Video</a>
@@ -52,6 +53,7 @@
       <p class="label note__meta">Trade idea{{ if .Draft }} · Draft / example · Not approved for publication{{ end }} · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time></p>
       <h1 class="note__title">{{ .Title }}</h1>
       <p class="note__dek">{{ .Description }}</p>
+      {{ with site.GetPage (printf "/markets/%s" .File.ContentBaseName) }}<p><a href="{{ .RelPermalink }}">View {{ .Params.ticker }} live market and research ↗</a></p>{{ end }}
     </header>
     <div class="note__body">
       <section aria-labelledby="idea-facts">

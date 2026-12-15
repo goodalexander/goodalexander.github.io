@@ -15,3 +15,9 @@ Model source age limit: 7 days. Third-party and trading-performance fields are e
 Dated trade idea: https://goodalexander.com/trade-ideas/tsla-short-2026-11-10/
 Evidence: https://goodalexander.com/evidence/tsla-2026-11-10.json
 NAVCoin Buy is disabled until sprint 7's purchase route is live. Newsletter signup does not issue an API key.
+
+# goodalexander asset profiles
+Canonical directory at https://goodalexander.com/markets/
+Asset registry at https://goodalexander.com/markets/data/universe.json
+Use the url and profileData fields for each asset. Historical research is dated.
+For current perpetual marks, use the registry rawSymbol with Hyperliquid activeAssetCtx or metaAndAssetCtxs. Trade.xyz symbols use the xyz dex. Perpetual marks and oracle prices are distinct from cash closes.

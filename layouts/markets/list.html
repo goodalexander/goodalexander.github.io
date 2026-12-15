@@ -1,0 +1,31 @@
+{{ define "main" }}
+<section class="paper spread directory">
+  <div class="heading">
+    <div><p class="folio">Market directory &nbsp; / &nbsp; {{ len .RegularPages }} assets</p><h1>Markets</h1></div>
+    <div class="stamp"><span id="status">Connecting to venues…</span><br>USD perpetual marks · <time id="received">UTC</time></div>
+  </div>
+  <div class="filters">
+    <div role="group" aria-label="Filter markets">{{ range slice "All" "Stocks" "Commodities" "Crypto" }}<button data-group="{{ . }}" aria-pressed="{{ if eq . "All" }}true{{ else }}false{{ end }}">{{ . }}</button>{{ end }}</div>
+    <input type="search" id="find" placeholder="Find a name or ticker" aria-label="Find a name or ticker">
+  </div>
+  <table aria-label="Perpetual markets">
+    <thead><tr>
+      <th aria-sort="ascending"><button data-sort="name">Asset</button></th>
+      <th class="wide">Venue</th>
+      <th><button data-sort="price">Mark</button></th>
+      <th><button data-sort="change">24h</button></th>
+      <th class="wide"><button data-sort="volume">24h volume</button></th>
+      <th class="wide"><button data-sort="interest">Open interest</button></th>
+    </tr></thead>
+    <tbody>{{ range sort .RegularPages "Params.ticker" }}
+      <tr data-symbol="{{ .Params.venuecoin }}" data-group="{{ .Params.categoryname }}" data-name="{{ .Params.ticker }} {{ .Params.assetname }}">
+        <td><a href="{{ .RelPermalink }}"><b>{{ .Params.ticker }}</b><span>{{ .Params.assetname }}</span></a></td>
+        <td class="wide">{{ if hasPrefix .Params.venuecoin "xyz:" }}Trade.xyz{{ else }}Hyperliquid{{ end }}</td>
+        <td data-price>—</td><td data-change>—</td><td class="wide" data-volume>—</td><td class="wide" data-interest>—</td>
+      </tr>{{ end }}
+    </tbody>
+  </table>
+  <p hidden id="empty" role="status">No matching markets. Try a different ticker or category.</p>
+  <noscript>Enable JavaScript for quotes. Each asset links to its historical research.</noscript>
+</section>
+{{ end }}
