@@ -58,22 +58,60 @@ def returns(data):
     return table
 
 
-def research_tables(source, slug, calls):
+def extract_reactions(body):
+    """Keep measured returns from the imported table. Calls come from the approved packet."""
+    tables, marker, ledger = body.partition('<section class="earnings-ledger"')
+    if not marker:
+        return tables, [], False
+    tbody = ledger.split('<tbody>', 1)[1].split('</tbody>', 1)[0]
+    reactions = []
+    for row in re.findall(r'<tr>(.*?)</tr>', tbody, re.S):
+        fields = re.match(r'<td><strong>([^<]+)</strong></td><td class="(positive|negative|pending)">([^<]+)</td><td>([^<]+)</td>', row)
+        if not fields:
+            raise ValueError('Unrecognized earnings row')
+        day, status, move, period = fields.groups()
+        if status == 'pending':
+            continue  # A pending call is already present in the transcript packet.
+        reactions.append(dict(day=datetime.strptime(day, '%b %d, %Y').date().isoformat(),
+                              move=move, period=html.unescape(period)))
+    if not reactions or len(reactions) != len({r['day'] for r in reactions}):
+        raise ValueError('Missing or duplicate earnings reactions')
+    return tables.rstrip(), reactions, 'Where precise release timing is unavailable' in ledger
+
+
+def earnings_rows(reactions, calls):
+    """Join a reaction to at most one briefing, giving exact dates first priority."""
+    remaining = {c['day']: c for c in calls}
+    rows = []
+    for event in sorted(reactions, key=lambda r: r['day'] not in remaining):
+        day = event['day']
+        match = remaining.pop(day, None)
+        if not match and event['period'] != '—':
+            # The filing and transcript can fall on different days of the same week.
+            nearby = [c for c in remaining.values() if c['period'] == event['period']
+                      and abs((date.fromisoformat(c['day']) - date.fromisoformat(day)).days) <= 7]
+            if len(nearby) == 1:
+                match = remaining.pop(nearby[0]['day'])
+        row = dict(event)
+        if match:
+            row['url'] = match['url']
+            if match['day'] != day:
+                row['callday'] = match['day']
+            if match['period'] != 'Earnings call':
+                row['period'] = match['period']
+        rows.append(row)
+    rows.extend(remaining.values())
+    return sorted(rows, key=lambda r: r['day'], reverse=True)
+
+
+def research_tables(source, slug):
     """Bring over only the published research tables, never site chrome or scripts."""
     profile = (source.parent.parent/slug/'index.html').read_text()
     start = profile.index('<section class="earnings-options-panel"') if '<section class="earnings-options-panel"' in profile else profile.index('<section class="peer-panel"')
-    body = profile[start:profile.index('<section class="funding-forecast"',start)].strip()
-
-    def reaction(match):
-        day = datetime.strptime(match[1], '%b %d, %Y').date()
-        nearby = [c for c in calls if abs((date.fromisoformat(c['day'])-day).days)<=7]
-        link = '<a href="'+nearby[0]['url']+'">Read briefing ↗</a>' if len(nearby)==1 else '—'
-        return match[0].split('<details')[0]+link+'</td></tr>'
-
-    body = re.sub(r'<tr><td><strong>([^<]+)</strong>(?:(?!</tr>).)*?<details class="transcript-brief".*?</details></td></tr>',reaction,body,flags=re.S)
+    body, reactions, wide = extract_reactions(profile[start:profile.index('<section class="funding-forecast"',start)].strip())
     body = re.sub(r'href="/([a-z0-9-]+)/"',r'href="/markets/\1/"',body)
     body = re.sub(r'(\d{4}-\d\d-\d\d)T[\d:.]+Z',r'\1',body)
-    body = body.replace('Kimi K3 · Market Lens universe','Peer comparison').replace('Kimi K3 · chained quarter context','Earnings history')
+    body = body.replace('Kimi K3 · Market Lens universe','Peer comparison')
     body = body.replace('Current risk-neutral','Snapshot of the risk-neutral').replace('Current listed-options','Dated listed-options')
     # Keep the option selector compact. Historical payout calculations still use the full chain.
     body = body.replace('<th>What you buy</th><th>Total ask</th>', '<th>Expiry</th>')
@@ -88,7 +126,7 @@ def research_tables(source, slug, calls):
     body = body.replace('<tr ', '\n<tr ').replace('</tr><tr>', '</tr>\n<tr>')
     if re.search(r'<(script|iframe|object|embed|style|details|link|form)\b|\son\w+\s*=|javascript:|{{|href="(?!/markets/[a-z0-9-]+/(?:calls/[\d-]+/)?")',body,re.I):
         raise ValueError('Unrecognized markup for '+slug)
-    return '\n'+'\n'.join(line.rstrip() for line in body.splitlines())+'\n'
+    return '\n'+'\n'.join(line.rstrip() for line in body.splitlines())+'\n', reactions, wide
 
 
 def publish(packet, source):
@@ -149,7 +187,6 @@ def publish(packet, source):
                         description=f'{name} earnings call briefing for {day}.')
             files[PAGES/f'call-{slug}-{day}.html'] = encode(head)+render_note(row['summaryMarkdown'])
         if calls:
-            meta['calls'] = calls
             meta['description'] = f'{name} market price, earnings call briefings and historical returns.'
             data['transcriptBriefings'] = dict(generatedAt=packet['generatedAt'],count=len(calls),
                                              transcriptDates=sorted(dates),briefings=calls)
@@ -157,15 +194,21 @@ def publish(packet, source):
         total += len(calls)
         path = PAGES/(slug+'.html')
         if source.resolve()!=DATA.resolve():
-            tables = research_tables(source,slug,calls)
+            tables, reactions, wide = research_tables(source,slug)
             venues = data.pop('onchainSpot')
             files[DATA/'venues'/filename] = json.dumps(venues,ensure_ascii=False,separators=(',',':'))+'\n'
         else:
             page = path.read_text()
-            tables = page[json.JSONDecoder().raw_decode(page)[1]:].lstrip('\n')
-            tables = '\n'+tables
+            saved, offset = json.JSONDecoder().raw_decode(page)
+            tables = '\n'+page[offset:].lstrip('\n')
+            reactions = [{key: row[key] for key in ('day', 'move', 'period')}
+                         for row in saved.get('earnings', []) if row.get('move')]
+            wide = saved.get('widewindow', False)
         meta['options'] = bool(data.get('earningsOptions'))
-        meta['reactions'] = 'earnings-ledger-title' in tables
+        if reactions or calls:
+            meta['earnings'] = earnings_rows(reactions, calls)
+            meta['widewindow'] = wide
+        meta['reactions'] = bool(reactions)
         files[DATA/filename] = json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n'
         files[path] = encode(meta)+tables
         options = source/f'{slug}-options.json'

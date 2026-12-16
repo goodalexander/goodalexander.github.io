@@ -12,14 +12,8 @@
 .note__body .explain { color:var(--ink-2);font-size:.94em;line-height:1.5 }
 .related-note { border-block:1px solid var(--rule);padding:14px 0 }
 .related-note .label { display:block;margin-bottom:3px }
-.calls .call,.figures>div,.market-links { display:flex;align-items:center;gap:16px;justify-content:space-between }
-.calls .call,.figures>div { padding:11px 0;border-top:1px solid var(--rule) }
-.call { text-decoration:none;font-weight:500 }
-.call time { margin-left:auto;font:400 14px var(--mono);color:var(--ink-3) }
-.call:hover,.calls summary:hover { color:var(--red) }
-.call span:last-child { color:var(--red) }
-.calls summary { padding-top:14px;cursor:pointer;font-size:.9em;border-top:1px solid var(--rule) }
-.calls details[open] summary { margin-bottom:10px }
+.figures>div,.market-links { display:flex;align-items:center;gap:16px;justify-content:space-between }
+.figures>div { padding:11px 0;border-top:1px solid var(--rule) }
 .figures { padding:0;margin:0;border-bottom:1px solid var(--rule) }
 .figures dd,.return-table td:not(:first-child) { margin:0;font:400 16px/1.5 var(--mono) }
 .return-table,.directory table { border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums }
@@ -66,8 +60,8 @@
 .directory :is(td,th) { padding:10px 3px }
 .directory td a { font-size:15px }
 .directory td span { font-size:13px;line-height:1.25;max-width:34vw }
-.figures dd,.return-table td:not(:first-child),.call time { font-size:13px }
-.calls .call,.figures>div { gap:8px }
+.figures dd,.return-table td:not(:first-child) { font-size:13px }
+.figures>div { gap:8px }
 .return-table th { font-size:11px }
 .return-table td:first-child { font-size:16px }
 .profile .byline,.caption { font-size:12px }

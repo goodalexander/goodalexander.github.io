@@ -1,0 +1,30 @@
+{{ with .Params.earnings }}
+<section id="calls" class="earnings-ledger" aria-labelledby="earnings-ledger-title">
+  <header>
+    <h2 id="earnings-ledger-title">Earnings &amp; transcripts</h2>
+  </header>
+  <table class="earnings-ledger-table" aria-labelledby="earnings-ledger-title">
+    <thead>
+      <tr><th scope="col">Date</th><th scope="col">Period</th><th scope="col">Price move</th><th scope="col">Briefing</th></tr>
+    </thead>
+    <tbody id="earnings-rows">
+      {{ range . }}
+      <tr>
+        <td><time datetime="{{ .day }}">{{ time.Format "2 Jan 2006" .day }}</time><span class="earnings-mobile-period">{{ .period }}</span></td>
+        <td>{{ .period }}</td>
+        {{ with .move }}
+        <td class="{{ if hasPrefix . "-" }}negative{{ else }}positive{{ end }}">{{ . }}</td>
+        {{ else }}<td>—</td>{{ end }}
+        <td>{{ if .url }}<a href="{{ .url }}" aria-label="Read {{ .period }} briefing from {{ time.Format "2 Jan 2006" (default .day .callday) }}">Read <span aria-hidden="true">↗</span></a>{{ with .callday }} <small>Call {{ time.Format "2 Jan" . }}</small>{{ end }}{{ else }}—{{ end }}</td>
+      </tr>
+      {{ end }}
+    </tbody>
+  </table>
+  {{ if gt (len .) 8 }}
+    <button type="button" id="earnings-more" aria-controls="earnings-rows" hidden>Show {{ sub (len .) 8 }} earlier {{ if eq (len .) 9 }}entry{{ else }}entries{{ end }}</button>
+  {{ end }}
+  {{ if $.Params.reactions }}
+    <p class="earnings-ledger-method">{{ if $.Params.widewindow }}Release times were unavailable. Price moves run from the close before each call to the close after it.{{ else }}Price moves run from the close before the release to the next close. For intraday releases, this includes the full trading day.{{ end }}</p>
+  {{ end }}
+</section>
+{{ end }}

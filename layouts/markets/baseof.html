@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
-<link rel="stylesheet" href="/markets/ui/markets.css?v=5">
+<link rel="stylesheet" href="/markets/ui/markets.css?v=6">
 {{ if .Params.tool }}
 {{ with .Params.toolcss }}<link rel="stylesheet" href="/markets/tools/{{ . }}.css">{{ end }}
 <link rel="stylesheet" href="/markets/tools/tools.css">
@@ -24,8 +24,8 @@
 {{ else if not .Params.day }}
 <link rel="alternate" type="application/json" href="/markets/data/{{ if .IsPage }}{{ .File.ContentBaseName }}{{ else }}universe{{ end }}.json">
 {{ if .Params.venuecoin }}
-<link rel="stylesheet" href="/markets/ui/lens.css?v=4">
-<script defer src="/markets/ui/lens.js?v=5"></script>
+<link rel="stylesheet" href="/markets/ui/lens.css?v=5">
+<script defer src="/markets/ui/lens.js?v=6"></script>
 {{ end }}
 <script defer src="/markets/ui/quotes.js?v=5"></script>
 {{ end }}

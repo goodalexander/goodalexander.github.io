@@ -1592,8 +1592,25 @@
   window.addEventListener("markets:quote", e => { latestQuote = e.detail; applyQuote(); });
   window.addEventListener("markets:contexts", e => { latestContexts = e.detail; applyContexts(); });
 
+  // Without JavaScript the whole archive remains accessible.
+  function wireEarnings() {
+    const button = $("earnings-more");
+    if (!button) return;
+    const older = Array.from($("earnings-rows").rows).slice(8);
+    const label = button.textContent;
+    function expand(open) {
+      older.forEach(row => { row.hidden = !open; });
+      button.setAttribute("aria-expanded", String(open));
+      button.textContent = open ? "Show fewer" : label;
+    }
+    expand(false);
+    button.hidden = false;
+    button.addEventListener("click", () => expand(button.getAttribute("aria-expanded") !== "true"));
+  }
+
   async function initialize() {
     if (!slug) return;
+    wireEarnings();
     wireRanges();
     wireDistributionCenter();
     try {

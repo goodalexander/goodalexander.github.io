@@ -10,6 +10,7 @@ class Page(HTMLParser):
     def __init__(self,path):
         super().__init__()
         self.links = set()
+        self.briefings = []
         self.ids = set()
         self.id_order = []
         self.canonical = []
@@ -28,6 +29,8 @@ class Page(HTMLParser):
         for key in ('href','src'):
             if key in a:
                 self.links.add(a[key])
+                if key == 'href' and '/calls/' in a[key]:
+                    self.briefings.append(a[key])
 
 
 root = Path(sys.argv[1])
@@ -50,8 +53,8 @@ for item in registry:
     assert {'status','market','market-search-input','instrument-select','mid-status'} <= p.ids
     assert {'chart','market-chart-stage','ratio-chart-stage','venues','onchain-table',
             'peer-panel-title','funding-forecast-7d','funding-forecast-1d'} <= p.ids
-    order = ['market-chart-stage', 'earnings-options-title', 'peer-panel-title', 'earnings-ledger-title',
-             'calls', 'funding-forecast-title', 'ratio-chart-stage', 'venues', 'market']
+    order = ['market-chart-stage', 'earnings-options-title', 'peer-panel-title', 'calls',
+             'earnings-ledger-title', 'funding-forecast-title', 'ratio-chart-stage', 'venues', 'market']
     assert [key for key in p.id_order if key in order] == [key for key in order if key in p.ids], slug
     assert (directory/f'data/venues/{slug}.json').is_file()
     assert '/styles.css' in p.links
@@ -64,6 +67,15 @@ for item in registry:
     calls = data.get('transcriptBriefings',{}).get('briefings',[])
     assert len(calls) == item['transcriptBriefingCount']
     assert [r['day'] for r in calls] == sorted({r['day'] for r in calls},reverse=True)
+    assert sorted(p.briefings) == sorted(c['url'] for c in calls), slug
+    meta = json.JSONDecoder().raw_decode((Path(__file__).resolve().parents[1]/'content/markets'/(slug+'.html')).read_text())[0]
+    rows = meta.get('earnings', [])
+    assert bool(rows) == bool(calls or meta.get('reactions')), slug
+    for anchor in ('calls', 'earnings-ledger-title', 'earnings-rows'):
+        assert p.id_order.count(anchor) == int(bool(rows)), slug
+    assert ('earnings-more' in p.ids) == (len(rows) > 8), slug
+    assert ('#calls' in p.links) == ('earnings-rows' in p.ids)
+    assert '#earnings-ledger-title' not in p.links
     for row in calls:
         path = row['url']
         assert path in p.links and path.endswith('/'+row['day']+'/')
