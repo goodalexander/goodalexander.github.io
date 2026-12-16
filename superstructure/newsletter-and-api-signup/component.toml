@@ -1,0 +1,25 @@
+id = "newsletter-and-api-signup"
+title = "Newsletter sign-up and model API page"
+kind = "feature"
+layer = "audience"
+stage = "live"
+core = false
+visibility = "community"
+owner = "@goodalexander"
+summary = "The email sign-up form on posts and the model API page. Both send an address to a small forwarder that adds it to the newsletter list. The API page shows a monthly price read from a public pricing endpoint. No key is issued and no payment is taken on this site."
+depends_on = ["site-template-and-build"]
+tasks = []
+proof_not_applicable = "A published page and its browser script. Checked by build tests and browser tests, not by a formal model."
+
+[assurance]
+required = []
+
+[code]
+paths = [
+  "content/subscribe.md",
+  "static/api",
+  "static/model-api-price.mjs",
+  "layouts/shortcodes/subscribe.html",
+]
+keywords = ["goodalexander-subscribe"]
+

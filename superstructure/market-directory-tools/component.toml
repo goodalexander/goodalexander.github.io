@@ -1,0 +1,29 @@
+id = "market-directory-tools"
+title = "On-chain stocks directory"
+kind = "feature"
+layer = "automated"
+stage = "live"
+core = false
+visibility = "community"
+owner = "@goodalexander"
+summary = "The on-chain stocks directory under /markets/, built from a public venue catalogue. The index builder and library that used to sit beside it are retired from this site."
+depends_on = ["site-template-and-build", "markets"]
+tasks = []
+proof_not_applicable = "A published page and its browser script. Checked by build tests and browser tests, not by a formal model."
+
+[assurance]
+required = []
+
+[code]
+paths = [
+  "content/markets/tool-onchainstocks.html",
+  "layouts/markets/tool.html",
+  "static/markets/tools",
+  "tests/check_market_tools.py",
+  "static/markets/data/onchainstocks.json",
+]
+
+[[verification]]
+path = "tests/check_market_tools.py"
+kind = "evidence"
+

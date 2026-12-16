@@ -1,0 +1,28 @@
+id = "navcoin-checkout"
+title = "NAVCoin checkout on trade ideas"
+kind = "feature"
+layer = "automated"
+stage = "closed"
+core = true
+visibility = "community"
+owner = "@goodalexander"
+summary = "The NAVCoin panel on a trade idea. No idea has a coin attached today, so every idea shows a short notice and no checkout controls. An idea that names a coin would show its NAV per coin, last reserve proof, fee, a disabled buy button and an address-only wallet connection. The script has no settlement path."
+depends_on = ["trade-ideas", "tasknode:navcoin-markets", "postfiatl1v2:navcoin"]
+tasks = []
+proof_not_applicable = "A published page and its browser script. Checked by build tests and browser tests, not by a formal model."
+
+[assurance]
+required = ["spec-fact-check"]
+
+[code]
+paths = [
+  "layouts/partials/trade-ideas",
+  "static/trade-idea-checkout.mjs",
+  "data/navcoins",
+  "tests/trade-idea-checkout.test.mjs",
+]
+
+[[verification]]
+path = "tests/trade-idea-checkout.test.mjs"
+kind = "evidence"
+

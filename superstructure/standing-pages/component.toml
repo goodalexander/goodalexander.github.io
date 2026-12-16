@@ -1,0 +1,28 @@
+id = "standing-pages"
+title = "Routine, trading and reference pages"
+kind = "feature"
+layer = "human"
+stage = "live"
+core = false
+visibility = "community"
+owner = "@goodalexander"
+summary = "Hand-written standing pages: the daily routine and its plan, the trading page, the disclaimer and the two layout test pages."
+depends_on = ["site-template-and-build"]
+tasks = []
+proof_not_applicable = "A published page and its browser script. Checked by build tests and browser tests, not by a formal model."
+
+[assurance]
+required = []
+
+[code]
+paths = [
+  "content/routine.md",
+  "content/trading.md",
+  "content/disclaimer.md",
+  "content/dashboard.html",
+  "content/ux.html",
+  "static/routine",
+  "layouts/_default/routine.html",
+  "assets/css/extended/routine.css",
+]
+

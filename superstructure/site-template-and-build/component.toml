@@ -1,0 +1,74 @@
+id = "site-template-and-build"
+title = "Site template, build and delivery"
+kind = "module"
+layer = "platform"
+stage = "live"
+core = true
+visibility = "community"
+owner = "@goodalexander"
+summary = "The shared page template (header, footer, type, colours), the Hugo build, the checks that gate a deploy and the GitHub Pages delivery. Most pages render through it. A few finished HTML pages bypass the layouts, and a page type can add scripts and data of its own."
+depends_on = []
+tasks = []
+proof_not_applicable = "A published page and its browser script. Checked by build tests and browser tests, not by a formal model."
+
+[spec]
+path = "docs/specs/site-template-and-delivery-v1.md"
+
+[assurance]
+required = ["spec-fact-check"]
+
+[code]
+paths = [
+  "config.toml",
+  "layouts/index.html",
+  "layouts/_default/baseof.html",
+  "layouts/_default/single.html",
+  "layouts/_default/list.html",
+  "layouts/_default/archives.html",
+  "layouts/_default/ga-archive.html",
+  "layouts/_default/search.html",
+  "layouts/partials/header.html",
+  "layouts/partials/footer.html",
+  "layouts/partials/extend_head.html",
+  "layouts/partials/home_info.html",
+  "layouts/partials/toc.html",
+  "layouts/partials/publication",
+  "assets/css/extended/ga-front.css",
+  "assets/css/extended/home-cta.css",
+  "assets/css/extended/llm-copy.css",
+  "assets/css/extended/site-redesign.css",
+  "layouts/robots.txt",
+  "archetypes",
+  "static/styles.css",
+  "static/app.js",
+  "static/brand",
+  "static/site.webmanifest",
+  "static/llms.txt",
+  ".github/workflows/hugo.yml",
+  "scripts/test_homepage_index.py",
+  "scripts/check-superstructure",
+  "scripts/component_kpis.py",
+]
+
+[[verification]]
+path = "scripts/test_homepage_index.py"
+kind = "evidence"
+
+[[kpi]]
+name = "Page response time"
+unit = "ms"
+measurement = "Time to first byte of the home page from the public address."
+source = "no source yet"
+max_age_seconds = 3600
+good = 500
+bad = 1500
+
+[[kpi]]
+name = "Last deploy result"
+unit = "count"
+measurement = "Failed Pages deploys among the last five on master."
+source = "no source yet"
+max_age_seconds = 3600
+good = 0
+bad = 1
+

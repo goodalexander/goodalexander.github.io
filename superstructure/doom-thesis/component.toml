@@ -1,0 +1,26 @@
+id = "doom-thesis"
+title = "Doom Thesis essay and checklist"
+kind = "feature"
+layer = "human"
+stage = "live"
+core = false
+visibility = "community"
+owner = "@goodalexander"
+summary = "The author's standing thesis and its checklist. The text is written by hand; the numbers and charts inside it are drawn from the Doom Index data panel."
+depends_on = ["site-template-and-build", "doom-index"]
+tasks = []
+proof_not_applicable = "A published page and its browser script. Checked by build tests and browser tests, not by a formal model."
+
+[assurance]
+required = []
+
+[code]
+paths = [
+  "content/doom-thesis.md",
+  "content/doom-thesis-checklist.md",
+  "static/doom-thesis.txt",
+]
+
+[[docs]]
+path = "docs/doom-thesis-original-brief.md"
+

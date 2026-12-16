@@ -1,0 +1,42 @@
+id = "x-account"
+title = "The @goodalexander X account"
+kind = "service"
+layer = "audience"
+stage = "live"
+core = false
+visibility = "community"
+owner = "@goodalexander"
+summary = "The X account is the publication's second surface and its main source of readers. Posts are written by the author. The site shows a follower count on the home page from a data file refreshed by hand, and a script here can read the count from the X API. The page that script wrote to has been removed, so nothing records the count on a schedule."
+depends_on = ["site-template-and-build"]
+tasks = []
+proof_not_applicable = "A published page and its browser script. Checked by build tests and browser tests, not by a formal model."
+
+[assurance]
+required = []
+
+[code]
+paths = [
+  "static/data.js",
+  "scripts/update-the-merge-x-followers.mjs",
+  "scripts/update-the-merge-private-github.mjs",
+  "scripts/refresh-the-merge-local-telemetry.sh",
+  ".github/workflows/update-the-merge-telemetry.yml",
+]
+
+[[kpi]]
+name = "Audience figures age"
+unit = "h"
+measurement = "Hours since generated_at in the published data.js."
+source = "no source yet"
+max_age_seconds = 3600
+good = 48
+bad = 336
+
+[[kpi]]
+name = "X followers"
+unit = "count"
+measurement = "Followers of @goodalexander as last recorded."
+source = "no source yet"
+max_age_seconds = 172800
+informational = true
+

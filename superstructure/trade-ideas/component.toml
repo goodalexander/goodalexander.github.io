@@ -1,0 +1,43 @@
+id = "trade-ideas"
+title = "Trade ideas"
+kind = "feature"
+layer = "automated"
+stage = "manual"
+core = true
+visibility = "community"
+owner = "@goodalexander"
+summary = "Ranked long and short pages at /trade-ideas/. Each is generated from an accepted company model: target, last price, implied move and valuation method. The ranking is rebuilt by a script run by hand, so the page carries the date of its last build."
+depends_on = ["site-template-and-build", "tasknode:finance-hub-and-research"]
+tasks = []
+proof_not_applicable = "A published page and its browser script. Checked by build tests and browser tests, not by a formal model."
+
+[assurance]
+required = ["spec-fact-check"]
+
+[code]
+paths = [
+  "content/trade-ideas",
+  "layouts/trade-ideas",
+  "data/trade_ideas.json",
+  "scripts/build_trade_ideas.py",
+  "tests/check_trade_idea_build.py",
+  "tests/check_trade_idea_browser.py",
+]
+
+[[verification]]
+path = "tests/check_trade_idea_build.py"
+kind = "evidence"
+
+[[verification]]
+path = "tests/check_trade_idea_browser.py"
+kind = "evidence"
+
+[[kpi]]
+name = "Ranking age"
+unit = "h"
+measurement = "Hours since generated_at_utc in data/trade_ideas.json."
+source = "no source yet"
+max_age_seconds = 3600
+good = 48
+bad = 168
+

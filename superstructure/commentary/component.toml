@@ -1,0 +1,38 @@
+id = "commentary"
+title = "Commentary and essays"
+kind = "feature"
+layer = "human"
+stage = "live"
+core = false
+visibility = "community"
+owner = "@goodalexander"
+summary = "Dated commentary and long essays written by the author: the post archive, the scroll-format articles with their charts, and the cover plates. Scripts in this repository lay out figures and mobile variants; they do not write the argument."
+depends_on = ["site-template-and-build"]
+tasks = []
+proof_not_applicable = "A published page and its browser script. Checked by build tests and browser tests, not by a formal model."
+
+[assurance]
+required = []
+
+[code]
+paths = [
+  "content/posts",
+  "content/archive.md",
+  "content/archives.md",
+  "content/search.md",
+  "content/tags.md",
+  "static/commentary",
+  "static/plates",
+  "scripts/build_scroll_article.py",
+  "scripts/build_war_trade_article.py",
+  "scripts/war_trade_draft.html",
+  "scripts/evidence_widgets.py",
+  "scripts/restore_evidence_figures.py",
+  "scripts/inject_mobile_figures.py",
+  "scripts/mobile_portrait_svgs.py",
+  "scripts/manifesto_build.py",
+  "scripts/manifesto_figures.py",
+  "scripts/manifesto_figures_mobile.py",
+]
+keywords = ["pain_machines", "manifesto_"]
+

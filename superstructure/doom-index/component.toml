@@ -1,0 +1,46 @@
+id = "doom-index"
+title = "Doom Index data panel"
+kind = "feature"
+layer = "automated"
+stage = "dormant"
+core = false
+visibility = "community"
+owner = "@goodalexander"
+summary = "The scored indicator panel and charts behind the Doom Thesis page: an index score, its history, an indicator registry and the CSV series each chart draws. A scheduled refresh used to rebuild and publish these files; that schedule is not running, so the panel shows its last release."
+depends_on = ["site-template-and-build"]
+tasks = []
+proof_not_applicable = "A published page and its browser script. Checked by build tests and browser tests, not by a formal model."
+
+[assurance]
+required = []
+
+[code]
+paths = [
+  "static/doom-thesis",
+  "scripts/build-doom-thesis-data.py",
+  "scripts/test_doom_thesis_content.py",
+  "ops/systemd/user",
+  "layouts/_default/doom.html",
+  "layouts/_default/doom-checklist.html",
+  "assets/css/extended/doom-thesis.css",
+]
+
+[[docs]]
+path = "docs/doom-index-runbook.md"
+
+[[docs]]
+path = "docs/doom-thesis-spec.md"
+
+[[verification]]
+path = "scripts/test_doom_thesis_content.py"
+kind = "evidence"
+
+[[kpi]]
+name = "Index release age"
+unit = "h"
+measurement = "Hours since generated_at in the published doom-thesis/doom-index-score.json."
+source = "no source yet"
+max_age_seconds = 3600
+good = 36
+bad = 72
+

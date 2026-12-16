@@ -1,0 +1,29 @@
+id = "traffic-measurement"
+title = "Traffic measurement"
+kind = "tooling"
+layer = "audience"
+stage = "live"
+core = false
+visibility = "community"
+owner = "@goodalexander"
+summary = "A build step adds one Google Analytics tag to every published page, including pages outside the Hugo layouts, and skips redirect pages so a visit is counted once at its destination. Readings live in Google Analytics; nothing in this repository reads them back."
+depends_on = ["site-template-and-build"]
+tasks = []
+proof_not_applicable = "A published page and its browser script. Checked by build tests and browser tests, not by a formal model."
+
+[assurance]
+required = []
+
+[code]
+paths = [
+  "scripts/add_google_analytics.py",
+]
+
+[[kpi]]
+name = "Daily visitors"
+unit = "count"
+measurement = "Visitors to goodalexander.com on the last completed day."
+source = "no source yet"
+max_age_seconds = 172800
+informational = true
+

@@ -1,0 +1,67 @@
+id = "markets"
+title = "Market profiles and total return charts"
+kind = "feature"
+layer = "automated"
+stage = "live"
+core = true
+visibility = "community"
+owner = "@goodalexander"
+summary = "One page per instrument at /markets/: cash and perpetual total return since a shared anchor date, the spread between them, funding, a weighted peer basket, live perpetual prices, and on 34 of the 42 an options section (17 with an earnings view, 17 with term straddles). Daily history arrives as finished JSON from a publisher outside this repository; live marks come straight from the venue in the reader's browser."
+depends_on = ["site-template-and-build"]
+tasks = []
+proof_not_applicable = "A published page and its browser script. Checked by build tests and browser tests, not by a formal model."
+
+[spec]
+path = "docs/specs/market-profiles-v1.md"
+
+[assurance]
+required = ["spec-fact-check"]
+
+[code]
+paths = [
+  "content/markets/_index.md",
+  "layouts/markets/baseof.html",
+  "layouts/markets/list.html",
+  "layouts/markets/single.html",
+  "layouts/partials/markets/lens.html",
+  "layouts/partials/markets/peers.html",
+  "layouts/partials/markets/search.html",
+  "static/markets/ui",
+  "static/markets/data",
+  "data/marketmoves.json",
+  "data/marketpeers.json",
+  "scripts/import_market_profiles.py",
+  "scripts/import_market_peers.py",
+  "tests/check_markets.py",
+  "tests/check_market_browser.py",
+]
+
+[[docs]]
+path = "docs/markets.md"
+
+[[verification]]
+path = "tests/check_markets.py"
+kind = "evidence"
+
+[[verification]]
+path = "tests/check_market_browser.py"
+kind = "evidence"
+
+[[kpi]]
+name = "Daily history age"
+unit = "h"
+measurement = "Hours since generatedAt in the published markets/data/universe.json."
+source = "no source yet"
+max_age_seconds = 3600
+good = 30
+bad = 54
+
+[[kpi]]
+name = "Profiles behind the latest session"
+unit = "count"
+measurement = "Instruments in universe.json whose endDate is before the last completed New York session."
+source = "no source yet"
+max_age_seconds = 3600
+good = 0
+bad = 1
+

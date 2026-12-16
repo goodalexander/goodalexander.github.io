@@ -1,0 +1,35 @@
+id = "earnings-briefings"
+title = "Earnings call briefings"
+kind = "feature"
+layer = "automated"
+stage = "live"
+core = false
+visibility = "community"
+owner = "@goodalexander"
+summary = "A dated reading page for each earnings call of a covered company, written by a language model from the call transcript. Only the rendered summary and public metadata are stored here; transcripts are not."
+depends_on = ["site-template-and-build", "markets"]
+tasks = []
+proof_not_applicable = "A published page and its browser script. Checked by build tests and browser tests, not by a formal model."
+
+[assurance]
+required = []
+
+[code]
+paths = [
+  "layouts/markets/briefing.html",
+  "layouts/partials/markets/earnings.html",
+]
+keywords = ["transcriptBriefings", "call-"]
+
+[[docs]]
+path = "docs/markets.md"
+
+[[kpi]]
+name = "Briefing set age"
+unit = "h"
+measurement = "Hours since briefingsGeneratedAt in the published markets/data/universe.json."
+source = "no source yet"
+max_age_seconds = 3600
+good = 48
+bad = 168
+

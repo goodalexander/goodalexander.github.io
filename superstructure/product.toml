@@ -1,0 +1,56 @@
+id = "goodalexander"
+title = "Good Alexander (goodalexander.com and @goodalexander)"
+visibility = "community"
+vertical = "Capital Markets"
+repository = "goodalexander/goodalexander.github.io"
+summary = "The public front end: a static publication at goodalexander.com plus the @goodalexander X account. Pages are either written by a person or generated from data by automated jobs. Most data arrives as finished files from publishers outside this repository. The repository also holds some builders and importers of its own, and one hand-started telemetry workflow."
+
+# Layers split the site by who produces the content. Top is what a reader sees first.
+
+[[layers]]
+id = "human"
+title = "Human-written publication"
+description = "Commentary, essays and pages a person writes and edits"
+color = "#60a5fa"
+
+[[layers]]
+id = "automated"
+title = "Automated data and AI-generated pages"
+description = "Charts, tables and summaries rebuilt by jobs from market data and models"
+color = "#2dd4bf"
+
+[[layers]]
+id = "audience"
+title = "Audience, accounts and measurement"
+description = "The X account, newsletter sign-up and traffic measurement"
+color = "#f59e0b"
+
+[[layers]]
+id = "platform"
+title = "Template, build and delivery"
+description = "Layouts, styles, the build and the performance of every page"
+color = "#94a3b8"
+
+[[stages]]
+id = "live"
+label = "LIVE"
+color = "#3ddc84"
+background = "#0b2418"
+
+[[stages]]
+id = "manual"
+label = "LIVE, REFRESHED BY HAND"
+color = "#60a5fa"
+background = "#0d1d36"
+
+[[stages]]
+id = "dormant"
+label = "LIVE PAGE, FEED STOPPED"
+color = "#f59e0b"
+background = "#2a1f08"
+
+[[stages]]
+id = "closed"
+label = "SHOWN, NOT OPEN"
+color = "#94a3b8"
+background = "#171b22"
