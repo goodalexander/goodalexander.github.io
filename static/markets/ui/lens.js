@@ -133,7 +133,7 @@
         scheduleLiveChartRender();
         return;
       }
-      renderAllCharts();
+      if (!$("history-chart").hidden) renderChart();
     }, 750);
   }
 
@@ -167,8 +167,30 @@
     return mid > 0 ? mid : NaN;
   }
 
+  function renderComparison(contexts, now) {
+    const peers = [...document.querySelectorAll("[data-comparison]")];
+    if (!peers.length) return;
+    const move = ctx => +ctx?.prevDayPx > 0 && +ctx.markPx > 0 ? (ctx.markPx / ctx.prevDayPx - 1) * 100 : NaN;
+    let basket = 0;
+    for (const row of peers) {
+      const ctx = contexts[row.dataset.comparison];
+      const change = move(ctx);
+      const cell = row.querySelector("[data-return]");
+      cell.textContent = percent(change, 2);
+      cell.className = !Number.isFinite(change) ? "" : change >= 0 ? "positive" : "negative";
+      row.querySelector("[data-mark]").textContent = priceMoney(ctx?.markPx);
+      row.querySelector("[data-turnover]").textContent = compactMoney(ctx?.dayNtlVlm);
+      basket += change * Number(row.dataset.weight);
+    }
+    const gap = move(contexts[page.dataset.coin]) - basket;
+    text("peer-asof", Number.isFinite(basket) ? "· " + liveClockLabel(now) + " UTC" : "· partial data");
+    text("peer-move", Number.isFinite(basket) ? "Weighted return " + percent(basket, 2) : "Waiting for all peer prices");
+    text("target-gap", Number.isFinite(gap) ? `· ${state.data.symbol} vs peers ${gap > 0 ? "+" : ""}${gap.toFixed(2)} pp` : "");
+  }
+
   function renderPeerPerformance(contexts, now) {
     if (!contexts) return;
+    renderComparison(contexts, now);
     let updatedRows = 0;
     document.querySelectorAll("[data-peer-raw-symbol]").forEach((row) => {
       const rawSymbol = String(row.dataset.peerRawSymbol || "");
@@ -256,30 +278,6 @@
     if (!Number.isFinite(parsed)) return "—";
     if (parsed < 1000) return `$${parsed.toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
     return `$${new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(parsed)}`;
-  }
-
-  function explorerUrl(network, address) {
-    const encoded = encodeURIComponent(address);
-    const routes = {
-      "Robinhood Chain": `https://robinhoodchain.blockscout.com/token/${encoded}`,
-      Ethereum: `https://etherscan.io/token/${encoded}`,
-      Solana: `https://solscan.io/token/${encoded}`,
-      HyperEVM: `https://hyperevmscan.io/token/${encoded}`,
-      Arbitrum: `https://arbiscan.io/token/${encoded}`,
-      "BNB Chain": `https://bscscan.com/token/${encoded}`,
-      Base: `https://basescan.org/token/${encoded}`,
-      Optimism: `https://optimistic.etherscan.io/token/${encoded}`,
-      Mantle: `https://mantlescan.xyz/token/${encoded}`,
-      Ink: `https://explorer.inkonchain.com/token/${encoded}`,
-      "X Layer": `https://www.oklink.com/xlayer/address/${encoded}`,
-      Polygon: `https://polygonscan.com/token/${encoded}`,
-      Avalanche: `https://snowtrace.io/token/${encoded}`,
-      Gnosis: `https://gnosisscan.io/token/${encoded}`,
-      Sonic: `https://sonicscan.org/token/${encoded}`,
-      TON: `https://tonviewer.com/${encoded}`,
-      Tron: `https://tronscan.org/#/token20/${encoded}`,
-    };
-    return routes[network] || "";
   }
 
   async function json(url) {
@@ -416,7 +414,10 @@
           if (radio) radio.checked = active;
         });
         renderChart();
-        if (reveal) revealOptionLevels();
+        if (reveal) {
+          showToday(false);
+          revealOptionLevels();
+        }
       };
       rows.querySelectorAll("tr").forEach((row) => {
         const index = Number(row.dataset.structureIndex);
@@ -898,28 +899,24 @@
     const data = state.data;
     const stage = $("ratio-chart-stage");
     if (!data || !stage) return;
-    const spotRows = visibleSeries(data, "spot");
-    const perpRows = visibleSeries(data, "perp");
-    const ratioRows = [];
-    let spotCursor = 0;
-    let latestSpot = null;
-    perpRows.forEach((perp) => {
-      while (spotCursor < spotRows.length && spotRows[spotCursor].d <= perp.d) {
-        latestSpot = spotRows[spotCursor];
-        spotCursor += 1;
-      }
-      if (!latestSpot) return;
-      const ratio = Number(perp.r) / Number(latestSpot.r);
-      if (Number.isFinite(ratio)) {
-        ratioRows.push({ d: perp.d, ratio, spotDate: latestSpot.d, spotHeld: latestSpot.d !== perp.d });
-      }
-    });
+    // Select the range from the last published close, independent of the live quote.
+    const closed = { ...data, endDate: data.perp.findLast(row => row.s === "complete")?.d || data.endDate };
+    const spotRows = visibleSeries(closed, "spot");
+    const perpRows = visibleSeries(closed, "perp");
+    // The perpetual trades 7 days a week. A stale cash close would turn an
+    // overnight or weekend market move into an artificial divergence.
+    const completed = row => row.s === "complete" && !row.live && row.p !== "partial"
+      && row.d >= data.anchorDate && Number.isFinite(row.r) && row.r > 0;
+    const spotReturns = new Map(spotRows.filter(completed).map(row => [row.d, row.r]));
+    const ratioRows = perpRows.filter(row => completed(row) && spotReturns.has(row.d))
+      .map(row => ({ d: row.d, ratio: row.r / spotReturns.get(row.d) }));
     state.ratioRows = ratioRows;
     state.ratioFocusIndex = ratioRows.length - 1;
 
     if (!ratioRows.length) {
       stage.innerHTML = '<div class="chart-error">No anchored spot and swap observations in this window.</div>';
       text("ratio-latest", "—");
+      text("ratio-through", "");
       return;
     }
 
@@ -960,9 +957,9 @@
     svg.appendChild(svgNode("path", { d: area, class: "ratio-area" }));
     svg.appendChild(svgNode("path", { d: line, class: "ratio-line" }));
 
-    const labelCount = 5;
+    const labelCount = Math.min(5,ratioRows.length);
     for (let index = 0; index < labelCount; index += 1) {
-      const rowIndex = Math.round((ratioRows.length - 1) * index / (labelCount - 1));
+      const rowIndex = Math.round((ratioRows.length - 1) * index / Math.max(1, labelCount - 1));
       const row = ratioRows[rowIndex];
       const label = svgNode("text", {
         x: x(row.d),
@@ -988,7 +985,8 @@
     const latest = ratioRows[ratioRows.length - 1];
     const latestNode = $("ratio-latest");
     if (latestNode) {
-      latestNode.textContent = `${number(latest.ratio, 4)}× · ${percent((latest.ratio - 1) * 100, 2)}${latest.spotHeld ? ` · spot ${dateLabel(latest.spotDate, false)}` : ""}`;
+      latestNode.textContent = `${number(latest.ratio, 4)}× · ${percent((latest.ratio - 1) * 100, 2)}`;
+      text("ratio-through", `${dateLabel(data.anchorDate, false)} – ${dateLabel(latest.d, false)}`);
       latestNode.classList.toggle("positive", latest.ratio >= 1);
       latestNode.classList.toggle("negative", latest.ratio < 1);
     }
@@ -1008,8 +1006,7 @@
       tooltip.innerHTML = [
         `<div class="tooltip-date">${dateLabel(row.d, true).toUpperCase()}</div>`,
         `<div class="tooltip-row"><span>Perp / spot</span><strong>${number(row.ratio, 4)}×</strong></div>`,
-        `<div class="tooltip-row"><span>Perp vs spot</span><strong>${percent((row.ratio - 1) * 100, 2)}</strong></div>`,
-        row.spotHeld ? `<p class="tooltip-precision">Spot reference held at ${dateLabel(row.spotDate, true)} cash close</p>` : "",
+        `<div class="tooltip-row"><span>Since anchor</span><strong>${percent((row.ratio - 1) * 100, 2)}</strong></div>`,
       ].join("");
       tooltip.hidden = false;
       const stageRect = stage.getBoundingClientRect();
@@ -1022,7 +1019,7 @@
       const left = viewport.scrollLeft;
       tooltip.style.left = `${Math.min(Math.max(cssX + 14, left + 4), left + viewport.clientWidth - tooltip.offsetWidth - 4)}px`;
       tooltip.style.top = `${Math.min(Math.max(cssY - 58, 8), stageRect.height - tooltip.offsetHeight - 8)}px`;
-      text("ratio-live", `${row.d}. Perp long divided by spot long is ${number(row.ratio, 4)}. Perp cumulative return versus spot is ${percent((row.ratio - 1) * 100, 2)}.${row.spotHeld ? ` Spot reference is held at the ${row.spotDate} cash close.` : ""}`);
+      text("ratio-live", `${row.d}. Perp long divided by spot long is ${number(row.ratio, 4)}. Perp cumulative return versus spot is ${percent((row.ratio - 1) * 100, 2)}.`);
     }
 
     svg.addEventListener("pointermove", (event) => {
@@ -1064,33 +1061,6 @@
     renderRatioChart();
   }
 
-  function networkMarkup(deployments) {
-    const networks = [...new Set(deployments.map((deployment) => deployment.network))];
-    const badges = networks.map((network) => `<span class="network-badge">${escapeHtml(network)}</span>`).join("");
-    if (networks.length <= 5) return `<div class="network-list">${badges}</div>`;
-    return `<details class="network-details"><summary>${networks.length} networks</summary><div class="network-list">${badges}</div></details>`;
-  }
-
-  function contractLink(deployment, className) {
-    const href = explorerUrl(deployment.network, deployment.address);
-    const label = escapeHtml(deployment.address);
-    if (!href) return `<span class="${className || "contract-link"}">${label}</span>`;
-    return `<a class="${className || "contract-link"}" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
-  }
-
-  function contractMarkup(market) {
-    const primary = market.primaryDeployment;
-    const deployments = market.deployments || [];
-    const uniqueAddresses = new Set(deployments.map((deployment) => deployment.address.toLowerCase())).size;
-    const details = deployments.map((deployment) => (
-      `<div class="contract-deployment"><span>${escapeHtml(deployment.network)}</span>${contractLink(deployment)}</div>`
-    )).join("");
-    return [
-      `<div class="contract-primary"><span class="contract-network">${escapeHtml(primary.network)}</span>${contractLink(primary)}</div>`,
-      deployments.length > 1 ? `<details class="contract-details"><summary>${deployments.length} deployments · ${uniqueAddresses} contract${uniqueAddresses === 1 ? "" : "s"}</summary><div class="contract-deployment-list">${details}</div></details>` : "",
-    ].join("");
-  }
-
   function priceMoney(value) {
     const parsed = Number(value);
     if (!Number.isFinite(parsed)) return "—";
@@ -1098,462 +1068,22 @@
     return `$${parsed.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: digits })}`;
   }
 
-  function depthMoney(value, complete) {
-    const parsed = Number(value);
-    if (!Number.isFinite(parsed)) return "—";
-    return `${complete === false ? "≥ " : ""}${compactMoney(parsed)}`;
-  }
-
-  function directVenueMarkup(venue, marketIndex, venueIndex, isLive) {
-    const orderBook = venue.kind === "orderBook";
-    const reference = venue.kind === "referenceQuote";
-    const quotedPool = venue.kind === "ammQuoteDepth";
-    const live = Boolean(isLive || venue.liveObserved);
-    const statusLabel = reference ? "Official reference" : live ? "Live direct" : "Direct snapshot";
-    const statusClass = reference ? "reference" : live ? "live" : "snapshot";
-    const time = timestampLabel(venue.observedAt);
-    const spread = orderBook || reference || quotedPool
-      ? `${number(venue.spreadBps, 1)} bps`
-      : `${number(venue.feePct, 2)}% pool fee`;
-    const buyDepth = reference ? priceMoney(venue.bestAsk) : orderBook || quotedPool ? depthMoney(venue.buyDepthUsd, venue.buyDepthComplete) : "Quote required";
-    const sellDepth = reference ? priceMoney(venue.bestBid) : orderBook || quotedPool ? depthMoney(venue.sellDepthUsd, venue.sellDepthComplete) : "Quote required";
-    const mintBurnVolume = Number(venue.mintBurnUsdVolume24h);
-    const turnover = reference
-      ? mintBurnVolume > 0 ? compactMoney(mintBurnVolume) : "—"
-      : compactMoney(venue.quoteVolume24hUsd);
-    const tvl = reference ? "Unmeasured" : venue.poolTvlUsd == null ? "—" : compactMoney(venue.poolTvlUsd);
-    const tradeLabel = reference ? "Trade via Uniswap ↗" : `${escapeHtml(venue.pair)} ↗`;
-    const sourceLabel = reference ? "Official Robinhood price" : venue.statsUrl ? "Pool contract" : "Source";
-    const statsLink = venue.statsUrl
-      ? ` · <a href="${escapeHtml(venue.statsUrl)}" target="_blank" rel="noopener noreferrer">24h pool stats ↗</a>`
-      : "";
-    return `<div id="direct-venue-${marketIndex}-${venueIndex}" class="direct-venue-row${reference ? " reference-row" : ""}" role="row">
-      <div class="direct-venue-cell venue" role="cell">
-        <div><i class="venue-state ${statusClass}" aria-hidden="true"></i><strong>${escapeHtml(venue.venue)}</strong><span class="venue-status">${statusLabel}</span></div>
-        <a href="${escapeHtml(venue.tradeUrl || venue.sourceUrl)}" target="_blank" rel="noopener noreferrer">${tradeLabel}</a>
-      </div>
-      <div class="direct-venue-cell price" role="cell"><strong>${priceMoney(venue.midPrice || venue.lastPrice)}</strong><small>${reference ? "Token-equivalent mid" : quotedPool ? "Executable quote mid" : orderBook ? "Mid" : "Pool price"}</small></div>
-      <div class="direct-venue-cell spread" role="cell"><strong>${spread}</strong><small>${reference ? "Official bid / ask" : quotedPool ? `Quoted · ${number(venue.feePct, 2)}% fee` : orderBook ? "Bid / ask" : "AMM"}</small></div>
-      <div class="direct-venue-cell buy-depth" role="cell"><strong>${buyDepth}</strong><small>${reference ? "Reference ask" : quotedPool ? "Quoted to +2%" : orderBook ? "Asks ≤ +2%" : "Pool quote needed"}</small></div>
-      <div class="direct-venue-cell sell-depth" role="cell"><strong>${sellDepth}</strong><small>${reference ? "Reference bid" : quotedPool ? "Quoted to −2%" : orderBook ? "Bids ≥ −2%" : "Pool quote needed"}</small></div>
-      <div class="direct-venue-cell turnover" role="cell"><strong>${turnover}</strong><small>${reference ? "Mint / burn, not route volume" : "24h turnover"}</small></div>
-      <div class="direct-venue-cell pool-tvl" role="cell"><strong>${tvl}</strong><small>${reference ? "Uniswap / Pleiades route" : quotedPool ? "Direct V3 pool" : orderBook ? "Order book" : "Pool TVL"}</small></div>
-      <span class="venue-source"><a href="${escapeHtml(venue.sourceUrl)}" target="_blank" rel="noopener noreferrer">${sourceLabel} · ${escapeHtml(time)} UTC ↗</a>${statsLink}</span>
-    </div>`;
-  }
-
-  function directVenueTableMarkup(market, marketIndex) {
-    const venues = Array.isArray(market.directVenues) ? market.directVenues : [];
-    if (!venues.length) {
-      return '<div class="direct-venue-empty">No public direct venue book or major-quote DEX pool is indexed for this wrapper.</div>';
-    }
-    return `<div class="direct-venue-table" role="table" aria-label="${escapeHtml(market.tokenSymbol)} direct venue price and liquidity">
-      <div class="direct-venue-head" role="row">
-        <span role="columnheader">Venue / pair</span><span role="columnheader">Price</span><span role="columnheader">Spread / fee</span><span role="columnheader">Buy liquidity</span><span role="columnheader">Sell liquidity</span><span role="columnheader">24h</span><span role="columnheader">Pool TVL</span>
-      </div>
-      <div class="direct-venue-rows" role="rowgroup">${venues.map((venue, venueIndex) => directVenueMarkup(venue, marketIndex, venueIndex, false)).join("")}</div>
-    </div>`;
-  }
-
-  function onchainRowMarkup(market, index) {
-    const issuerClass = String(market.issuer || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
-    const volume = Number(market.directVenueVolumeUsd);
-    const venues = Array.isArray(market.directVenues) ? market.directVenues : [];
-    const books = venues.filter((venue) => venue.kind === "orderBook").length;
-    const pools = venues.filter((venue) => venue.kind === "ammPool" || venue.kind === "ammQuoteDepth").length;
-    const references = venues.filter((venue) => venue.kind === "referenceQuote").length;
-    const coverage = [books ? `${books} book${books === 1 ? "" : "s"}` : "", pools ? `${pools} pool${pools === 1 ? "" : "s"}` : "", references ? `${references} route · liquidity unmeasured` : ""].filter(Boolean).join(" · ");
-    const volumeLabel = Number.isFinite(volume) && volume > 0 ? compactMoney(volume) : references ? "Volume unmeasured" : "No direct feed";
-    const volumeTitle = Number.isFinite(volume) && volume > 0
-      ? `$${volume.toLocaleString("en-US", { maximumFractionDigits: 2 })}`
-      : references ? "Route volume has not been measured" : "No directly observed venue volume";
-    const issuerUrl = market.issuerUrl || market.sourceUrl;
-    return `<div class="onchain-market-row issuer-${issuerClass}${market.preferred ? " preferred-market" : ""}" role="row">
-      <div class="onchain-cell token" role="cell">
-        <div class="onchain-token"><i class="issuer-mark" aria-hidden="true"></i><strong>${escapeHtml(market.tokenSymbol)}</strong><a href="${escapeHtml(issuerUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(market.issuer)} ↗</a>${market.preferred ? '<span class="preferred-badge">Preferred</span>' : ""}</div>
-        <span class="onchain-structure">${escapeHtml(market.legalStructure || "Issuer-linked token")}</span>
-      </div>
-      <div class="onchain-cell networks" role="cell">${networkMarkup(market.deployments || [])}</div>
-      <div class="onchain-cell contracts" role="cell">${contractMarkup(market)}</div>
-      <div class="onchain-cell volume onchain-metric" role="cell"><strong title="${escapeHtml(volumeTitle)}">${volumeLabel}</strong><small>${references && !(volume > 0) ? "Route exists; amount unknown" : "Queried venues only"}</small></div>
-      <div class="onchain-cell liquidity onchain-metric" role="cell"><strong>${venues.length || "—"}</strong><small>${coverage || "No public feed"}</small></div>
-      ${directVenueTableMarkup(market, index)}
-    </div>`;
-  }
-
-  function cexMarketRowMarkup(venue, index) {
-    const listed = venue.listed !== false && venue.kind !== "unavailable";
-    const leader = Boolean(venue.marketLeader);
-    const rank = venue.reportedVolumeRank ? `#${venue.reportedVolumeRank}` : "—";
-    const trade = venue.tradeUrl || venue.sourceUrl;
-    return `<div class="venue-split-row cex-market-row${leader ? " market-leader" : ""}" role="row">
-      <div class="split-cell venue" role="cell">
-        <span class="venue-class-badge cex">CEX</span>
-        <strong>${escapeHtml(venue.venue)}</strong>
-        ${leader ? '<span class="leader-badge">Volume leader</span>' : ""}
-        ${trade ? `<a href="${escapeHtml(trade)}" target="_blank" rel="noopener noreferrer">${escapeHtml(venue.pair)} ↗</a>` : `<span>${escapeHtml(venue.pair)}</span>`}
-      </div>
-      <div class="split-cell product" role="cell"><strong>${escapeHtml(venue.product || "—")}</strong><small>${escapeHtml(venue.productDetail || "")}</small></div>
-      <div class="split-cell rank" role="cell"><strong>${rank}</strong><small>Among named CEXs</small></div>
-      <div class="split-cell price" role="cell"><strong>${listed ? priceMoney(venue.midPrice || venue.lastPrice) : "Unavailable"}</strong><small>${listed ? `${number(venue.spreadBps, 1)} bps spread` : escapeHtml(venue.status || "No direct pair")}</small></div>
-      <div class="split-cell buy-depth" role="cell"><strong>${listed ? depthMoney(venue.buyDepthUsd, venue.buyDepthComplete) : "—"}</strong><small>Asks ≤ +2%</small></div>
-      <div class="split-cell sell-depth" role="cell"><strong>${listed ? depthMoney(venue.sellDepthUsd, venue.sellDepthComplete) : "—"}</strong><small>Bids ≥ −2%</small></div>
-      <div class="split-cell turnover" role="cell"><strong>${listed ? compactMoney(venue.quoteVolume24hUsd) : "—"}</strong><small>Venue-reported 24h</small></div>
-      <span class="split-source">${venue.sourceUrl ? `<a href="${escapeHtml(venue.sourceUrl)}" target="_blank" rel="noopener noreferrer">Direct API · ${escapeHtml(timestampLabel(venue.observedAt))} UTC ↗</a>` : `Checked ${escapeHtml(timestampLabel(venue.observedAt))} UTC`}</span>
-    </div>`;
-  }
-
-  function tokenContractForDex(market, venue) {
-    if (venue.assetContract) return { network: venue.network || market.primaryDeployment.network, address: venue.assetContract };
-    const deployments = market.deployments || [];
-    const matched = deployments.find((deployment) => deployment.network === venue.network);
-    return matched || market.primaryDeployment;
-  }
-
-  function accountExplorerUrl(network, address) {
-    const encoded = encodeURIComponent(address);
-    const routes = {
-      "Robinhood Chain": `https://robinhoodchain.blockscout.com/address/${encoded}`,
-      Ethereum: `https://etherscan.io/address/${encoded}`,
-      Solana: `https://solscan.io/account/${encoded}`,
-      HyperEVM: `https://hyperevmscan.io/address/${encoded}`,
-      Arbitrum: `https://arbiscan.io/address/${encoded}`,
-      "BNB Chain": `https://bscscan.com/address/${encoded}`,
-      Base: `https://basescan.org/address/${encoded}`,
-      Optimism: `https://optimistic.etherscan.io/address/${encoded}`,
-      Mantle: `https://mantlescan.xyz/address/${encoded}`,
-      "X Layer": `https://www.oklink.com/xlayer/address/${encoded}`,
-    };
-    return routes[network] || "";
-  }
-
-  function dexContractMarkup(market, venue) {
-    const token = tokenContractForDex(market, venue);
-    const tokenMarkup = token ? contractLink(token, "dex-contract-link") : "—";
-    const routeContracts = Array.isArray(venue.routeContracts) ? venue.routeContracts : [];
-    const routeMarkup = routeContracts.length
-      ? `<details class="dex-route-details"><summary>${routeContracts.length} routed pool contract${routeContracts.length === 1 ? "" : "s"}</summary><div>${routeContracts.map((route) => `<div class="dex-route-contract"><span>${escapeHtml(route.venue)}</span><a href="${escapeHtml(route.explorerUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(route.address)}</a></div>`).join("")}</div></details>`
-      : venue.poolAddress
-        ? `<div class="dex-route-contract"><span>Pool</span><a href="${escapeHtml(accountExplorerUrl(venue.network || (token && token.network), venue.poolAddress) || venue.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(venue.poolAddress)}</a></div>`
-        : '<span class="contract-missing">No pool contract reported</span>';
-    return `<div class="dex-contract-stack">
-      <div class="dex-token-contract"><span>Token contract · ${escapeHtml(token ? token.network : venue.network || "Unknown")}</span>${tokenMarkup}</div>
-      <div class="dex-pool-contracts"><span>Pool / route contract${routeContracts.length === 1 ? "" : "s"}</span>${routeMarkup}</div>
-    </div>`;
-  }
-
-  function dexQuoteLadderMarkup(venue) {
-    const ladder = Array.isArray(venue.quoteLadder) ? venue.quoteLadder : [];
-    if (!ladder.length) return "";
-    return `<div class="dex-quote-ladder"><span>Round-trip executable cost</span><div>${ladder.map((row) => `<span><b>${compactMoney(row.notionalUsd)}</b>${number(row.roundTripCostBps, 1)} bps</span>`).join("")}</div></div>`;
-  }
-
-  function dexMarketRowMarkup(entry, index) {
-    const { market, venue } = entry;
-    const aggregator = venue.kind === "aggregatorQuote";
-    const quoted = venue.kind === "ammQuoteDepth";
-    const execution = aggregator ? `${number(venue.spreadBps, 1)} bps` : quoted ? `${number(venue.spreadBps, 1)} bps` : `${number(venue.feePct, 2)}% fee`;
-    const executionLabel = aggregator ? "$1k round trip" : quoted ? "Direct quoted spread" : "Pool fee";
-    return `<div class="venue-split-row dex-market-row${aggregator ? " routed-dex" : ""}" role="row">
-      <div class="split-cell venue" role="cell">
-        <span class="venue-class-badge dex">DEX</span>
-        <strong>${escapeHtml(venue.venue)}</strong>
-        ${aggregator ? '<span class="route-badge">Aggregated route</span>' : ""}
-        <a href="${escapeHtml(venue.tradeUrl || venue.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(venue.pair)} ↗</a>
-        <small>${escapeHtml(market.tokenSymbol)} · ${escapeHtml(market.issuer)}</small>
-      </div>
-      <div class="split-cell dex-contracts" role="cell">${dexContractMarkup(market, venue)}</div>
-      <div class="split-cell price" role="cell"><strong>${priceMoney(venue.midPrice || venue.lastPrice)}</strong><small>${aggregator ? "Executable buy quote" : "Observed route mid"}</small></div>
-      <div class="split-cell spread" role="cell"><strong>${execution}</strong><small>${executionLabel}</small></div>
-      <div class="split-cell turnover" role="cell"><strong>${Number(venue.quoteVolume24hUsd) > 0 ? compactMoney(venue.quoteVolume24hUsd) : "Not reported"}</strong><small>DEX-only 24h</small></div>
-      <div class="split-cell pool-tvl" role="cell"><strong>${venue.poolTvlUsd == null ? "Not reported" : compactMoney(venue.poolTvlUsd)}</strong><small>Direct pool TVL</small></div>
-      ${dexQuoteLadderMarkup(venue)}
-      <span class="split-source"><a href="${escapeHtml(venue.sourceUrl)}" target="_blank" rel="noopener noreferrer">Direct route source · ${escapeHtml(timestampLabel(venue.observedAt))} UTC ↗</a>${venue.statsUrl ? ` · <a href="${escapeHtml(venue.statsUrl)}" target="_blank" rel="noopener noreferrer">pool stats ↗</a>` : ""}</span>
-    </div>`;
-  }
-
-  function venueSplitMarkup(cexMarkets, markets, symbol) {
-    const cexRows = [...cexMarkets].sort((left, right) => {
-      const listedDifference = Number(right.listed !== false) - Number(left.listed !== false);
-      return listedDifference || Number(right.quoteVolume24hUsd || 0) - Number(left.quoteVolume24hUsd || 0);
-    });
-    let listedRank = 0;
-    cexRows.forEach((venue) => {
-      if (venue.listed !== false && venue.kind === "orderBook") listedRank += 1;
-      venue.reportedVolumeRank = venue.listed !== false && venue.kind === "orderBook" ? listedRank : null;
-      venue.marketLeader = venue.reportedVolumeRank === 1;
-    });
-    const dexRows = [];
-    markets.forEach((market) => {
-      (market.directVenues || []).forEach((venue) => {
-        if (["ammPool", "ammQuoteDepth", "aggregatorQuote"].includes(venue.kind)) dexRows.push({ market, venue });
-      });
-    });
-    dexRows.sort((left, right) => {
-      if (left.venue.kind === "aggregatorQuote" && right.venue.kind !== "aggregatorQuote") return -1;
-      if (right.venue.kind === "aggregatorQuote" && left.venue.kind !== "aggregatorQuote") return 1;
-      return Number(right.venue.quoteVolume24hUsd || 0) - Number(left.venue.quoteVolume24hUsd || 0);
-    });
-    return `<div class="venue-split-shell">
-      <section class="venue-class-section cex-section" aria-labelledby="cex-market-title">
-        <header><div><span class="venue-class-kicker">Centralized exchanges</span><h3 id="cex-market-title">CEX markets</h3></div><p>Binance · Bitget · Bybit · OKX<br>ranked only by each venue’s reported 24h turnover</p></header>
-        <div class="venue-split-table cex-split-table" role="table" aria-label="${escapeHtml(symbol)} centralized exchange markets">
-          <div class="venue-split-head" role="row"><span>Venue / pair</span><span>Token product</span><span>Rank</span><span>Price / spread</span><span>Buy depth</span><span>Sell depth</span><span>24h volume</span></div>
-          <div role="rowgroup">${cexRows.map(cexMarketRowMarkup).join("")}</div>
-        </div>
-      </section>
-      <section class="venue-class-section dex-section" aria-labelledby="dex-market-title">
-        <header><div><span class="venue-class-kicker">On-chain execution</span><h3 id="dex-market-title">DEX markets</h3></div><p>Every route is tied to an exact token contract<br>and pool or routed AMM contract</p></header>
-        <div class="venue-split-table dex-split-table" role="table" aria-label="${escapeHtml(symbol)} decentralized exchange markets and contracts">
-          <div class="venue-split-head" role="row"><span>Venue / pair</span><span>Token + route contracts</span><span>Price</span><span>Execution</span><span>DEX 24h</span><span>Pool TVL</span></div>
-          <div role="rowgroup">${dexRows.length ? dexRows.map(dexMarketRowMarkup).join("") : '<div class="direct-venue-empty">No contract-backed DEX route is currently measured.</div>'}</div>
-        </div>
-      </section>
-    </div>`;
-  }
-
-  function liveBookMetrics(snapshot, depth, ticker) {
-    const bids = (depth.bids || []).map(([price, quantity]) => [Number(price), Number(quantity)]).sort((a, b) => b[0] - a[0]);
-    const asks = (depth.asks || []).map(([price, quantity]) => [Number(price), Number(quantity)]).sort((a, b) => a[0] - b[0]);
-    if (!bids.length || !asks.length) throw new Error("empty direct order book");
-    const bestBid = bids[0][0];
-    const bestAsk = asks[0][0];
-    const mid = (bestBid + bestAsk) / 2;
-    const band = Number(snapshot.depthBandPct || 2) / 100;
-    const lower = mid * (1 - band);
-    const upper = mid * (1 + band);
-    return {
-      ...snapshot,
-      lastPrice: Number(ticker.lastPrice),
-      bestBid,
-      bestAsk,
-      midPrice: mid,
-      spreadBps: (bestAsk / bestBid - 1) * 10000,
-      buyDepthUsd: asks.filter(([price]) => price <= upper).reduce((sum, [price, quantity]) => sum + price * quantity, 0),
-      sellDepthUsd: bids.filter(([price]) => price >= lower).reduce((sum, [price, quantity]) => sum + price * quantity, 0),
-      buyDepthComplete: asks[asks.length - 1][0] >= upper,
-      sellDepthComplete: bids[bids.length - 1][0] <= lower,
-      quoteVolume24hUsd: Number(ticker.quoteVolume),
-      observedAt: new Date(Number(ticker.closeTime)).toISOString(),
-    };
-  }
-
-  async function refreshDirectVenue(venue) {
-    if (venue.liveAdapter === "binanceSpot") {
-      const symbol = `${venue.baseSymbol}USDT`;
-      const [depth, ticker] = await Promise.all([
-        json(`https://data-api.binance.vision/api/v3/depth?symbol=${encodeURIComponent(symbol)}&limit=1000`),
-        json(`https://data-api.binance.vision/api/v3/ticker/24hr?symbol=${encodeURIComponent(symbol)}`),
-      ]);
-      return { ...liveBookMetrics(venue, depth, ticker), liveObserved: true };
-    }
-    if (venue.liveAdapter === "bitgetSpot") {
-      const symbol = venue.apiSymbol || `${venue.baseSymbol}USDT`;
-      const [depthPayload, tickerPayload] = await Promise.all([
-        json(`https://api.bitget.com/api/v2/spot/market/orderbook?symbol=${encodeURIComponent(symbol)}&type=step0&limit=150`),
-        json(`https://api.bitget.com/api/v2/spot/market/tickers?symbol=${encodeURIComponent(symbol)}`),
-      ]);
-      const ticker = tickerPayload.data[0];
-      return { ...liveBookMetrics(venue, depthPayload.data, {
-        lastPrice: ticker.lastPr,
-        quoteVolume: ticker.usdtVolume || ticker.quoteVolume,
-        closeTime: ticker.ts || tickerPayload.requestTime,
-      }), liveObserved: true };
-    }
-    if (venue.liveAdapter === "bybitSpot") {
-      const symbol = venue.apiSymbol || `${venue.baseSymbol}USDT`;
-      const [depthPayload, tickerPayload] = await Promise.all([
-        json(`https://api.bybit.com/v5/market/orderbook?category=spot&symbol=${encodeURIComponent(symbol)}&limit=200`),
-        json(`https://api.bybit.com/v5/market/tickers?category=spot&symbol=${encodeURIComponent(symbol)}`),
-      ]);
-      const ticker = tickerPayload.result.list[0];
-      return { ...liveBookMetrics(venue, { bids: depthPayload.result.b, asks: depthPayload.result.a }, {
-        lastPrice: ticker.lastPrice,
-        quoteVolume: ticker.turnover24h,
-        closeTime: tickerPayload.time,
-      }), liveObserved: true };
-    }
-    if (venue.liveAdapter === "okxSpot") {
-      const symbol = venue.apiSymbol;
-      const [depthPayload, tickerPayload] = await Promise.all([
-        json(`https://www.okx.com/api/v5/market/books?instId=${encodeURIComponent(symbol)}&sz=400`),
-        json(`https://www.okx.com/api/v5/market/ticker?instId=${encodeURIComponent(symbol)}`),
-      ]);
-      const book = depthPayload.data[0];
-      const ticker = tickerPayload.data[0];
-      return { ...liveBookMetrics(venue, {
-        bids: book.bids.map((row) => row.slice(0, 2)),
-        asks: book.asks.map((row) => row.slice(0, 2)),
-      }, {
-        lastPrice: ticker.last,
-        quoteVolume: ticker.volCcy24h,
-        closeTime: ticker.ts,
-      }), liveObserved: true };
-    }
-    if (venue.liveAdapter === "meteoraDlmm") {
-      const pool = await json(venue.sourceUrl);
-      const rawPrice = Number(pool.current_price);
-      return {
-        ...venue,
-        lastPrice: venue.targetSide === "y" ? 1 / rawPrice : rawPrice,
-        poolTvlUsd: Number(pool.tvl),
-        quoteVolume24hUsd: Number(pool.volume && pool.volume["24h"]),
-        feePct: Number(pool.dynamic_fee_pct || pool.pool_config && pool.pool_config.base_fee_pct || 0),
-        observedAt: new Date().toISOString(),
-        liveObserved: true,
-      };
-    }
-    return null;
-  }
-
-  async function renderVenueSplit(data, markets, rowsNode, stampNode, preferredNode) {
-    const cexMarkets = Array.isArray(data.onchainSpot.cexMarkets) ? data.onchainSpot.cexMarkets : [];
-    const table = $("onchain-table");
-    const title = $("onchain-title");
-    const subtitle = $("onchain-subtitle");
-    const note = $("onchain-note");
-    if (table) table.classList.add("venue-split-mode");
-    if (title) title.textContent = `${data.symbol} Tokenized Spot Markets`;
-    if (subtitle) subtitle.textContent = "CEX order books and contract-backed DEX routes shown separately";
-    if (note) note.innerHTML = "<strong>CEX volume and DEX liquidity are never combined.</strong> CEX ranks use venue-reported 24-hour quote turnover from Binance, Bitget, Bybit, and OKX. DEX rows identify both the asset token contract and the exact pool or AMM route contracts. Order-book depth is resting dollar notional within 2% of mid. DEX quote costs, pool TVL, and indexed pool-event volume are separate measures and are never treated as CEX turnover.";
-    rowsNode.innerHTML = venueSplitMarkup(cexMarkets, markets, data.symbol);
-    const leader = [...cexMarkets].filter((venue) => venue.listed !== false).sort((left, right) => Number(right.quoteVolume24hUsd || 0) - Number(left.quoteVolume24hUsd || 0))[0];
-    if (preferredNode) preferredNode.textContent = leader ? `CEX volume leader · ${leader.venue} ${leader.pair} · ${compactMoney(leader.quoteVolume24hUsd)}` : "No live CEX leader";
-    capVenueTables(rowsNode);
-
-    const refreshes = cexMarkets.map((venue, index) => {
-      if (!venue.liveAdapter) return Promise.resolve(null);
-      return refreshDirectVenue(venue).then((refreshed) => {
-        if (refreshed) cexMarkets[index] = refreshed;
-        return refreshed;
-      });
-    });
-    const results = await Promise.allSettled(refreshes);
-    const liveCount = results.filter((result) => result.status === "fulfilled" && result.value).length;
-    rowsNode.innerHTML = venueSplitMarkup(cexMarkets, markets, data.symbol);
-    const refreshedLeader = [...cexMarkets].filter((venue) => venue.listed !== false).sort((left, right) => Number(right.quoteVolume24hUsd || 0) - Number(left.quoteVolume24hUsd || 0))[0];
-    if (preferredNode) preferredNode.textContent = refreshedLeader ? `CEX volume leader · ${refreshedLeader.venue} ${refreshedLeader.pair} · ${compactMoney(refreshedLeader.quoteVolume24hUsd)}` : "No live CEX leader";
-    capVenueTables(rowsNode);
-    const listedCount = cexMarkets.filter((venue) => venue.listed !== false && venue.kind === "orderBook").length;
-    if (stampNode) stampNode.textContent = `${listedCount} listed CEX market${listedCount === 1 ? "" : "s"} · ${liveCount} refreshed in browser · DEX contracts verified ${timestampLabel(data.onchainSpot.generatedAt)} UTC`;
-  }
-
-  function capVenueTables(scope) {
-    if (!window.matchMedia || !window.matchMedia("(max-width: 720px)").matches) return;
-    const expanded = new Set((scope.dataset.venuesExpanded || "").split(",").filter(Boolean));
-    scope.querySelectorAll(".venue-split-table").forEach((table) => {
-      const key = table.classList.contains("cex-split-table") ? "cex" : "dex";
-      const rows = table.querySelector('[role="rowgroup"]');
-      if (!rows) return;
-      const count = rows.children.length;
-      if (count <= 3 || expanded.has(key)) return;
-      table.classList.add("is-capped");
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "venue-rows-toggle";
-      button.textContent = `Show all ${count} venues`;
-      button.addEventListener("click", () => {
-        table.classList.remove("is-capped");
-        button.remove();
-        const nowExpanded = new Set((scope.dataset.venuesExpanded || "").split(",").filter(Boolean));
-        nowExpanded.add(key);
-        scope.dataset.venuesExpanded = [...nowExpanded].join(",");
-      });
-      table.after(button);
-    });
-  }
-
-  async function renderOnchainMarkets(data) {
-    const rowsNode = $("onchain-market-rows");
-    const stampNode = $("onchain-live-stamp");
-    const preferredNode = $("onchain-preferred");
-    if (!rowsNode) return;
-    const markets = data.onchainSpot && Array.isArray(data.onchainSpot.markets) ? data.onchainSpot.markets : [];
-    const cexMarkets = data.onchainSpot && Array.isArray(data.onchainSpot.cexMarkets) ? data.onchainSpot.cexMarkets : [];
-    if (data.onchainSpot && data.onchainSpot.venueSplit && (data.assetClass !== "crypto" || markets.length || cexMarkets.length)) {
-      await renderVenueSplit(data, markets, rowsNode, stampNode, preferredNode);
-      return;
-    }
-    if (!markets.length) {
-      if (data.assetClass === "crypto") {
-        const title = $("onchain-title");
-        const subtitle = $("onchain-subtitle");
-        if (title) title.textContent = `${data.symbol} Native Spot`;
-        if (subtitle) subtitle.textContent = "The native token is the spot asset; no tokenized equity wrapper is required";
-        rowsNode.innerHTML = `<div class="onchain-empty">${data.symbol} spot returns use the native ${data.spotReferenceSymbol} USD market directly.</div>`;
-        if (preferredNode) preferredNode.textContent = "Native spot asset";
-        if (stampNode) stampNode.textContent = "Bitfinex USD reference";
-      } else {
-        rowsNode.innerHTML = '<div class="onchain-empty">No verified on-chain spot wrapper found in the indexed issuer registries.</div>';
-        if (preferredNode) preferredNode.textContent = "No indexed wrapper";
-        if (stampNode) stampNode.textContent = "Registries checked";
-      }
-      return;
-    }
-    const preferred = markets.find((market) => market.preferred);
-    if (preferredNode) {
-      preferredNode.textContent = preferred
-        ? `Preferred by direct 24h turnover · ${preferred.tokenSymbol} / ${preferred.issuer}`
-        : "No direct volume-ranked preference";
-    }
-    rowsNode.innerHTML = markets.map(onchainRowMarkup).join("");
-
-    const liveRequests = [];
-    markets.forEach((market, marketIndex) => {
-      (market.directVenues || []).forEach((venue, venueIndex) => {
-        if (!venue.liveAdapter) return;
-        liveRequests.push(
-          refreshDirectVenue(venue).then((refreshed) => {
-            const node = $(`direct-venue-${marketIndex}-${venueIndex}`);
-            if (node && refreshed) {
-              market.directVenues[venueIndex] = refreshed;
-              const replacement = document.createElement("div");
-              replacement.innerHTML = directVenueMarkup(refreshed, marketIndex, venueIndex, true);
-              node.replaceWith(replacement.firstElementChild);
-            }
-            return refreshed;
-          })
-        );
-      });
-    });
-    const liveResults = await Promise.allSettled(liveRequests);
-    const liveCount = liveResults.filter((result) => result.status === "fulfilled" && result.value).length;
-    markets.forEach((market) => {
-      market.directVenueVolumeUsd = (market.directVenues || []).reduce(
-        (sum, venue) => sum + (Number(venue.quoteVolume24hUsd) || 0),
-        0
-      );
-    });
-    markets.sort((left, right) => Number(right.directVenueVolumeUsd || 0) - Number(left.directVenueVolumeUsd || 0));
-    let assignedPreferred = false;
-    markets.forEach((market, index) => {
-      const hasVolume = Number(market.directVenueVolumeUsd || 0) > 0;
-      market.volumeRank = hasVolume ? index + 1 : null;
-      market.preferred = !assignedPreferred && hasVolume;
-      assignedPreferred = assignedPreferred || market.preferred;
-    });
-    rowsNode.innerHTML = markets.map(onchainRowMarkup).join("");
-    const refreshedPreferred = markets.find((market) => market.preferred);
-    if (preferredNode) {
-      preferredNode.textContent = refreshedPreferred
-        ? `Preferred by measured 24h turnover · ${refreshedPreferred.tokenSymbol} / ${refreshedPreferred.issuer}`
-        : "No volume-ranked preference";
-    }
-    if (stampNode) {
-      const snapshotTime = data.onchainSpot && data.onchainSpot.generatedAt
-        ? timestampLabel(data.onchainSpot.generatedAt)
-        : "unknown";
-      stampNode.textContent = liveCount
-        ? `Direct snapshot ${snapshotTime} UTC · ${liveCount} live venue feed${liveCount === 1 ? "" : "s"}`
-        : `Direct venue snapshot ${snapshotTime} UTC`;
-    }
+  function showToday(active) {
+    $("today").setAttribute("aria-pressed", String(active));
+    $("history-chart").hidden = active;
+    $("intraday").hidden = !active;
+    $("chart-title").textContent = `${page.dataset.coin.split(":").pop()} ${active ? "perpetual trades" : "total returns"}`;
+    document.querySelector(".legend-details").hidden = active;
+    document.querySelectorAll("[data-range]").forEach(btn => btn.setAttribute("aria-pressed", String(!active && btn.dataset.range === state.range)));
+    if (active) window.dispatchEvent(new Event("markets:intraday"));
   }
 
   function wireRanges() {
+    $("today").addEventListener("click", () => showToday(true));
     document.querySelectorAll("[data-range]").forEach((button) => {
       button.addEventListener("click", () => {
         state.range = button.dataset.range;
-        document.querySelectorAll("[data-range]").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        showToday(false);
         renderAllCharts();
       });
     });
@@ -1625,23 +1155,6 @@
       applyContexts();
       applyQuote();
       renderAllCharts();
-      const venues = $("venues");
-      let loaded = false;
-      const openVenues = async () => {
-        if (loaded || !venues.open) return;
-        loaded = true;
-        try {
-          const onchainSpot = await json(`/markets/data/venues/${slug}.json`);
-          await renderOnchainMarkets({ ...data, onchainSpot });
-        } catch {
-          loaded = false;
-          text("onchain-preferred", "Venue data unavailable");
-          text("onchain-live-stamp", "Reopen to retry.");
-          text("onchain-market-rows", "");
-        }
-      };
-      venues.addEventListener("toggle", openVenues);
-      openVenues();
     } catch (error) {
       const stage = $("market-chart-stage");
       if (stage) stage.innerHTML = `<div class="chart-error">Market history unavailable.<br>${escapeHtml(error.message || error)}</div>`;

@@ -28,16 +28,15 @@ source = Path(__file__).resolve().parents[1]
 routes = [json.JSONDecoder().raw_decode(f.read_text())[0]['url']
           for f in (source/'content/markets').glob('tool-*.html')]
 assert len(set(routes)) == len(routes)
-assert {'/markets/indexes/', '/markets/indexes/library/', '/markets/indexes/mine/',
-        '/markets/onchainstocks/'} <= set(routes)
-retired = ('posts', 'portfolio', 'api', 'terminal', 'ai-capital-stack', 'tools/posts',
+assert '/markets/onchainstocks/' in routes
+retired = ('indexes', 'posts', 'portfolio', 'api', 'terminal', 'ai-capital-stack', 'tools/posts',
            'data/ai-capital-stack.json', 'tools/terminal.js', 'tools/api-checkout.js',
            'tools/ai-capital-stack.js', 'tools/corbanu-portfolio.js', 'tools/corbanu-portfolio-page.js')
 for subpath in retired:
     assert not (root/'markets'/subpath).exists(), subpath
 for file in (root/'markets').rglob('index.html'):
     html = file.read_text()
-    assert not any('/markets/'+name+'/' in html for name in retired[:5]), file
+    assert not any('/markets/'+name+'/' in html for name in retired[:6]), file
 count = 0
 for route in routes:
     path = root/route.lstrip('/')/'index.html'

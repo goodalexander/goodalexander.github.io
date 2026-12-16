@@ -1,5 +1,6 @@
 {{ define "main" }}
 <article class="wrap">
+  {{ partial "markets/search.html" . }}
   <header class="note__head">
     <p class="label note__meta"><a href="/markets/{{ lower .Params.ticker }}/#calls">{{ .Params.ticker }} earnings calls</a> · <time datetime="{{ .Params.day }}">{{ time.Format "2 Jan 2006" .Params.day }}</time></p>
     <h1 class="note__title">{{ .Title }}</h1>
@@ -7,7 +8,20 @@
   </header>
   <div class="note__body briefing">
     <p class="caption">AI-generated summary of the call. Check the company’s original disclosures before relying on individual figures.</p>
-    {{ .Content }}
+    {{ $body := string .Content }}
+    {{ with findRE "<h2>[^<]+</h2>" $body }}
+      <nav class="briefing-contents" aria-label="Table of contents">
+        <h2>Contents</h2>
+        <ol>
+        {{ range $i, $heading := . }}
+          {{ $id := printf "section-%d" (add $i 1) }}
+          {{ $body = replace $body $heading (printf "<h2 id=\"%s\">%s</h2>" $id (plainify $heading)) 1 }}
+          <li><a href="#{{ $id }}">{{ $heading | plainify | htmlUnescape }}</a></li>
+        {{ end }}
+        </ol>
+      </nav>
+    {{ end }}
+    {{ $body | safeHTML }}
     <p class="note__cta"><a href="/markets/{{ lower .Params.ticker }}/#calls">← All {{ .Params.assetname }} briefings</a></p>
   </div>
 </article>

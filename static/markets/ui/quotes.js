@@ -96,11 +96,11 @@
       let sum = 0, weight = 0;
       for (const peer of peers) {
         const move = change(peer.rawSymbol);
-        if (!Number.isFinite(move) || !(peer.weight > 0)) continue;
+        if (!Number.isFinite(move) || !(peer.weight > 0)) { weight = 0; break; }
         sum += move * peer.weight;
         weight += peer.weight;
       }
-      const gap = change(row.dataset.symbol) - sum / weight;
+      const gap = weight > 0 ? change(row.dataset.symbol) - sum / weight : NaN;
       show(row, "gap", gap, percentage(gap,2));
     }
   }
@@ -124,7 +124,7 @@
     if (coin) window.dispatchEvent(new CustomEvent("markets:contexts", {detail:contexts}));
     else {
       compare(contexts);
-      if ($("largest-gap").getAttribute("aria-pressed") === "true") rankGaps();
+      if (!document.querySelector("th[aria-sort]")) rankGaps();
     }
     pending = false;
     freshness();
@@ -188,13 +188,7 @@
       buttons.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
       filter();
     });
-    $("largest-gap").onclick = () => {
-      document.querySelectorAll("[aria-sort]").forEach(el => el.removeAttribute("aria-sort"));
-      $("largest-gap").setAttribute("aria-pressed", "true");
-      rankGaps();
-    };
     document.querySelectorAll("[data-sort]").forEach(btn => btn.onclick = () => {
-      $("largest-gap").setAttribute("aria-pressed", "false");
       const key = btn.dataset.sort;
       const asc = btn.parentNode.getAttribute("aria-sort") === "descending";
       document.querySelectorAll("[aria-sort]").forEach(el => el.removeAttribute("aria-sort"));

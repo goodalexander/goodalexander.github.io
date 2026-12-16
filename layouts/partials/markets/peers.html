@@ -1,0 +1,36 @@
+{{ $set := index site.Data.marketpeers.sets .Params.ticker }}
+{{ if $set }}
+  {{ $split := split (string .Content) "<section class=\"peer-panel\"" }}
+  {{ if ne (len $split) 2 }}{{ errorf "Missing peer panel for %s" .Params.ticker }}{{ end }}
+  {{ index $split 0 | safeHTML }}
+  <section class="liquid-peers" aria-labelledby="peer-panel-title">
+    <header>
+      <h2 id="peer-panel-title">{{ .Params.ticker }} peers</h2>
+      <small>Trade.xyz · 24h returns <span id="peer-asof"></span></small>
+    </header>
+    <div class="peer-table-scroll">
+      <table class="peer-table" aria-label="Trade.xyz peer comparison">
+        <thead><tr><th>Instrument</th><th>Mark</th><th>24h</th><th>Weight</th><th>24h volume</th></tr></thead>
+        <tbody>
+          {{ range $set }}
+          <tr data-comparison="xyz:{{ .symbol }}" data-weight="{{ .weight }}">
+            <td>{{ with site.GetPage (printf "/markets/%s" (lower .symbol)) }}<a href="{{ .RelPermalink }}"><strong>{{ .Params.ticker }}</strong></a>{{ else }}<strong>{{ .symbol }}</strong>{{ end }}
+              {{ if eq .symbol "SMH" }}<small class="sector-hedge">Sector hedge</small>{{ end }}
+              <span>{{ .name }}</span>
+            </td>
+            <td data-mark>—</td><td data-return>—</td><td>{{ printf "%.1f" (mul .weight 100.0) }}%</td><td data-turnover>—</td>
+          </tr>
+          {{ end }}
+        </tbody>
+      </table>
+    </div>
+    <p class="peer-summary"><strong id="peer-move"></strong> <span id="target-gap"></span></p>
+    <details class="basket-details">
+      <summary>Historical return basket &amp; fundamentals</summary>
+      <p class="chart-disclosure">The chart and seven-day gap use the basket below. The 24-hour comparison above uses the Trade.xyz listings in the peer set from {{ time.Format "2 Jan 2006" site.Data.marketpeers.asof }}.</p>
+      {{ printf "<section class=\"peer-panel\"%s" (replace (index $split 1) "peer-panel-title" "basket-title") | safeHTML }}
+    </details>
+  </section>
+{{ else }}
+  {{ .Content }}
+{{ end }}

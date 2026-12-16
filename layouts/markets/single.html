@@ -1,5 +1,6 @@
 {{ define "main" }}
 <article class="wrap profile">
+  {{ partial "markets/search.html" . }}
   <header class="note__head">
     <p class="label note__meta"><a href="/markets/">Markets</a> · {{ .Params.categoryname }} ·
       <select id="instrument-select" aria-label="Switch asset by category">
@@ -14,7 +15,7 @@
     </p>
     <h1 class="note__title">{{ .Params.assetname }}</h1>
     <p class="note__dek quote"><span data-price>—</span> <span data-change>—</span> <span>over 24 hours</span></p>
-    <p class="byline">{{ if hasPrefix .Params.venuecoin "xyz:" }}Trade.xyz{{ else }}Hyperliquid{{ end }} perpetual mark · <span id="status">Connecting…</span> <time id="received"></time></p>
+    <p class="byline">Perpetual mark · <span id="status">Connecting…</span> <time id="received"></time></p>
     <nav class="jump" aria-label="Asset research">
       <a href="#chart">Chart ↓</a>
       {{ if .Params.options }}<a href="#earnings-options-title">Options</a>{{ end }}
@@ -23,7 +24,6 @@
       <a href="#funding-forecast-title">Funding</a>
       <a href="#ratio-title">Ratio</a>
       <a href="#market">Data</a>
-      <a href="#market-search-input">Search</a>
     </nav>
   </header>
 
@@ -55,12 +55,6 @@
     {{ with .Params.peers }}
     <section><h2>Related markets</h2><p>{{ range $i,$symbol := . }}{{ if $i }} · {{ end }}<a href="/markets/{{ lower $symbol }}/">{{ $symbol }}</a>{{ end }}</p></section>
     {{ end }}
-    <div class="market-search" role="search">
-      <label class="label" for="market-search-input">Find another market</label>
-      <input id="market-search-input" type="text" role="combobox" aria-expanded="false" aria-controls="market-search-results" aria-autocomplete="list" autocomplete="off" placeholder="Search by name or ticker">
-      <ul id="market-search-results" role="listbox" aria-label="Matching markets" hidden></ul>
-    </div>
-    <script defer src="/markets/ui/search.js?v=3"></script>
     <div class="note__cta market-links">
       <a href="/markets/">All markets</a>
       <a href="/markets/data/{{ .File.ContentBaseName }}.json">Research data (JSON)</a>

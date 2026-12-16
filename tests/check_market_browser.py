@@ -36,7 +36,7 @@ with sync_playwright() as pw:
     page.wait_for_url(base+'/markets/btc/')
     page.wait_for_selector('#market-chart-stage svg')
     page.wait_for_selector('#ratio-chart-stage svg')
-    assert not page.locator('#venues').evaluate('(el) => el.open')
+    assert page.locator('#venues').count() == 0
     options = page.locator('.earnings-options-panel')
     if options.is_visible():
         assert not re.search(r'\b(?:bid|ask|offer|spread)s?\b', options.inner_text(), re.I)
@@ -93,5 +93,48 @@ with sync_playwright() as pw:
         assert p.locator('#oracle-key').is_visible() == (offset == 1)
         assert ('update pending' in p.locator('#chart-disclosure').inner_text()) == (offset == 6)
         p.close()
+    # A new perp price cannot create a new matched close. Weekend gaps, partial
+    # sessions and expired quotes must not become daily ratio observations.
+    for slug in ('cbrs', 'amd'):
+        data = json.loads((Path(__file__).resolve().parents[1]/f'static/markets/data/{slug}.json').read_bytes())
+        end = date.fromisoformat(data['perp'][-1]['d'])
+        now = datetime.combine(end+timedelta(days=1),datetime.min.time(),tzinfo=timezone.utc)+timedelta(hours=15)
+        p = browser.new_page(viewport={'width':375,'height':840})
+        p.clock.set_fixed_time(now)
+        p.add_init_script('window.WebSocket = undefined')
+        def snapshot(r):
+            if r.request.url.startswith(base+'/'):
+                return r.continue_()
+            if r.request.url == 'https://api.hyperliquid.xyz/info' and r.request.post_data_json.get('type') == 'candleSnapshot':
+                req = r.request.post_data_json['req']
+                assert req['interval']=='5m' and req['coin']==data['rawSymbol']
+                t = req['startTime']
+                bars = [dict(s=req['coin'], i='5m', t=t+offset, o='101', h='109', l='98', c='102')
+                        for offset in (0,300000,300000,900000)]
+                return r.fulfill(json=bars,headers={'Access-Control-Allow-Origin':'*'})
+            return r.abort()
+        p.route('**/*',snapshot)
+        p.goto(base+'/markets/'+slug+'/')
+        p.wait_for_selector('#ratio-chart-stage .ratio-line')
+        p.evaluate("""window.dispatchEvent(new CustomEvent('markets:quote',
+          {detail:{midPx:'9999',oraclePx:'9999'}}))""")
+        p.locator('[data-range="MAX"]').click()
+        dates = {r['d'] for r in data['spot'] if r['s']=='complete'}
+        dates &= {r['d'] for r in data['perp'] if r['s']=='complete' and r['d']>=data['anchorDate']}
+        path = p.locator('#ratio-chart-stage .ratio-line').get_attribute('d')
+        assert path.count('L')+1 == len(dates)
+        p.locator('#ratio-chart-stage').press('End')
+        assert p.locator('#ratio-live').text_content().startswith(max(dates))
+        p.locator('#today').click()
+        p.wait_for_selector('#intraday-stage [data-bar]')
+        assert p.locator('#intraday-stage [data-bar]').count()==3
+        assert 'H $109.00' in p.locator('#intraday-readout').inner_text()
+        assert p.locator('#history-chart').is_hidden()
+        p.locator('[data-range="6M"]').click()
+        assert p.locator('#history-chart').is_visible()
+        if slug=='cbrs':
+            assert p.locator('[data-comparison="xyz:SMH"]').count()==1
+            assert p.locator('[data-comparison]').count()>=6
+        p.close()
     browser.close()
-print('Early search, missing history, fallback quotes, mobile width and stale status passed')
+print('Early search, missing history, fallback quotes, mobile width, stale status, matched ratios and candles passed')

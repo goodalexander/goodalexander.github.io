@@ -2,14 +2,12 @@
 <section class="wrap directory">
   <div class="heading archive__head">
     <div><p class="label">Market directory &nbsp; / &nbsp; {{ len .RegularPages }} assets</p><h1>Markets</h1></div>
-    <div class="stamp"><span id="status">Connecting to venues…</span><br>USD perpetual marks · <time id="received">UTC</time></div>
+    <div class="stamp"><span id="status">Loading prices…</span><br>USD perpetual marks · <time id="received">UTC</time></div>
   </div>
-  {{ partial "markets/tools.html" . }}
   <div class="filters">
     <div role="group" aria-label="Filter markets">{{ range slice "All" "Stocks" "Commodities" "Crypto" }}<button data-group="{{ . }}" aria-pressed="{{ if eq . "All" }}true{{ else }}false{{ end }}">{{ . }}</button>{{ end }}</div>
     <input type="search" id="find" placeholder="Find a name or ticker" aria-label="Find a name or ticker">
   </div>
-  <p class="caption"><button id="largest-gap" aria-pressed="true">Largest gaps first</button> · Peer gap is the return minus the weighted peer return. Seven-day figures and projected funding APR use the {{ time.Format "2 Jan 2006" (index site.Data.marketmoves (index .RegularPages 0).File.ContentBaseName).observedAt }} snapshot. Scroll across for more columns.</p>
   <div class="market-scroll" role="region" aria-label="Market comparison" tabindex="0">
   <table aria-label="Perpetual markets">
     <thead><tr>
@@ -22,24 +20,28 @@
       <th><button data-sort="apr">T+7d APR</button></th>
       <th><button data-sort="volume">24h volume</button></th>
       <th><button data-sort="interest">Open interest</button></th>
-      <th>Venue</th>
     </tr></thead>
     <tbody>{{ range sort .RegularPages "Params.ticker" }}
       {{ $move := index site.Data.marketmoves .File.ContentBaseName }}
-      <tr data-peers="{{ $move.peers | jsonify }}" data-symbol="{{ .Params.venuecoin }}" data-group="{{ .Params.categoryname }}" data-name="{{ .Params.ticker }} {{ .Params.assetname }}">
+      {{ $peers := $move.peers }}
+      {{ with index site.Data.marketpeers.sets .Params.ticker }}
+        {{ $peers = slice }}
+        {{ range . }}{{ $peers = $peers | append (dict "rawSymbol" (printf "xyz:%s" .symbol) "weight" .weight) }}{{ end }}
+      {{ end }}
+      <tr data-peers="{{ $peers | jsonify }}" data-symbol="{{ .Params.venuecoin }}" data-group="{{ .Params.categoryname }}" data-name="{{ .Params.ticker }} {{ .Params.assetname }}">
         <td><a href="{{ .RelPermalink }}"><b>{{ .Params.ticker }}</b><span>{{ .Params.assetname }}</span></a></td>
         <td data-price>—</td><td data-change>—</td><td data-gap>—</td>
         <td data-week="{{ $move.change7dPct }}">—</td>
         <td data-gapweek="{{ $move.divergence7dPct }}">—</td>
         <td data-apr="{{ $move.sevenDayFundingAprPct }}">—</td>
         <td data-volume>—</td><td data-interest>—</td>
-        <td>{{ if hasPrefix .Params.venuecoin "xyz:" }}Trade.xyz{{ else }}Hyperliquid{{ end }}</td>
       </tr>{{ end }}
     </tbody>
   </table>
   </div>
   <p hidden id="empty" role="status">No matching markets. Try a different ticker or category.</p>
-  <div class="market-tools"><a href="/markets/indexes/mine/">My indexes</a><a href="/markets/onchainstocks/">On-chain stock directory</a></div>
+  <p class="caption">Peer gap is the return minus the weighted peer return. Stocks use their live peer set for 24h and the historical basket for 7d. Seven-day data and forecast funding as of {{ time.Format "2 Jan 2006" (index site.Data.marketmoves (index .RegularPages 0).File.ContentBaseName).observedAt }}.</p>
+  <div class="market-tools"><a href="/markets/onchainstocks/">On-chain stock directory</a></div>
   <noscript>Enable JavaScript for quotes. Each asset links to its historical research.</noscript>
 </section>
 {{ end }}

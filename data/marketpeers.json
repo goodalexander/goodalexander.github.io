@@ -1,0 +1,823 @@
+{
+  "asof": "2026-11-04",
+  "sets": {
+    "AAPL": [
+      {
+        "symbol": "XYZ100",
+        "name": "Nasdaq-100",
+        "weight": 0.313333
+      },
+      {
+        "symbol": "MSFT",
+        "name": "Microsoft",
+        "weight": 0.18
+      },
+      {
+        "symbol": "GOOGL",
+        "name": "Alphabet",
+        "weight": 0.146667
+      },
+      {
+        "symbol": "SMSN",
+        "name": "Samsung Electronics common",
+        "weight": 0.126667
+      },
+      {
+        "symbol": "TSM",
+        "name": "Taiwan Semiconductor (TSMC)",
+        "weight": 0.106667
+      },
+      {
+        "symbol": "QCOM",
+        "name": "Qualcomm",
+        "weight": 0.083333
+      },
+      {
+        "symbol": "AVGO",
+        "name": "Broadcom",
+        "weight": 0.043333
+      }
+    ],
+    "AMD": [
+      {
+        "symbol": "NVDA",
+        "name": "NVIDIA",
+        "weight": 0.324232
+      },
+      {
+        "symbol": "SMH",
+        "name": "VanEck Semiconductor ETF",
+        "weight": 0.300341
+      },
+      {
+        "symbol": "INTC",
+        "name": "Intel",
+        "weight": 0.180887
+      },
+      {
+        "symbol": "TSM",
+        "name": "Taiwan Semiconductor (TSMC)",
+        "weight": 0.139932
+      },
+      {
+        "symbol": "MSFT",
+        "name": "Microsoft",
+        "weight": 0.054608
+      }
+    ],
+    "AMZN": [
+      {
+        "symbol": "XYZ100",
+        "name": "Nasdaq-100",
+        "weight": 0.306667
+      },
+      {
+        "symbol": "MSFT",
+        "name": "Microsoft",
+        "weight": 0.226667
+      },
+      {
+        "symbol": "GOOGL",
+        "name": "Alphabet",
+        "weight": 0.193333
+      },
+      {
+        "symbol": "META",
+        "name": "Meta Platforms",
+        "weight": 0.113333
+      },
+      {
+        "symbol": "BABA",
+        "name": "Alibaba Group",
+        "weight": 0.093333
+      },
+      {
+        "symbol": "NVDA",
+        "name": "NVIDIA",
+        "weight": 0.066667
+      }
+    ],
+    "BE": [
+      {
+        "symbol": "ORCL",
+        "name": "Oracle",
+        "weight": 0.319149
+      },
+      {
+        "symbol": "NATGAS",
+        "name": "Natural gas",
+        "weight": 0.297872
+      },
+      {
+        "symbol": "CRWV",
+        "name": "CoreWeave",
+        "weight": 0.255319
+      },
+      {
+        "symbol": "NBIS",
+        "name": "Nebius Group",
+        "weight": 0.12766
+      }
+    ],
+    "CBRS": [
+      {
+        "symbol": "NVDA",
+        "name": "NVIDIA",
+        "weight": 0.344828
+      },
+      {
+        "symbol": "SMH",
+        "name": "VanEck Semiconductor ETF",
+        "weight": 0.172414
+      },
+      {
+        "symbol": "AMD",
+        "name": "Advanced Micro Devices",
+        "weight": 0.155172
+      },
+      {
+        "symbol": "AVGO",
+        "name": "Broadcom",
+        "weight": 0.127586
+      },
+      {
+        "symbol": "TSM",
+        "name": "Taiwan Semiconductor (TSMC)",
+        "weight": 0.103448
+      },
+      {
+        "symbol": "MRVL",
+        "name": "Marvell Technology",
+        "weight": 0.096552
+      }
+    ],
+    "COIN": [
+      {
+        "symbol": "CRCL",
+        "name": "Circle Internet Group",
+        "weight": 0.5100002
+      },
+      {
+        "symbol": "HOOD",
+        "name": "Robinhood Markets",
+        "weight": 0.4899998
+      }
+    ],
+    "CRCL": [
+      {
+        "symbol": "COIN",
+        "name": "Coinbase",
+        "weight": 0.85714406
+      },
+      {
+        "symbol": "HOOD",
+        "name": "Robinhood Markets",
+        "weight": 0.14285594
+      }
+    ],
+    "CXMT": [
+      {
+        "symbol": "SKHX",
+        "name": "SK hynix common",
+        "weight": 0.287671
+      },
+      {
+        "symbol": "MU",
+        "name": "Micron Technology",
+        "weight": 0.234589
+      },
+      {
+        "symbol": "SMSN",
+        "name": "Samsung Electronics common",
+        "weight": 0.208048
+      },
+      {
+        "symbol": "DRAM",
+        "name": "Roundhill Memory ETF",
+        "weight": 0.179795
+      },
+      {
+        "symbol": "SNDK",
+        "name": "Sandisk",
+        "weight": 0.089897
+      }
+    ],
+    "DRAM": [
+      {
+        "symbol": "MU",
+        "name": "Micron Technology",
+        "weight": 0.248276
+      },
+      {
+        "symbol": "SKHX",
+        "name": "SK hynix common",
+        "weight": 0.224138
+      },
+      {
+        "symbol": "SMSN",
+        "name": "Samsung Electronics common",
+        "weight": 0.165517
+      },
+      {
+        "symbol": "SNDK",
+        "name": "Sandisk",
+        "weight": 0.144828
+      },
+      {
+        "symbol": "KIOXIA",
+        "name": "Kioxia Holdings Corp.",
+        "weight": 0.096552
+      },
+      {
+        "symbol": "WDC",
+        "name": "Western Digital",
+        "weight": 0.068966
+      },
+      {
+        "symbol": "CXMT",
+        "name": "CXMT Corp. Class A",
+        "weight": 0.051723
+      }
+    ],
+    "EWY": [
+      {
+        "symbol": "SMSN",
+        "name": "Samsung Electronics common",
+        "weight": 0.341727
+      },
+      {
+        "symbol": "SKHX",
+        "name": "SK hynix common",
+        "weight": 0.284173
+      },
+      {
+        "symbol": "SMH",
+        "name": "VanEck Semiconductor ETF",
+        "weight": 0.118705
+      },
+      {
+        "symbol": "HYUNDAI",
+        "name": "Hyundai Motor Co.",
+        "weight": 0.100719
+      },
+      {
+        "symbol": "MU",
+        "name": "Micron Technology",
+        "weight": 0.082734
+      },
+      {
+        "symbol": "DRAM",
+        "name": "Roundhill Memory ETF",
+        "weight": 0.071942
+      }
+    ],
+    "GOOGL": [
+      {
+        "symbol": "META",
+        "name": "Meta Platforms",
+        "weight": 0.291667
+      },
+      {
+        "symbol": "MSFT",
+        "name": "Microsoft",
+        "weight": 0.229167
+      },
+      {
+        "symbol": "XYZ100",
+        "name": "Nasdaq-100",
+        "weight": 0.208332
+      },
+      {
+        "symbol": "AMZN",
+        "name": "Amazon",
+        "weight": 0.166667
+      },
+      {
+        "symbol": "NVDA",
+        "name": "NVIDIA",
+        "weight": 0.104167
+      }
+    ],
+    "INTC": [
+      {
+        "symbol": "SMH",
+        "name": "VanEck Semiconductor ETF",
+        "weight": 0.313589
+      },
+      {
+        "symbol": "AMD",
+        "name": "Advanced Micro Devices",
+        "weight": 0.261324
+      },
+      {
+        "symbol": "NVDA",
+        "name": "NVIDIA",
+        "weight": 0.191638
+      },
+      {
+        "symbol": "MU",
+        "name": "Micron Technology",
+        "weight": 0.121951
+      },
+      {
+        "symbol": "TSM",
+        "name": "Taiwan Semiconductor (TSMC)",
+        "weight": 0.111498
+      }
+    ],
+    "META": [
+      {
+        "symbol": "GOOGL",
+        "name": "Alphabet",
+        "weight": 0.389767
+      },
+      {
+        "symbol": "XYZ100",
+        "name": "Nasdaq-100",
+        "weight": 0.1665
+      },
+      {
+        "symbol": "AMZN",
+        "name": "Amazon",
+        "weight": 0.1599
+      },
+      {
+        "symbol": "NVDA",
+        "name": "NVIDIA",
+        "weight": 0.127265
+      },
+      {
+        "symbol": "MSFT",
+        "name": "Microsoft",
+        "weight": 0.096567
+      },
+      {
+        "symbol": "AAPL",
+        "name": "Apple",
+        "weight": 0.060001
+      }
+    ],
+    "MRVL": [
+      {
+        "symbol": "AVGO",
+        "name": "Broadcom",
+        "weight": 0.315789
+      },
+      {
+        "symbol": "SMH",
+        "name": "VanEck Semiconductor ETF",
+        "weight": 0.263158
+      },
+      {
+        "symbol": "NVDA",
+        "name": "NVIDIA",
+        "weight": 0.210526
+      },
+      {
+        "symbol": "AMD",
+        "name": "Advanced Micro Devices",
+        "weight": 0.112281
+      },
+      {
+        "symbol": "TSM",
+        "name": "Taiwan Semiconductor (TSMC)",
+        "weight": 0.098246
+      }
+    ],
+    "MSFT": [
+      {
+        "symbol": "XYZ100",
+        "name": "Nasdaq-100",
+        "weight": 0.351064
+      },
+      {
+        "symbol": "GOOGL",
+        "name": "Alphabet",
+        "weight": 0.212766
+      },
+      {
+        "symbol": "AMZN",
+        "name": "Amazon",
+        "weight": 0.195035
+      },
+      {
+        "symbol": "NVDA",
+        "name": "NVIDIA",
+        "weight": 0.131206
+      },
+      {
+        "symbol": "ORCL",
+        "name": "Oracle",
+        "weight": 0.109929
+      }
+    ],
+    "MSTR": [
+      {
+        "symbol": "COIN",
+        "name": "Coinbase",
+        "weight": 0.52174025
+      },
+      {
+        "symbol": "XYZ100",
+        "name": "Nasdaq-100",
+        "weight": 0.47825975
+      }
+    ],
+    "MU": [
+      {
+        "symbol": "SKHX",
+        "name": "SK hynix common",
+        "weight": 0.333333
+      },
+      {
+        "symbol": "SMSN",
+        "name": "Samsung Electronics common",
+        "weight": 0.193333
+      },
+      {
+        "symbol": "SNDK",
+        "name": "Sandisk",
+        "weight": 0.19
+      },
+      {
+        "symbol": "DRAM",
+        "name": "Roundhill Memory ETF",
+        "weight": 0.16
+      },
+      {
+        "symbol": "KIOXIA",
+        "name": "Kioxia Holdings Corp.",
+        "weight": 0.073333
+      },
+      {
+        "symbol": "CXMT",
+        "name": "CXMT Corp. Class A",
+        "weight": 0.050001
+      }
+    ],
+    "NBIS": [
+      {
+        "symbol": "CRWV",
+        "name": "CoreWeave",
+        "weight": 0.4
+      },
+      {
+        "symbol": "NVDA",
+        "name": "NVIDIA",
+        "weight": 0.266667
+      },
+      {
+        "symbol": "MSFT",
+        "name": "Microsoft",
+        "weight": 0.166667
+      },
+      {
+        "symbol": "IREN",
+        "name": "IREN Ltd",
+        "weight": 0.1
+      },
+      {
+        "symbol": "ORCL",
+        "name": "Oracle",
+        "weight": 0.066666
+      }
+    ],
+    "NVDA": [
+      {
+        "symbol": "SMH",
+        "name": "VanEck Semiconductor ETF",
+        "weight": 0.289655
+      },
+      {
+        "symbol": "AMD",
+        "name": "Advanced Micro Devices",
+        "weight": 0.203448
+      },
+      {
+        "symbol": "TSM",
+        "name": "Taiwan Semiconductor (TSMC)",
+        "weight": 0.193103
+      },
+      {
+        "symbol": "SKHX",
+        "name": "SK hynix common",
+        "weight": 0.134483
+      },
+      {
+        "symbol": "AVGO",
+        "name": "Broadcom",
+        "weight": 0.127586
+      },
+      {
+        "symbol": "MSFT",
+        "name": "Microsoft",
+        "weight": 0.051725
+      }
+    ],
+    "PLTR": [
+      {
+        "symbol": "MSFT",
+        "name": "Microsoft",
+        "weight": 0.251799
+      },
+      {
+        "symbol": "XYZ100",
+        "name": "Nasdaq-100",
+        "weight": 0.251799
+      },
+      {
+        "symbol": "ORCL",
+        "name": "Oracle",
+        "weight": 0.179856
+      },
+      {
+        "symbol": "NVDA",
+        "name": "NVIDIA",
+        "weight": 0.125899
+      },
+      {
+        "symbol": "CRWD",
+        "name": "CrowdStrike",
+        "weight": 0.107914
+      },
+      {
+        "symbol": "GOOGL",
+        "name": "Alphabet",
+        "weight": 0.082733
+      }
+    ],
+    "SKHX": [
+      {
+        "symbol": "SKHY",
+        "name": "SK hynix ADR",
+        "weight": 0.288136
+      },
+      {
+        "symbol": "SMSN",
+        "name": "Samsung Electronics common",
+        "weight": 0.223729
+      },
+      {
+        "symbol": "MU",
+        "name": "Micron Technology",
+        "weight": 0.19661
+      },
+      {
+        "symbol": "DRAM",
+        "name": "Roundhill Memory ETF",
+        "weight": 0.125424
+      },
+      {
+        "symbol": "SNDK",
+        "name": "Sandisk",
+        "weight": 0.084746
+      },
+      {
+        "symbol": "KIOXIA",
+        "name": "Kioxia Holdings Corp.",
+        "weight": 0.047458
+      },
+      {
+        "symbol": "NVDA",
+        "name": "NVIDIA",
+        "weight": 0.033897
+      }
+    ],
+    "SKHY": [
+      {
+        "symbol": "SKHX",
+        "name": "SK hynix common",
+        "weight": 0.375
+      },
+      {
+        "symbol": "SMSN",
+        "name": "Samsung Electronics common",
+        "weight": 0.179167
+      },
+      {
+        "symbol": "MU",
+        "name": "Micron Technology",
+        "weight": 0.15875
+      },
+      {
+        "symbol": "DRAM",
+        "name": "Roundhill Memory ETF",
+        "weight": 0.118333
+      },
+      {
+        "symbol": "NVDA",
+        "name": "NVIDIA",
+        "weight": 0.074167
+      },
+      {
+        "symbol": "SNDK",
+        "name": "Sandisk",
+        "weight": 0.047917
+      },
+      {
+        "symbol": "EWY",
+        "name": "iShares MSCI South Korea ETF",
+        "weight": 0.046666
+      }
+    ],
+    "SMSN": [
+      {
+        "symbol": "SKHX",
+        "name": "SK hynix common",
+        "weight": 0.377698
+      },
+      {
+        "symbol": "MU",
+        "name": "Micron Technology",
+        "weight": 0.26259
+      },
+      {
+        "symbol": "EWY",
+        "name": "iShares MSCI South Korea ETF",
+        "weight": 0.161871
+      },
+      {
+        "symbol": "SNDK",
+        "name": "Sandisk",
+        "weight": 0.133094
+      },
+      {
+        "symbol": "KIOXIA",
+        "name": "Kioxia Holdings Corp.",
+        "weight": 0.064747
+      }
+    ],
+    "SNDK": [
+      {
+        "symbol": "KIOXIA",
+        "name": "Kioxia Holdings Corp.",
+        "weight": 0.269504
+      },
+      {
+        "symbol": "MU",
+        "name": "Micron Technology",
+        "weight": 0.269504
+      },
+      {
+        "symbol": "SKHX",
+        "name": "SK hynix common",
+        "weight": 0.20922
+      },
+      {
+        "symbol": "SMSN",
+        "name": "Samsung Electronics common",
+        "weight": 0.159574
+      },
+      {
+        "symbol": "WDC",
+        "name": "Western Digital",
+        "weight": 0.092198
+      }
+    ],
+    "SOXL": [
+      {
+        "symbol": "SMH",
+        "name": "VanEck Semiconductor ETF",
+        "weight": 0.39527
+      },
+      {
+        "symbol": "NVDA",
+        "name": "NVIDIA",
+        "weight": 0.233108
+      },
+      {
+        "symbol": "TSM",
+        "name": "Taiwan Semiconductor (TSMC)",
+        "weight": 0.114865
+      },
+      {
+        "symbol": "AMD",
+        "name": "Advanced Micro Devices",
+        "weight": 0.101351
+      },
+      {
+        "symbol": "AVGO",
+        "name": "Broadcom",
+        "weight": 0.084459
+      },
+      {
+        "symbol": "MU",
+        "name": "Micron Technology",
+        "weight": 0.070947
+      }
+    ],
+    "SP500": [
+      {
+        "symbol": "XYZ100",
+        "name": "Nasdaq-100",
+        "weight": 0.513605
+      },
+      {
+        "symbol": "NVDA",
+        "name": "NVIDIA",
+        "weight": 0.153061
+      },
+      {
+        "symbol": "MSFT",
+        "name": "Microsoft",
+        "weight": 0.12585
+      },
+      {
+        "symbol": "AAPL",
+        "name": "Apple",
+        "weight": 0.115646
+      },
+      {
+        "symbol": "AMZN",
+        "name": "Amazon",
+        "weight": 0.047619
+      },
+      {
+        "symbol": "GOOGL",
+        "name": "Alphabet",
+        "weight": 0.044219
+      }
+    ],
+    "SPCX": [
+      {
+        "symbol": "RKLB",
+        "name": "Rocket Lab",
+        "weight": 0.596154
+      },
+      {
+        "symbol": "TSLA",
+        "name": "Tesla",
+        "weight": 0.25
+      },
+      {
+        "symbol": "AMZN",
+        "name": "Amazon",
+        "weight": 0.153846
+      }
+    ],
+    "TSLA": [
+      {
+        "symbol": "XYZ100",
+        "name": "Nasdaq-100",
+        "weight": 0.574163
+      },
+      {
+        "symbol": "NVDA",
+        "name": "NVIDIA",
+        "weight": 0.30622
+      },
+      {
+        "symbol": "HYUNDAI",
+        "name": "Hyundai Motor Co.",
+        "weight": 0.119617
+      }
+    ],
+    "XYZ100": [
+      {
+        "symbol": "SP500",
+        "name": "S&P 500",
+        "weight": 0.303333
+      },
+      {
+        "symbol": "NVDA",
+        "name": "NVIDIA",
+        "weight": 0.156667
+      },
+      {
+        "symbol": "MSFT",
+        "name": "Microsoft",
+        "weight": 0.126667
+      },
+      {
+        "symbol": "AAPL",
+        "name": "Apple",
+        "weight": 0.123333
+      },
+      {
+        "symbol": "AMZN",
+        "name": "Amazon",
+        "weight": 0.086667
+      },
+      {
+        "symbol": "GOOGL",
+        "name": "Alphabet",
+        "weight": 0.073333
+      },
+      {
+        "symbol": "META",
+        "name": "Meta Platforms",
+        "weight": 0.07
+      },
+      {
+        "symbol": "AVGO",
+        "name": "Broadcom",
+        "weight": 0.03
+      },
+      {
+        "symbol": "TSLA",
+        "name": "Tesla",
+        "weight": 0.03
+      }
+    ]
+  }
+}

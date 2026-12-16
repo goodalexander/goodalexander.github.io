@@ -40,6 +40,9 @@ assert len(registry) == len({item['rawSymbol'] for item in registry}) >= 42
 assert '/markets/' in Page(root/'index.html').links
 index = Page(directory/'index.html')
 assert index.canonical == ['https://goodalexander.com/markets/']
+assert 'largest-gap' not in index.ids
+assert '<th>Venue</th>' not in (directory/'index.html').read_text()
+assert not any('/markets/indexes/' in url for url in index.links)
 sitemap = (root/'sitemap.xml').read_text()
 briefings = set()
 for item in registry:
@@ -51,10 +54,10 @@ for item in registry:
     assert item['url'] in sitemap
     assert p.canonical == [item['url']] == Page(root/slug/'index.html').canonical
     assert {'status','market','market-search-input','instrument-select','mid-status'} <= p.ids
-    assert {'chart','market-chart-stage','ratio-chart-stage','venues','onchain-table',
+    assert {'chart','market-chart-stage','ratio-chart-stage','intraday-stage','today',
             'peer-panel-title','funding-forecast-7d','funding-forecast-1d'} <= p.ids
     order = ['market-chart-stage', 'earnings-options-title', 'peer-panel-title', 'calls',
-             'earnings-ledger-title', 'funding-forecast-title', 'ratio-chart-stage', 'venues', 'market']
+             'earnings-ledger-title', 'funding-forecast-title', 'ratio-chart-stage', 'market']
     assert [key for key in p.id_order if key in order] == [key for key in order if key in p.ids], slug
     assert (directory/f'data/venues/{slug}.json').is_file()
     assert '/styles.css' in p.links
@@ -82,6 +85,9 @@ for item in registry:
         briefing = Page(root/path[1:]/'index.html')
         assert briefing.canonical == ['https://goodalexander.com'+path]
         assert '/styles.css' in briefing.links
+        anchors = {link[1:] for link in briefing.links if link.startswith('#section-')}
+        assert anchors and anchors == {key for key in briefing.ids if key.startswith('section-')}, path
+        assert 'market-search-input' in briefing.ids
         briefings.add(path)
     for link in p.links | index.links:
         assert 'corbanu.com/' not in link, link

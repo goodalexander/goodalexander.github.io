@@ -1,13 +1,11 @@
 {{ define "main" }}
 <div class="wrap">
-  {{ partial "markets/tools.html" . }}
+  {{ partial "markets/search.html" . }}
   <div class="market-tool tool-{{ .Params.tool }}">
     {{ .Content }}
   </div>
   <nav class="market-tools" aria-label="More resources">
     <a href="/markets/">All markets</a>
-    <a href="/markets/indexes/mine/">My indexes</a>
-    <a href="/markets/onchainstocks/">On-chain stocks</a>
     <a href="https://corbanu.com/compliance/">Publication policies ↗</a>
     <a href="https://corbanu.com/disclaimer/">Corbanu disclosures ↗</a>
   </nav>

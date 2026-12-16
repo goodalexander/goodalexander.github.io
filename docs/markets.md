@@ -25,7 +25,7 @@ historical cash observation with a live oracle or perpetual mark.
 
 ## Earnings calls
 
-The profile shows four recent briefings and expands to the complete available list.
+The profile shows up to eight earnings rows and expands to the complete list.
 Each date has its own reading page. The two SK hynix contracts link to the same issuer.
 The Oct 21, 2026 Tesla call uses the accepted date and earnings event, excluding
 a duplicate provider date for the same quarter. These pages contain generated summaries of the transcripts.
@@ -37,7 +37,7 @@ Use a trusted public Market Lens build with assets/market-data and its sibling a
 A full import reads the instrument and significant_moves JSON files and retains the published
 options, peer and earnings tables from the corresponding profiles. It replaces embedded
 call text with links to the native briefings. Transcript-only imports preserve these panels.
-Venue details have separate JSON files and load only when the reader expands the section.
+Venue details remain in separate JSON files outside the profile UI.
 The renderer and publication styles live under static/markets/ui. A live partial candle
 uses the venue midpoint or mark and omits funding after the historical cutoff.
 
@@ -51,12 +51,23 @@ Serve that build locally and run tests/check_market_browser.py with its local UR
 Review source changes and publish to master. Check the public directory, live price,
 the latest briefing and the archive of earlier calls after deployment.
 
-## Additional market tools
+## Intraday charts and return ratios
 
-The index library, builder, saved indexes and on-chain directory use the publication header.
-The index tools still use api.corbanu.com for index operations. Browser sessions and wallet
-connections are origin specific. Check the public library and catalog without submitting orders.
+Today requests five-minute perpetual trades from New York midnight. The chart polls only
+while visible. The return ratio uses the intersection of completed daily dates, starting
+at the shared anchor. A new trade, an oracle price or a missing close cannot supply a ratio.
 
-Keep the retired Corbanu reports, portfolio, AI capital stack, terminal and API pages
-and their downloads out of the site build. Rebuild into an empty destination when checking
-removals. The main publication archive, model API and asset earnings briefings are separate.
+## Trade.xyz comparisons
+
+Run the following command with the Finance Hub liquid peer manifest and a fresh public
+Trade.xyz metaAndAssetCtxs response. It filters out inactive and non-Trade.xyz instruments,
+normalizes the remaining weights and writes only public fields to data/marketpeers.json.
+
+    python3 scripts/import_market_peers.py /path/to/peer_manifest.json /path/to/xyz.json
+
+The directory and profiles share these 24-hour stock weights. The seven-day gap and chart
+retain the dated return basket, whose inputs have historical coverage.
+
+Keep retired index tools, reports, portfolio, AI capital stack, terminal and Corbanu API pages
+out of the build. Use an empty destination to verify removals. The on-chain directory,
+main publication archive, model API and earnings briefings are separate.

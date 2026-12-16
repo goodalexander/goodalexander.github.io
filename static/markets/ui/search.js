@@ -90,10 +90,8 @@
         const category = document.createElement("small");
         category.textContent = item.category;
         row.append(symbol, name, category);
-        row.addEventListener("mousedown", (event) => {
-          event.preventDefault();
-          go(item);
-        });
+        row.addEventListener("mousedown", event => event.preventDefault());
+        row.addEventListener("click", () => go(item));
         list.appendChild(row);
       });
       list.hidden = false;
