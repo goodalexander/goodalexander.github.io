@@ -1,0 +1,27 @@
+component = "markets"
+method = "spec-fact-check"
+date = "2026-12-16"
+title = "Three-pass fact-check of docs/specs/market-profiles-v1.md against the code at 22d30fc"
+reviewed_commit = "faacb92b037848b5d18a01a39fffc4b009e4a551"
+reviewer = "gpt-6.3-astra"
+reviewer_kind = "model"
+independent = true
+brief_sha256 = "fa56601d4d236f478af74405c0d42e77f4db70422c93fdac369fc7a7007596e9"
+started = "2026-12-16T14:31:00Z"
+finished = "2026-12-16T14:58:13Z"
+closed_by = ["faacb92b037848b5d18a01a39fffc4b009e4a551"]
+result = "open"
+notes = "Pass 1 found 40 mismatches across both specs and the manifests (3 blocker, 31 should-fix, 6 nit). Pass 2 confirmed 36 closed and raised 9 more. Pass 3 confirmed 12 of the remaining 13 closed and raised 2 more. The last 3 were corrected in the reviewed commit and have not been re-read by the reviewer, so they are counted open here."
+
+[scope]
+paths = ["docs/specs/market-profiles-v1.md"]
+
+[findings.open]
+blocker = 0
+should-fix = 2
+nit = 1
+
+[findings.closed]
+blocker = 3
+should-fix = 38
+nit = 7
