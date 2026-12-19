@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-type="e">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://research.goodalexander.com:18443; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Research API · goodalexander</title>
+<meta name="description" content="Search earnings transcripts and compare companies with a prepaid API key. Manage USDC payments and see your balance.">
+<link rel="icon" href="/brand/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="research.css">
+<script type="module" src="research.js"></script>
+</head>
+<body>
+<header class="nameplate">
+  <div class="wrap">
+    <a class="nameplate__name" href="/"><img class="nameplate__mark" src="/brand/ga-mark.svg" alt="" width="1000" height="635">goodalexander</a>
+    <div class="nameplate__rule"></div>
+    <nav class="nav" aria-label="Primary">
+      <a href="/#commentary">Commentary</a>
+      <a href="/markets/">Markets</a>
+      <a href="/#models">Models</a>
+      <a href="/api/">API</a>
+      <a href="/#video">Video</a>
+      <a href="/archive/">Archive</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<div class="columns">
+<section>
+  <div class="label">Developer access &nbsp; / &nbsp; Prepaid</div>
+  <h1 class="apipage__title">Research API</h1>
+  <p class="apipage__lede">Compare earnings calls across companies and quarters. Ask a question and get an answer with transcript and web sources.</p>
+</section>
+<section class="terms">
+  <dl class="pricing"><div><dt>Research calls</dt><dd>At provider cost</dd></div><div><dt>Default spending limit</dt><dd>$0.15 per call</dd></div><div><dt>Adjustable limit</dt><dd>Up to $5 per call</dd></div></dl>
+  <p class="note">Each job reserves its limit. You pay for usage, including work incurred before a failed call. Unused funds become available when the job settles.</p>
+</section>
+<section class="panel" aria-label="Research account">
+  <div id="access">
+    <div class="label">Wallet sign-in</div>
+    <h2>Open your account</h2>
+    <p>Sign a free message to see your balance, add USDC or manage keys. No validator membership required.</p>
+    <label for="network" class="label">Payment network</label>
+    <select id="network"><option>Base</option><option>Ethereum</option><option>Solana</option></select>
+    <button id="connect" class="primary" disabled>Connect MetaMask</button>
+    <p class="note" id="walletNote">Use the same wallet on Base and Ethereum to share a balance. Solana wallets have a separate account.</p>
+  </div>
+  <div id="account" hidden>
+    <div class="line"><span class="label">Available balance</span><button id="logout">Sign out</button></div>
+    <div id="available"></div>
+    <div class="note" id="totals"></div>
+    <p id="address"></p>
+    <div id="funding">
+      <label class="label" for="amount">Add USDC · $1 to $1,000</label>
+      <div class="line"><input id="amount" type="number" step="0.01" min="1" max="1000" value="10" inputmode="decimal"><button id="review">Review payment</button></div>
+    </div>
+    <div id="order" hidden>
+      <h3 id="quote"></h3>
+      <p class="note" id="receiver"></p>
+      <p class="note">Check the asset, network and destination in your wallet. You pay network fees. Transfers are irreversible.</p>
+      <div class="line"><button id="cancel">Cancel</button><button id="pay">Confirm in wallet</button></div>
+    </div>
+    <p class="note" id="paymentNote"></p>
+    <div id="receipt" hidden><p>Save this transaction ID for your records.</p><code id="hash"></code><button id="retry">Submit receipt again</button></div>
+  </div>
+  <p id="notice" role="status" aria-live="polite">Checking service availability…</p>
+  <noscript>Enable JavaScript to manage your account.</noscript>
+</section>
+</div>
+<section id="details" hidden>
+  <div class="line"><h2>API keys</h2><button id="issue">Create key</button></div>
+  <p id="issueNote" class="note"></p>
+  <div class="panel" id="secret" hidden>Save this key now. It is shown once. Keep it on your server.<code id="token"></code><button id="dismiss">I saved my key</button></div>
+  <div id="keys"></div>
+  <div class="line"><h2>Payments</h2><button id="refresh">Refresh status</button></div>
+  <div id="payments"></div>
+</section>
+<section class="guide">
+  <h2>Make your first request</h2>
+  <p>Sign in, fund your account and create a key. Set <code>GA_KEY</code> in your local environment. Use a unique idempotency key for each question and reuse it for retries.</p>
+  <pre>API=https://research.goodalexander.com:18443/ga-research/v1
+curl "$API/jobs" -H "Authorization: Bearer $GA_KEY" \
+  -H 'Content-Type: application/json' -H 'Idempotency-Key: bank-deposits-01' \
+  -d '{"question":"Compare deposit trends at KEY and FITB over the last two calls.","max_cost_usd":0.15}'</pre>
+  <p>Use the returned <code>job_id</code> in <code>GET /jobs/{job_id}</code> and <code>GET /jobs/{job_id}/result</code> with the same key. Check the key and balance at <code>GET /account</code>. Amounts are in millionths of a dollar.</p>
+</section>
+<section class="guide"><h2>Already have a key?</h2>
+<p>Return with your original wallet to manage <code>gar_</code> keys. <a href="https://tasknode.postfiat.org/">Task Node</a> validator keys and <a href="/api/">Corbanu company model subscriptions</a> use their own balances. Sign in there to check those accounts.</p>
+</section>
+</main>
+</body></html>

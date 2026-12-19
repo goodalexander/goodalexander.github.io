@@ -42,6 +42,11 @@ def main(root: Path) -> None:
         raise SystemExit(f"Missing homepage in {root}")
     tagged = redirects = 0
     for path in root.rglob("*.html"):
+        # Keep third-party scripts out of the wallet and one-time key display.
+        if path == root / "api/research/index.html":
+            if GOOGLE_TAG.search(path.read_text()):
+                raise ValueError("Unexpected analytics in the wallet portal")
+            continue
         original = path.read_bytes().decode("utf-8")
         result = tag_page(original, path)
         if result != original:
