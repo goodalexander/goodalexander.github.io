@@ -1,3 +1,9 @@
+# GoodAlexander Research API
+
+- [Agent instructions](https://goodalexander.com/api/research/agent.txt) for earnings transcripts, comparisons across companies and quarters, and public web research.
+- [Copy the agent prompt](https://goodalexander.com/api/research/#agent) or [manage keys and prepaid credit](https://goodalexander.com/api/research/).
+Use the GA_KEY environment variable. The direct research endpoint is https://research.goodalexander.com:18443/ga-research/v1 with a default limit of $0.15 per job. The company model service below has separate credentials and billing.
+
 # GoodAlexander company model API
 
 Documentation: https://goodalexander.com/api/
