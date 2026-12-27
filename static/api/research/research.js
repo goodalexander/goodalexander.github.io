@@ -117,10 +117,11 @@ async function refresh() {
   const {keys,payments,balance}=await request('account');
   if(!session || token!==session) return;
   $('details').hidden=false;
+  pending=payments.some(p=>p.pending);
   $('available').textContent=dollars(balance.available);
   $('totals').textContent=dollars(balance.funded)+' funded · '+dollars(balance.held)+' reserved · '+dollars(balance.spent)+' spent';
   $('issue').disabled=!balance.funded || keys.filter(k=>!k.revoked).length>=10;
-  $('issueNote').textContent=balance.funded?'All active keys share this balance. Up to ten keys can be active.':'Add USDC to create your first key. It becomes available after the payment is verified.';
+  $('issueNote').textContent=balance.funded?'All active keys share this balance. Up to ten keys can be active.':pending?'Payment received. You can create your key as soon as it’s confirmed.':'Add USDC to create your first key.';
   $('keys').replaceChildren();
   for(const k of keys) item('keys',k.prefix+'… · '+(k.revoked?'Revoked':'Active')+' · '+k.jobs+' jobs · '+dollars(k.spent),
     k.revoked?'Revoked '+date(k.revoked):k.last_used?'Last used '+date(k.last_used):'Never used',
@@ -132,14 +133,13 @@ async function refresh() {
     });
   $('payments').replaceChildren();
   if(!payments.length) $('payments').textContent='No payments yet.';
-  pending=payments.some(p=>p.pending);
   for(const p of payments) {
     if(p.tx && p.tx===receipt?.tx) {
       $('receipt').hidden=true;
       receipt=undefined;
-      $('paymentNote').textContent='Payment credited. Your balance is ready.';
+      $('paymentNote').textContent='Payment confirmed. Your balance is ready.';
     }
-    const status=p.tx?'Credited':p.pending?'Verifying on-chain':p.issue || (Date.now()>p.expires*1000?'Expired':'Unpaid');
+    const status=p.tx?'Credited':p.pending?'Received, confirming. Usually '+(p.network==='Ethereum'?'about a minute':'under 30 seconds'):p.issue || (Date.now()>p.expires*1000?'Expired':'Unpaid');
     item('payments',p.network+' · '+dollars(p.amount)+' · '+status,date(p.paid||p.created)+' · '+(p.tx||p.pending||'Order '+p.id.slice(0,8)),
       !p.tx && !p.pending && 'Submit receipt',async()=>{
         const tx=prompt('Already paid this order? Paste your transaction ID. Do not send a second transfer.');
@@ -175,7 +175,7 @@ async function submit(info) {
   $('retry').hidden=true;
   $('receipt').hidden=true;
   $('funding').hidden=false;
-  $('paymentNote').textContent='Receipt submitted. Verification continues if you close the page. Finality may take several minutes.';
+  $('paymentNote').textContent='Payment received. This page updates by itself, and you can close it safely.';
   await refresh();
 }
 handle('retry',()=>submit(receipt));
@@ -214,7 +214,7 @@ setInterval(async()=>{
   if(token && !busy && !document.hidden && pending) {
     try {await refresh();} catch(err) {failure(err);}
   }
-},15000);
+},4000);
 window.addEventListener('pagehide',reset);
 request('config').then(res=>{
   config=res;
