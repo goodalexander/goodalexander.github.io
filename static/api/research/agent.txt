@@ -9,7 +9,7 @@ Account page: https://goodalexander.com/api/research/
 
 Use a server-side HTTPS client. Read the direct research key from GA_KEY in your environment or secret manager. Send it only to the exact API origin and path above, in the Authorization header on every request. Do not follow redirects with credentials. Never log, print or embed a key in chat, prompts, URLs or source code.
 
-If the key is missing or invalid, stop and ask the user to open the account page, sign in, fund their balance if needed, create a key and save it in GA_KEY. The user handles all wallet activity. Task Node and Corbanu keys are separate.
+If the key is missing or invalid, stop and ask the user to open the account page, sign in, fund their balance if needed, create a key and save it in GA_KEY. The user handles all wallet activity. Task Node keys are separate.
 
 ## Run one question
 

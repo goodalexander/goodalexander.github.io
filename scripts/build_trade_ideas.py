@@ -203,18 +203,9 @@ def page(card: dict, rank: int, total: int) -> str:
         "",
         "## The full model",
         "",
-        f"The page above is the headline. The model itself — the financial history, the full "
-        f"scenario ladder, the source documents behind every line — is served to subscribers:",
-        "",
-        f"```",
-        f"GET https://api.corbanu.com/v1/company-models/{short}/outputs",
-        f"```",
-        "",
-        f"The response carries the exact source date and content version. "
-        f"[API documentation and the current monthly price]({API_DOC}).",
-        "",
-        f"Subscribers can open {short} in the Finance Hub model viewer, which requires a "
-        f"Task Node sign-in. [Start with the API documentation]({API_DOC}).",
+        "The page above is the headline. The model itself, with the financial history, the full "
+        "scenario ladder and the source documents behind every line, is in the Finance Hub model "
+        "viewer. It requires a [Task Node](https://tasknode.postfiat.org) sign-in.",
         "",
     ]
     return "\n".join(head) + "\n"

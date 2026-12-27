@@ -1,4 +1,4 @@
-/* Corbanu market search: shared type-ahead over the Market Lens universe. */
+/* Market search: shared type-ahead over the Market Lens universe. */
 (function () {
   "use strict";
 

@@ -25,13 +25,4 @@ This is what the model says a company is worth. It is **not** a disclosure of an
 
 ## The full model
 
-The page above is the headline. The model itself — the financial history, the full scenario ladder, the source documents behind every line — is served to subscribers:
-
-```
-GET https://api.corbanu.com/v1/company-models/RIVN/outputs
-```
-
-The response carries the exact source date and content version. [API documentation and the current monthly price](/api/).
-
-Subscribers can open RIVN in the Finance Hub model viewer, which requires a Task Node sign-in. [Start with the API documentation](/api/).
-
+The page above is the headline. The model itself, with the financial history, the full scenario ladder and the source documents behind every line, is in the Finance Hub model viewer. It requires a [Task Node](https://tasknode.postfiat.org) sign-in.
